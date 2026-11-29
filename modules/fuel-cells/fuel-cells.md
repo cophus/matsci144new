@@ -1,0 +1,110 @@
+# Fuel Cells and Chemical Work
+
+A fuel cell converts the chemical energy of a fuel into electrical work directly, without burning the fuel first. Burning hydrogen in air releases its energy as heat in a flame, and a heat engine can then turn only part of that heat into work, a limit that module 3 derives. A fuel cell runs the same overall reaction but splits it into two electrode reactions, and forces the electrons that the reaction transfers to travel through an external circuit, where they do work. This page describes how fuel cells work, shows how electrical work is counted, and uses the result of module 1 to find the maximum electrical work a fuel cell can deliver. The rest of the module develops the Gibbs free energy, chemical equilibrium, and the voltage and losses of real cells.
+
+## Hydrogen as a fuel
+
+Hydrogen reacts with oxygen to form water,
+
+$$
+\mathrm{H_2(g)} + \tfrac{1}{2}\mathrm{O_2(g)} \rightarrow \mathrm{H_2O(l)}, \qquad \Delta_r H^\circ = -285.83\ \text{kJ/mol},
+$$
+
+releasing 285.83 kJ of heat per mole of hydrogen burned at constant pressure when the water condenses to a liquid, and 241.83 kJ when it leaves as vapor [1]. One kilogram of hydrogen is $1000/2.016 = 496.1$ mol, so it releases 141.8 MJ, or 39.4 kWh, in the first case. Hydrogen holds about three times more energy per kilogram than gasoline, but it is a gas with a low density, and it is not found on Earth as a fuel. It must be made, today mostly from natural gas by the steam methane reforming reaction treated on the [chemical equilibrium page](chemical-equilibrium.md), and in a low-carbon energy system by electrolysis of water, treated on the [fuel cell voltage page](fuel-cell-voltage.md#electrolysis). Hydrogen is therefore an energy carrier, like electricity, and the efficiency with which a fuel cell converts it back to work matters for any energy system that uses it.
+
+## Fuel cell structure
+
+A fuel cell has two electrodes separated by an **electrolyte**, a material that conducts ions but not electrons. Fuel is fed to one electrode and oxygen, usually from air, to the other. The electrode where the fuel is oxidized (gives up electrons) is the **anode**, and the electrode where oxygen is reduced (gains electrons) is the **cathode**. Electrons released at the anode cannot cross the electrolyte and instead flow through an external circuit to the cathode, while ions cross the electrolyte to complete the circuit. [](#fig-fuel-cell-schematic) shows the two most developed designs.
+
+:::{figure} ../../assets/figures/fuel-cell-schematic.svg
+:label: fig-fuel-cell-schematic
+:alt: schematics of a proton exchange membrane fuel cell and a solid oxide fuel cell
+:width: 100%
+
+**Two fuel cells running the same reaction.** Left: in a proton exchange membrane (PEM) cell, H$^+$ ions (red) cross the membrane from anode to cathode. Right: in a solid oxide fuel cell (SOFC), O$^{2-}$ ions (blue) cross the ceramic electrolyte from cathode to anode. In both, electrons (gold) flow from anode to cathode through the external load.
+:::
+
+In a **proton exchange membrane (PEM) fuel cell**, the electrolyte is a polymer membrane that conducts protons when it is wet, and the cell runs at about 60 to 80 °C with platinum catalysts on both electrodes [2]. The two electrode reactions are
+
+$$
+\text{anode:}\quad \mathrm{H_2} \rightarrow 2\mathrm{H^+} + 2e^-, \qquad
+\text{cathode:}\quad \tfrac{1}{2}\mathrm{O_2} + 2\mathrm{H^+} + 2e^- \rightarrow \mathrm{H_2O}.
+$$
+
+In a **solid oxide fuel cell (SOFC)**, the electrolyte is a ceramic, usually zirconia doped with yttria, that conducts oxide ions at high temperature, and the cell runs at about 600 to 1000 °C [2]. The ions move the other way:
+
+$$
+\text{cathode:}\quad \tfrac{1}{2}\mathrm{O_2} + 2e^- \rightarrow \mathrm{O^{2-}}, \qquad
+\text{anode:}\quad \mathrm{H_2} + \mathrm{O^{2-}} \rightarrow \mathrm{H_2O} + 2e^-.
+$$
+
+Adding the two electrode reactions of either cell cancels the ions and electrons and leaves the overall reaction $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O}$. Two electrons pass through the external circuit for every molecule of H2 consumed. In a flame the same electrons move directly from hydrogen to oxygen as the molecules collide, and the energy appears as heat. In a fuel cell the electrolyte blocks that direct path, and the electrons can only reach the oxygen by doing work on the external load.
+
+The high operating temperature of an SOFC speeds up the electrode reactions enough that no platinum is needed, and it lets the cell run on fuels other than hydrogen, such as carbon monoxide or methane, which a PEM cell cannot use directly. The low temperature of a PEM cell lets it start quickly, which suits vehicles. The [fuel cell voltage page](fuel-cell-voltage.md) shows that the operating temperature also changes the maximum voltage.
+
+## Electrical work
+
+Moving a charge $q$ through an electric potential difference $\mathsf{V}$ takes work $q\mathsf{V}$. If $n_e$ electrons pass through the external circuit for each reaction as written, one mole of reaction moves a charge of $n_e$ moles of electrons, which is
+
+$$
+q = n_e N_A e = n_e F ,
+$$
+
+where $N_A$ is the Avogadro constant, $e = 1.602 \times 10^{-19}$ C is the elementary charge, and $F = N_A e = 96{,}485$ C/mol is the **Faraday constant**, the charge of one mole of electrons. The electrical work delivered by the cell per mole of reaction, at cell voltage $\mathsf{V}$, is therefore
+
+$$
+W_{\mathrm{elec}} = n_e F \mathsf{V} ,
+$$ (eq-electrical-work)
+
+positive in our sign convention because the cell does work on its surroundings. For the hydrogen cell, $n_e = 2$ per mole of H2.
+
+The same bookkeeping relates the current to the rate of reaction. A current $I$ carries charge at a rate of $I$ coulombs per second, and the reaction therefore proceeds at $I/(n_e F)$ moles per second. A current of 1 A therefore consumes hydrogen at $1/(2 \times 96{,}485) = 5.18 \times 10^{-6}$ mol/s, or 0.0376 g per hour, and the electrical power delivered is $P_{\mathrm{elec}} = I\mathsf{V}$.
+
+## Maximum electrical work
+
+The [minimum work page](../entropy/minimum-work.md#minimum-work-and-the-gibbs-free-energy) showed that for any process at constant temperature $T$ and pressure $P$, in contact with surroundings at $T$, the work other than expansion work that the system can deliver is bounded by the decrease in its Gibbs free energy,
+
+$$
+W_{\mathrm{other}} \leq -\Delta G ,
+$$
+
+with equality only for a reversible process. In a fuel cell the work other than expansion work is the electrical work. Applying the bound per mole of reaction, with $\Delta_r G$ the Gibbs free energy of reaction, gives
+
+$$
+W_{\mathrm{elec}} = n_e F \mathsf{V} \leq -\Delta_r G
+\qquad \Rightarrow \qquad
+\mathsf{V} \leq -\frac{\Delta_r G}{n_e F} .
+$$ (eq-max-voltage)
+
+The decrease in Gibbs free energy of the reaction is the maximum electrical work the cell can deliver, and it sets the maximum voltage. For the formation of liquid water at 298.15 K and 1 bar, $\Delta_r G^\circ = -237.14$ kJ/mol, as calculated from tabulated data on the [Gibbs free energy page](gibbs-energy.md#reaction-data-and-hesss-law). The maximum voltage is therefore
+
+$$
+\mathsf{V}^\circ = \frac{237{,}140\ \text{J/mol}}{2 \times 96{,}485\ \text{C/mol}} = 1.229\ \text{V}.
+$$
+
+This is the standard voltage of the hydrogen-oxygen cell, the value that every real hydrogen fuel cell is measured against. Per kilogram of hydrogen, the maximum electrical work is $(496.1\ \text{mol})(237.14\ \text{kJ/mol}) = 117.6$ MJ, or 32.7 kWh.
+
+### Heat released by a reversible cell
+
+The reaction releases 285.83 kJ/mol of enthalpy but can deliver at most 237.14 kJ/mol of work. The difference leaves the cell as heat even when the cell runs reversibly. At constant pressure the first law gives $\Delta_r H = Q - W_{\mathrm{elec}}$ per mole of reaction, where $Q$ is the heat absorbed by the cell, because the enthalpy accounts for the expansion work. For a reversible cell,
+
+$$
+Q = \Delta_r H + W_{\mathrm{elec}} = \Delta_r H - \Delta_r G = T\Delta_r S ,
+$$
+
+using $\Delta_r G = \Delta_r H - T\Delta_r S$ at constant temperature. For the hydrogen cell, $\Delta_r S^\circ = -163.31$ J/(mol K), so a reversible cell at 298.15 K releases $T\Delta_r S^\circ = -48.69$ kJ/mol of heat. This heat is not a loss in the sense of the [separations page](../entropy/separations.md#lost-work). The reaction lowers the entropy of the system, since 1.5 moles of gas become 1 mole of liquid, and the second law requires that this entropy be passed to the surroundings as heat. Real cells generate additional heat from their losses, as shown on the [fuel cell losses page](fuel-cell-losses.md).
+
+## Chemical work
+
+The decrease in Gibbs free energy, $-\Delta_r G$, is sometimes called the **chemical work** of a reaction, the work that its chemical driving force can supply. The [minimum work page](../entropy/minimum-work.md#chemical-potential-of-an-ideal-gas) introduced the chemical potential $\mu_i$ as the Gibbs free energy per mole of species $i$ in a mixture, and the Gibbs free energy of reaction is the sum of the chemical potentials of the products minus those of the reactants,
+
+$$
+\Delta_r G = \sum_i \nu_i \mu_i = \mu_{\mathrm{H_2O}} - \mu_{\mathrm{H_2}} - \tfrac{1}{2}\mu_{\mathrm{O_2}},
+$$
+
+with the stoichiometric coefficients $\nu_i$ positive for products and negative for reactants. Capturing CO2 in module 1 required work equal to the rise in its chemical potential. A fuel cell runs the other way: hydrogen and oxygen at high chemical potential become water at low chemical potential, and the fall in chemical potential is delivered as work. The [Gibbs free energy page](gibbs-energy.md) defines the chemical potential formally and shows how $\Delta_r G$ is computed, and the [fuel cell voltage page](fuel-cell-voltage.md) shows how it changes with the partial pressures of the gases and with temperature.
+
+## References
+
+1. NIST Chemistry WebBook, NIST Standard Reference Database 69, https://webbook.nist.gov/chemistry/. Values collected in the [data tables](../../appendix/data-tables.md).
+2. R. O'Hayre, S.-W. Cha, W. G. Colella, and F. B. Prinz, *Fuel Cell Fundamentals*, 3rd ed., Wiley (2016), Chapters 1, 2, and 9.

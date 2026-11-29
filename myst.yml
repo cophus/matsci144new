@@ -1,0 +1,93 @@
+# MyST configuration for the MATSCI 144 course reader (public).
+# See: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: matsci144
+  title: MATSCI 144
+  description: >
+    Thermodynamic evaluation of green energy technologies: the first and
+    second laws, free energies, chemical and phase equilibria, applied to
+    carbon capture, fuel cells, geothermal power, and batteries.
+  keywords:
+    - thermodynamics
+    - energy technologies
+    - carbon capture
+    - fuel cells
+    - heat engines
+    - batteries
+  github: https://github.com/cophus/matsci144new
+  exclude:
+    - README.md
+    - CLAUDE.md
+  abbreviations:
+    COP: coefficient of performance
+    DAC: direct air capture
+    OCV: open-circuit voltage
+    ORC: organic Rankine cycle
+    PEM: proton exchange membrane
+    SOFC: solid oxide fuel cell
+  math:
+    \dd: '{\mathrm{d}}'
+  toc:
+    - file: index.md
+    - file: outline.md
+    - file: conventions.md
+    - title: 0. Math Review
+      children:
+        - file: modules/review/math-review.md
+    - title: 1. CO2 and Entropy
+      children:
+        - file: modules/entropy/co2-problem.md
+        - file: modules/entropy/first-law.md
+        - file: modules/entropy/second-law.md
+        - file: modules/entropy/minimum-work.md
+        - file: modules/entropy/separations.md
+    - title: 2. Fuel Cells and Chemical Equilibria
+      children:
+        - file: modules/fuel-cells/fuel-cells.md
+        - file: modules/fuel-cells/gibbs-energy.md
+        - file: modules/fuel-cells/chemical-equilibrium.md
+        - file: modules/fuel-cells/ellingham.md
+        - file: modules/fuel-cells/fuel-cell-voltage.md
+        - file: modules/fuel-cells/fuel-cell-losses.md
+    - title: 3. Geothermal Energy and Heat Engines
+      children:
+        - file: modules/heat-engines/carnot-cycle.md
+        - file: modules/heat-engines/carnot-theorem.md
+        - file: modules/heat-engines/phase-equilibria.md
+        - file: modules/heat-engines/heat-pumps.md
+        - file: modules/heat-engines/irreversibility.md
+        - file: modules/heat-engines/geothermal.md
+    - title: 4. Batteries and Solid Phase Transformations
+      children:
+        - file: modules/batteries/energy-storage.md
+        - file: modules/batteries/battery-voltage.md
+        - file: modules/batteries/single-phase.md
+        - file: modules/batteries/two-phase.md
+        - file: modules/batteries/phase-diagrams.md
+        - file: modules/batteries/size-effects.md
+    - title: Appendices
+      children:
+        - file: appendix/thermo-reference.md
+        - file: appendix/data-tables.md
+        - file: appendix/kinetics.md
+    - file: references.md
+site:
+  # book-theme v1.4.1, pinned: v2 (Nov 2026) changed the bundle layout that
+  # scripts/patch_theme.py edits. Update both together.
+  template: https://github.com/myst-templates/book-theme/archive/23f2df5493e23dfb1d9433c8aa64c87beb4232a3.zip
+  title: MATSCI 144
+  parts:
+    primary_sidebar_footer: parts/sidebar-footer.md
+  options:
+    # Custom theming, see ./style.css
+    style: ./style.css
+    logo_text: MATSCI 144
+    folders: true
+    outline_maxdepth: 2
+    hide_footer_links: true
+  nav:
+    - title: COLab
+      url: https://colab.stanford.edu/
+    - title: Stanford MSE
+      url: https://mse.stanford.edu/
