@@ -40,11 +40,11 @@ $$
 
 The phase rule at fixed pressure is $F = C - \Pi + 1$. In the single-phase region of a binary system, $F = 2$, and the temperature and composition can both be varied. In a two-phase region, $F = 1$: choosing the temperature fixes both phase compositions, which are read off the ends of the tie line.
 
-Electrode materials have phase diagrams of the same kind. The two-phase region of Li$_X$FePO4 narrows as the temperature rises, and heating partly lithiated samples produces a solid solution across the whole composition range at a few hundred degrees Celsius [1, 2]. The measured diagram is not symmetric and has more structure than a single regular solution can describe, but its two-phase region at room temperature is the one that produces the voltage plateau of the previous page.
+Electrode materials have phase diagrams of the same kind. The two-phase region of Li$_X$FePO4 narrows as the temperature rises, and heating partly lithiated samples produces a solid solution across the whole composition range at a few hundred degrees Celsius [@doi.org/10.1038/nmat1335; @doi.org/10.1149/1.2164548]. The measured diagram is not symmetric and has more structure than a single regular solution can describe, but its two-phase region at room temperature is the one that produces the voltage plateau of the previous page.
 
 ## A eutectic diagram
 
-When the two phases in equilibrium have different free energy curves, such as a solid and a liquid, the construction uses both curves at once [4]. At each temperature the stable state at each composition lies on the **lower convex envelope** of all the curves: wherever a single curve is lowest and curves upward, that phase is stable alone, and wherever a common tangent between two points lies below the curves, the two phases at its ends coexist.
+When the two phases in equilibrium have different free energy curves, such as a solid and a liquid, the construction uses both curves at once [@doi.org/10.1201/9781315119038]. At each temperature the stable state at each composition lies on the **lower convex envelope** of all the curves: wherever a single curve is lowest and curves upward, that phase is stable alone, and wherever a common tangent between two points lies below the curves, the two phases at its ends coexist.
 
 As an example, consider a model system of two components A and B, with the following assumed properties:
 
@@ -55,7 +55,11 @@ As an example, consider a model system of two components A and B, with the follo
 Measured from the pure solids, the free energy of the solid solution is $\bar{G}_s = \Omega_s x_B(1 - x_B) + RT[x_B\ln x_B + (1 - x_B)\ln(1 - x_B)]$, with $x_B$ the mole fraction of B. Melting pure A at temperature $T$ changes its free energy by $\Delta H_m - T\Delta S_m = \Delta S_m(T_{m,A} - T)$, taking $\Delta H_m$ and $\Delta S_m$ as constant, and the same holds for B. The free energy of the liquid is therefore
 
 $$
-\bar{G}_l = (1 - x_B)\,\Delta S_m(T_{m,A} - T) + x_B\,\Delta S_m(T_{m,B} - T) + RT\left[x_B\ln x_B + (1 - x_B)\ln(1 - x_B)\right].
+\begin{aligned}
+\bar{G}_l &= (1 - x_B)\,\Delta S_m(T_{m,A} - T) \\
+&+ x_B\,\Delta S_m(T_{m,B} - T) \\
+&+ RT\left[x_B\ln x_B + (1 - x_B)\ln(1 - x_B)\right].
+\end{aligned}
 $$
 
 [](#fig-eutectic)a shows the two curves at 760 K. The liquid is lowest over most of the composition range, but near pure A the solid is lower, and a common tangent from the solid at $x_B = 0.029$ to the liquid at $x_B = 0.221$ marks a two-phase region of solid and liquid. Repeating the construction at every temperature, numerically, gives the phase diagram of [](#fig-eutectic)b.
@@ -72,18 +76,11 @@ The diagram has the features found in many real binary systems. The **liquidus**
 
 Three phases in a binary system at fixed pressure leave $F = 2 - 3 + 1 = 0$ degrees of freedom. The eutectic is an invariant point, fixed in temperature and in the compositions of all three phases, like the triple point of a pure substance. A liquid of the eutectic composition freezes at a single temperature, directly into a fine mixture of $\alpha$ and $\beta$. It is the lowest-melting composition of the system. At 760 K and $x_B = 0.10$, the tie line runs from $\alpha$ at 0.029 to liquid at 0.221, and the lever rule gives a liquid fraction of $(0.10 - 0.029)/(0.221 - 0.029) = 0.37$.
 
-Lead and tin form a real eutectic system of this kind, with a eutectic at 183 °C and 61.9 wt% Sn, far below the melting points of pure lead, 327.5 °C, and pure tin, 231.9 °C, which made the eutectic composition the standard solder for electronics [3]. Batteries use eutectics too. Mixtures of salts melt at lower temperatures than the pure salts, and the molten-salt electrolytes of thermal batteries and liquid metal batteries are eutectic mixtures, such as LiCl and KCl.
+Lead and tin form a real eutectic system of this kind, with a eutectic at 183 °C and 61.9 wt% Sn, far below the melting points of pure lead, 327.5 °C, and pure tin, 231.9 °C, which made the eutectic composition the standard solder for electronics [@callister]. Batteries use eutectics too. Mixtures of salts melt at lower temperatures than the pure salts, and the molten-salt electrolytes of thermal batteries and liquid metal batteries are eutectic mixtures, such as LiCl and KCl.
 
 % TODO: S2 widget common-tangent.js also shows the T-X diagram with its
 % binodal, spinodal, and T_c; if Colin wants it on this page as well as on
 % two-phase.md, place a second copy here.
 
-## References
-
-1. C. Delacourt, P. Poizot, J.-M. Tarascon, and C. Masquelier, "The existence of a temperature-driven solid solution in Li$_x$FePO$_4$ for $0 \leq x \leq 1$," *Nature Materials* 4, 254 (2005).
-2. J. L. Dodd, R. Yazami, and B. Fultz, "Phase diagram of Li$_x$FePO$_4$," *Electrochemical and Solid-State Letters* 9, A151 (2006).
-3. W. D. Callister and D. G. Rethwisch, *Materials Science and Engineering: An Introduction*, Wiley.
-4. D. R. Gaskell and D. E. Laughlin, *Introduction to the Thermodynamics of Materials*, 6th ed., CRC Press (2017).
-
-% TODO (Colin): check references 1 to 3, the Pb-Sn values, the LiCl-KCl example,
+% TODO (Colin): check Delacourt 2005, Dodd 2006, and Callister, the Pb-Sn values, the LiCl-KCl example,
 % and the edition of Callister to cite.

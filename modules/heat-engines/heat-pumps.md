@@ -17,8 +17,10 @@ The same device is called a **refrigerator** when the purpose is to remove $Q_C$
 The performance of these devices is measured by the ratio of the useful heat to the work input, the **coefficient of performance** (COP):
 
 $$
-\mathrm{COP}_{\mathrm{R}} = \frac{Q_C}{W_{\mathrm{in}}}, \qquad
-\mathrm{COP}_{\mathrm{HP}} = \frac{Q_H}{W_{\mathrm{in}}} = \mathrm{COP}_{\mathrm{R}} + 1 ,
+\begin{aligned}
+\mathrm{COP}_{\mathrm{R}} &= \frac{Q_C}{W_{\mathrm{in}}}, \\
+\mathrm{COP}_{\mathrm{HP}} &= \frac{Q_H}{W_{\mathrm{in}}} = \mathrm{COP}_{\mathrm{R}} + 1 ,
+\end{aligned}
 $$ (eq-cop)
 
 for a refrigerator and a heat pump respectively, where the second form of $\mathrm{COP}_{\mathrm{HP}}$ follows from Eq. [](#eq-heat-pump-first-law). A COP is not an efficiency and is usually larger than one. The work does not become the heat delivered; it moves heat that was already present at a lower temperature. An electric resistance heater turns each joule of electrical work into one joule of heat: its COP is exactly one.
@@ -34,8 +36,10 @@ $$ (eq-heat-pump-sgen)
 which gives $Q_C/Q_H \leq T_C/T_H$. With $W_{\mathrm{in}} = Q_H - Q_C$, the heat pump COP is $Q_H/(Q_H - Q_C) = 1/(1 - Q_C/Q_H)$, and the bound on $Q_C/Q_H$ gives
 
 $$
-\mathrm{COP}_{\mathrm{HP}} \leq \frac{T_H}{T_H - T_C}, \qquad
-\mathrm{COP}_{\mathrm{R}} \leq \frac{T_C}{T_H - T_C} .
+\begin{aligned}
+\mathrm{COP}_{\mathrm{HP}} &\leq \frac{T_H}{T_H - T_C}, \\
+\mathrm{COP}_{\mathrm{R}} &\leq \frac{T_C}{T_H - T_C} .
+\end{aligned}
 $$ (eq-carnot-cop)
 
 These are the **Carnot COPs**, reached only by a reversible device such as the reversed Carnot cycle. The heat pump limit is the reciprocal of the Carnot efficiency, $1/\eta_{\mathrm{Carnot}}$. The engine that turns heat at $T_H$ into work most efficiently also turns work back into heat at $T_H$ most efficiently, by drawing on the cold reservoir.
@@ -69,7 +73,7 @@ The temperatures in the Carnot COP are those of the heat source and the heat sin
 
 ## Steady-flow devices
 
-The parts of a real heat pump are devices that a fluid flows through: a compressor, heat exchangers, and a valve. Each runs at steady state, with fluid entering in one state and leaving in another. The first law must be written for this open system [4].
+The parts of a real heat pump are devices that a fluid flows through: a compressor, heat exchangers, and a valve. Each runs at steady state, with fluid entering in one state and leaving in another. The first law must be written for this open system [@cengel, chaps. 5 and 11].
 
 Consider a device at steady state with fluid entering at state 1 and leaving at state 2. While a mass $m$ passes through, the device absorbs heat $Q$ and does shaft work $W_s$, for example through a rotating shaft. The fluid behind the mass $m$ pushes it in at pressure $P_1$, doing work $P_1 V_1 = m P_1 v_1$ on it, where $v$ is the specific volume, the volume per unit mass. The mass in turn pushes the fluid ahead of it out at pressure $P_2$, doing work $m P_2 v_2$. These terms are called **flow work**. The device itself does not change at steady state. The energy balance for the mass $m$, neglecting changes in kinetic and potential energy, is $m(u_2 - u_1) = Q - W_s + m P_1 v_1 - m P_2 v_2$, where $u$ is the specific internal energy. With the specific enthalpy $h = u + Pv$ and dividing by $m$,
 
@@ -118,7 +122,7 @@ A boiling or condensing fluid suits a heat pump for two reasons. By the phase ru
 
 ### Worked example with R-134a
 
-A heat pump delivers heat to water at 35 °C from outdoor air at 0 °C. Heat only flows across a temperature difference, so the refrigerant must be colder than the air in the evaporator and hotter than the water in the condenser. Take the refrigerant to evaporate at −10 °C and condense at 45 °C, 10 K beyond each reservoir, and take the compressor to have an isentropic efficiency of 0.75. These are assumed values for the example. The refrigerant is R-134a (1,1,1,2-tetrafluoroethane), with properties from the NIST reference data [1]. The tabulated $h$ and $s$ are measured from an arbitrary reference state. Only their differences enter the analysis.
+A heat pump delivers heat to water at 35 °C from outdoor air at 0 °C. Heat only flows across a temperature difference, so the refrigerant must be colder than the air in the evaporator and hotter than the water in the condenser. Take the refrigerant to evaporate at −10 °C and condense at 45 °C, 10 K beyond each reservoir, and take the compressor to have an isentropic efficiency of 0.75. These are assumed values for the example. The refrigerant is R-134a (1,1,1,2-tetrafluoroethane), with properties from the NIST reference data [@lemmonfluid]. The tabulated $h$ and $s$ are measured from an arbitrary reference state. Only their differences enter the analysis.
 
 **State 1**, saturated vapor at −10 °C: $P_1 = 2.006$ bar, $h_1 = 392.67$ kJ/kg, $s_1 = 1.7334$ kJ/(kg K).
 
@@ -141,7 +145,7 @@ The heat pump delivers 3.64 J of heat for each joule of work. The Carnot COP bet
 :alt: vapor-compression cycle of R-134a on temperature-entropy and pressure-enthalpy diagrams
 :width: 100%
 
-**The R-134a heat pump cycle of the worked example.** Evaporation (blue), compression (gold), cooling and condensation (red), and throttling (dashed) on (a) a T-s diagram with the outdoor air and house temperatures dotted and the isentropic outlet state 2s marked, and (b) a P-h diagram. The gray curve is the saturation dome from NIST data [1].
+**The R-134a heat pump cycle of the worked example.** Evaporation (blue), compression (gold), cooling and condensation (red), and throttling (dashed) on (a) a T-s diagram with the outdoor air and house temperatures dotted and the isentropic outlet state 2s marked, and (b) a P-h diagram. The gray curve is the saturation dome from NIST data [@lemmonfluid].
 :::
 
 On the P-h diagram, each device is a straight line. The evaporator and condenser are horizontal lines at constant pressure, the valve is a vertical line at constant enthalpy, and the lengths of the lines along the enthalpy axis are $q_C$, $q_H$, and $w_{\mathrm{in}}$. Engineers use this diagram to read a cycle off at a glance.
@@ -162,13 +166,12 @@ The lost work in each device follows from its entropy generation and Eq. [](#eq-
 
 The minimum work plus the lost work in each device adds up to the work input, Eq. [](#eq-heat-pump-lost-work), and the minimum work is 41% of it, the second-law efficiency. The compressor loses the most, followed by the throttling valve, and the finite temperature differences in the two heat exchangers account for the rest. A better compressor, an expander in place of the valve, or larger heat exchangers would each raise the COP at a cost in equipment.
 
-% TODO: S2 widget heat-pump.js (vapor-compression cycle on T-s and P-h with
-% source and sink temperatures, COP against the Carnot COP). Place it here
-% when Colin relays the embed line, e.g. :::{anywidget} ../../widgets/heat-pump.js
+:::{anywidget} ../../widgets/heat-pump.js
+:::
 
 ### Ground-source heat pumps and cold weather
 
-The same calculation with the evaporating temperature 10 K below other heat sources, and the condenser unchanged, gives the table below. The NIST data for each case come from the same tables [1].
+The same calculation with the evaporating temperature 10 K below other heat sources, and the condenser unchanged, gives the table below. The NIST data for each case come from the same tables [@lemmonfluid].
 
 | Heat source | Evaporating at | Pressure ratio | $\mathrm{COP}_{\mathrm{HP}}$ | $\mathrm{COP}_{\mathrm{HP,\,Carnot}}$ | $\eta_{\mathrm{II}}$ |
 | --- | --- | --- | --- | --- | --- |
@@ -182,9 +185,9 @@ The COP also sets the fuel saved. If the electricity comes from a natural gas po
 
 ## Refrigerant choice
 
-The same cycle with propane (R-290) in place of R-134a, evaporating at −10 °C and condensing at 45 °C with the same compressor efficiency, gives a COP of 3.59, almost the same [1]. The COP depends mainly on the temperatures, as Eq. [](#eq-carnot-cop) suggests. A refrigerant is chosen for other properties. Its vapor pressure should stay above atmospheric pressure in the evaporator, which keeps air from leaking in, and not be so high in the condenser that the equipment becomes heavy. Its critical temperature should lie well above the condensing temperature. It should be stable, have a large latent heat, and be safe to handle, and it should do little harm to the atmosphere when it leaks.
+The same cycle with propane (R-290) in place of R-134a, evaporating at −10 °C and condensing at 45 °C with the same compressor efficiency, gives a COP of 3.59, almost the same [@lemmonfluid]. The COP depends mainly on the temperatures, as Eq. [](#eq-carnot-cop) suggests. A refrigerant is chosen for other properties. Its vapor pressure should stay above atmospheric pressure in the evaporator, which keeps air from leaking in, and not be so high in the condenser that the equipment becomes heavy. Its critical temperature should lie well above the condensing temperature. It should be stable, have a large latent heat, and be safe to handle, and it should do little harm to the atmosphere when it leaks.
 
-The last requirement has changed the refrigerants in use twice. Chlorofluorocarbons such as R-12 destroy stratospheric ozone and were phased out under the Montreal Protocol of 1987. Their main replacements, hydrofluorocarbons (HFCs) such as R-134a and R-410A, a blend of R-32 and R-125, contain no chlorine and spare the ozone layer. HFCs are strong greenhouse gases, and the Kigali Amendment of 2016 commits countries to phase them down. The table compares common refrigerants by their normal boiling point (at 1 atm), critical temperature, global warming potential (GWP) over 100 years relative to CO2, and safety class, where A means lower toxicity and B higher toxicity, and 1, 2L, and 3 mean no flame spread, lower flammability, and higher flammability [2, 3].
+The last requirement has changed the refrigerants in use twice. Chlorofluorocarbons such as R-12 destroy stratospheric ozone and were phased out under the Montreal Protocol of 1987. Their main replacements, hydrofluorocarbons (HFCs) such as R-134a and R-410A, a blend of R-32 and R-125, contain no chlorine and spare the ozone layer. HFCs are strong greenhouse gases, and the Kigali Amendment of 2016 commits countries to phase them down. The table compares common refrigerants by their normal boiling point (at 1 atm), critical temperature, global warming potential (GWP) over 100 years relative to CO2, and safety class, where A means lower toxicity and B higher toxicity, and 1, 2L, and 3 mean no flame spread, lower flammability, and higher flammability [@forster2007; @ashrae34].
 
 | Refrigerant | Normal boiling point (°C) | Critical temperature (°C) | GWP (100 years) | Safety class |
 | --- | --- | --- | --- | --- |
@@ -195,12 +198,5 @@ The last requirement has changed the refrigerants in use twice. Chlorofluorocarb
 | R-744, CO2 | sublimes at −78.5 | 31.0 | 1 | A1 |
 
 CO2 has the lowest GWP of the nonflammable options, but its critical temperature of 31.0 °C lies below the temperature at which a heat pump must reject heat. A CO2 heat pump cannot condense its refrigerant. It cools the supercritical gas instead, over a range of temperatures, in a device called a gas cooler. The cycle is called transcritical. A gas whose temperature falls as it gives up heat matches water being heated from cold to hot, which suits CO2 heat pumps to water heating. The [geothermal page](geothermal.md#binary-plants) finds the same matching problem in the heat exchanger of a binary plant.
-
-## References
-
-1. E. W. Lemmon, I. H. Bell, M. L. Huber, and M. O. McLinden, "Thermophysical Properties of Fluid Systems," in *NIST Chemistry WebBook*, NIST Standard Reference Database 69, https://webbook.nist.gov/chemistry/fluid/. Tables used here are in `scripts/figures/nist/`.
-2. P. Forster et al., "Changes in atmospheric constituents and in radiative forcing," in *Climate Change 2007: The Physical Science Basis*, Contribution of Working Group I to the Fourth Assessment Report of the IPCC, Cambridge University Press (2007), Chapter 2, Table 2.14.
-3. ANSI/ASHRAE Standard 34, *Designation and Safety Classification of Refrigerants*.
-4. Y. A. Çengel and M. A. Boles, *Thermodynamics: An Engineering Approach*, McGraw-Hill, Chapters 5 and 11.
 
 % TODO (Colin): check the refrigerant table (boiling and critical temperatures, GWP of propane, safety classes).

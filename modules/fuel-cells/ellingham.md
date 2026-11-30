@@ -19,16 +19,18 @@ $$ (eq-ellingham-line)
 The metal and its oxide are pure solids with activity one, which leaves as the only activity in the equilibrium constant is that of oxygen, $a_{\mathrm{O_2}} = p_{\mathrm{O_2}}/P^\circ$. The reactant oxygen appears in the denominator of $Q$. Eq. [](#eq-equilibrium-constant) on the previous page then gives
 
 $$
-K = \frac{1}{p_{\mathrm{O_2,eq}}/P^\circ} = \exp\!\left(-\frac{\Delta_r G^\circ}{RT}\right)
-\qquad \Rightarrow \qquad
-p_{\mathrm{O_2,eq}} = P^\circ \exp\!\left(\frac{\Delta_r G^\circ}{RT}\right),
+\begin{aligned}
+K &= \frac{1}{p_{\mathrm{O_2,eq}}/P^\circ} \\
+&= \exp\!\left(-\frac{\Delta_r G^\circ}{RT}\right) \\
+\Rightarrow \qquad p_{\mathrm{O_2,eq}} &= P^\circ \exp\!\left(\frac{\Delta_r G^\circ}{RT}\right),
+\end{aligned}
 $$ (eq-equilibrium-po2)
 
 where $p_{\mathrm{O_2,eq}}$ is the **equilibrium oxygen pressure** of the metal and its oxide at temperature $T$. If the oxygen partial pressure around the metal is higher than $p_{\mathrm{O_2,eq}}$, the metal oxidizes; if it is lower, the oxide decomposes to the metal. A more negative $\Delta_r G^\circ$ means a lower equilibrium oxygen pressure and a more stable oxide.
 
 ## The Ellingham diagram
 
-Plotting Eq. [](#eq-ellingham-line) for many oxides on one set of axes gives the **Ellingham diagram**, [](#fig-ellingham), named after Harold Ellingham, who introduced it in 1944 [1]. Because every line is written per mole of O2, lines can be compared directly: the oxide whose line lies lower is more stable, and the metal of a lower line can reduce the oxide of a higher line at that temperature.
+Plotting Eq. [](#eq-ellingham-line) for many oxides on one set of axes gives the **Ellingham diagram**, [](#fig-ellingham), named after Harold Ellingham, who introduced it in 1944 [@doi.org/10.1002/jctb.5000630501; @doi.org/10.1201/9781315119038, chap. 12]. Because every line is written per mole of O2, lines can be compared directly: the oxide whose line lies lower is more stable, and the metal of a lower line can reduce the oxide of a higher line at that temperature.
 
 :::{figure} ../../assets/figures/ellingham.svg
 :label: fig-ellingham
@@ -38,8 +40,8 @@ Plotting Eq. [](#eq-ellingham-line) for many oxides on one set of axes gives the
 **Ellingham diagram** from 298 K data with constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$: metal oxides (gray, labeled), the hydrogen line $2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O(g)}$ (blue), the carbon lines $\mathrm{C} + \mathrm{O_2} \rightarrow \mathrm{CO_2}$ and $2\mathrm{C} + \mathrm{O_2} \rightarrow 2\mathrm{CO}$ (red), the iron line $2\mathrm{Fe} + \mathrm{O_2} \rightarrow 2\mathrm{FeO}$ (gold), and lines of constant oxygen pressure from $10^{-10}$ to $10^{-40}$ bar (dotted).
 :::
 
-% TODO: ellingham widget from S2 (draggable temperature, equilibrium pO2 and
-% H2/H2O readouts), placed here when it ships.
+:::{anywidget} ../../widgets/ellingham.js
+:::
 
 Four features of the diagram follow from Eq. [](#eq-ellingham-line).
 
@@ -49,14 +51,19 @@ Four features of the diagram follow from Eq. [](#eq-ellingham-line).
 
 **The carbon lines slope the other way.** Burning carbon to CO2 consumes one mole of gas and produces one, so $\Delta_r S^\circ = +2.9$ J/(mol K) and the line is nearly flat. Burning it to CO produces two moles of gas from one, giving $\Delta_r S^\circ = +178.7$ J/(mol K) and the line falls with temperature. Because of this, the CO line crosses below more and more metal oxide lines as the temperature rises. Carbon can reduce those oxides above the crossing. The CO line crosses the NiO line at 703 K and the FeO line at 1019 K, which is why iron ore can be smelted with carbon in a furnace at around 1000 °C, while aluminum and magnesium oxides, far below the carbon lines at any practical temperature, are reduced by electrolysis instead.
 
-**Phase changes put kinks in the lines.** The straight lines ignore melting and boiling. When a metal boils, the reaction consumes a gas instead of a solid, $\Delta_r S^\circ$ becomes much more negative, and the line steepens. Magnesium boils at 1363 K; its line is drawn only below that temperature. For quantitative work above a few hundred kelvin from 298 K, the lines should be drawn from tabulated $\Delta_f G^\circ(T)$ data [2].
+**Phase changes put kinks in the lines.** The straight lines ignore melting and boiling. When a metal boils, the reaction consumes a gas instead of a solid, $\Delta_r S^\circ$ becomes much more negative, and the line steepens. Magnesium boils at 1363 K; its line is drawn only below that temperature. For quantitative work above a few hundred kelvin from 298 K, the lines should be drawn from tabulated $\Delta_f G^\circ(T)$ data [@chase1998].
 
 ### Oxygen pressure lines
 
 Equation [](#eq-equilibrium-po2) can be rearranged as $\Delta_r G^\circ = RT\ln(p_{\mathrm{O_2,eq}}/P^\circ)$. For a fixed oxygen pressure, this is a straight line through the origin of the diagram at $T = 0$, with slope $R\ln(p_{\mathrm{O_2}}/P^\circ)$. The dotted lines in [](#fig-ellingham) are these lines for oxygen pressures from $10^{-10}$ to $10^{-40}$ bar. The equilibrium oxygen pressure of an oxide at a given temperature is the label of the dotted line that passes through its line at that temperature. At 1000 K, the NiO line sits at $\Delta_r G^\circ = -479.4 + 1000(0.18891) = -290.5$ kJ/mol, and Eq. [](#eq-equilibrium-po2) gives
 
 $$
-p_{\mathrm{O_2,eq}} = (1\ \text{bar}) \exp\!\left(\frac{-290{,}500\ \text{J/mol}}{(8.314\ \text{J/(mol K)})(1000\ \text{K})}\right) = 6.7 \times 10^{-16}\ \text{bar}.
+\begin{aligned}
+\frac{\Delta_r G^\circ}{RT} &= \frac{-290{,}500\ \text{J/mol}}{(8.314\ \text{J/(mol K)})(1000\ \text{K})} \\
+&= -34.94, \\
+p_{\mathrm{O_2,eq}} &= (1\ \text{bar})\, e^{-34.94} \\
+&= 6.7 \times 10^{-16}\ \text{bar}.
+\end{aligned}
 $$
 
 For FeO at the same temperature, $p_{\mathrm{O_2,eq}} = 6.4 \times 10^{-22}$ bar. These pressures are far below anything a vacuum pump can reach: residual oxygen in an ultrahigh vacuum chamber at $10^{-12}$ bar would still oxidize nickel at 1000 K. Oxides are instead reduced by gases that hold the oxygen pressure low through their own equilibrium.
@@ -66,15 +73,20 @@ For FeO at the same temperature, $p_{\mathrm{O_2,eq}} = 6.4 \times 10^{-22}$ bar
 A mixture of hydrogen and water vapor fixes an oxygen pressure through the reaction $2\mathrm{H_2} + \mathrm{O_2} \rightleftharpoons 2\mathrm{H_2O}$, the blue line in [](#fig-ellingham). Its equilibrium constant is
 
 $$
-K_{\mathrm{H_2O}} = \frac{(p_{\mathrm{H_2O}}/P^\circ)^2}{(p_{\mathrm{H_2}}/P^\circ)^2 (p_{\mathrm{O_2}}/P^\circ)} = \exp\!\left(-\frac{\Delta_r G^\circ_{\mathrm{H_2O}}}{RT}\right),
+\begin{aligned}
+K_{\mathrm{H_2O}} &= \frac{(p_{\mathrm{H_2O}}/P^\circ)^2}{(p_{\mathrm{H_2}}/P^\circ)^2 (p_{\mathrm{O_2}}/P^\circ)} \\
+&= \exp\!\left(-\frac{\Delta_r G^\circ_{\mathrm{H_2O}}}{RT}\right),
+\end{aligned}
 $$
 
 so a gas with a given ratio $p_{\mathrm{H_2O}}/p_{\mathrm{H_2}}$ sets $p_{\mathrm{O_2}}/P^\circ = (p_{\mathrm{H_2O}}/p_{\mathrm{H_2}})^2 \exp(\Delta_r G^\circ_{\mathrm{H_2O}}/RT)$. An oxide is reduced when this oxygen pressure is below its own equilibrium value from Eq. [](#eq-equilibrium-po2). Equivalently, subtracting the oxide's oxidation reaction from the hydrogen reaction gives the reduction reaction directly. For nickel,
 
 $$
-2\mathrm{NiO} + 2\mathrm{H_2} \rightleftharpoons 2\mathrm{Ni} + 2\mathrm{H_2O}, \qquad
-\Delta_r G^\circ = \Delta_r G^\circ_{\mathrm{H_2O}} - \Delta_r G^\circ_{\mathrm{NiO}}, \qquad
+\begin{gathered}
+2\mathrm{NiO} + 2\mathrm{H_2} \rightleftharpoons 2\mathrm{Ni} + 2\mathrm{H_2O}, \\
+\Delta_r G^\circ = \Delta_r G^\circ_{\mathrm{H_2O}} - \Delta_r G^\circ_{\mathrm{NiO}}, \\
 K = \left(\frac{p_{\mathrm{H_2O}}}{p_{\mathrm{H_2}}}\right)^2 .
+\end{gathered}
 $$
 
 At 1000 K the hydrogen line sits at $-394.8$ kJ/mol and the NiO line at $-290.5$ kJ/mol, so $\Delta_r G^\circ = -104.3$ kJ/mol, $K = 2.8 \times 10^5$, and the equilibrium ratio is $p_{\mathrm{H_2O}}/p_{\mathrm{H_2}} = \sqrt{K} = 530$. Hydrogen reduces nickel oxide even when it makes up only 0.2% of the gas, because the NiO line lies far above the hydrogen line. For FeO the two lines are close: $\Delta_r G^\circ = -394.8 - (-405.8) = +11.0$ kJ/mol, $K = 0.267$, and the ratio is $\sqrt{0.267} = 0.52$. The gas must be at least $1/(1 + 0.52) = 66\%$ hydrogen to reduce FeO at 1000 K. The water the reduction produces quickly pushes the gas above that ratio. The vertical distance between an oxide line and the hydrogen line, divided by $RT$, sets the gas composition needed.
@@ -102,18 +114,15 @@ The overall reaction hides the hardest step. Iron ore is reduced in stages, from
 Because most of the hydrogen fed to the last stage leaves unreacted, a direct reduction furnace circulates far more hydrogen than the stoichiometry requires, condensing the water out of the exhaust gas and recycling the rest. The stoichiometric amount is 3 mol of H2 per 2 mol of Fe, or
 
 $$
-\frac{1.5 \times 2.016\ \text{g/mol}}{55.85\ \text{g/mol}} = 0.0541\ \text{kg H}_2 \text{ per kg Fe},
+\begin{aligned}
+&\frac{1.5 \times 2.016\ \text{g/mol}}{55.85\ \text{g/mol}} \\
+&\qquad = 0.0541\ \text{kg H}_2 \text{ per kg Fe},
+\end{aligned}
 $$
 
 which is 54.1 kg of hydrogen per tonne of iron. Making that hydrogen by electrolysis takes at least the Gibbs free energy of water splitting, 32.7 kWh per kg of hydrogen at 298 K, as shown on the [fuel cell voltage page](fuel-cell-voltage.md#electrolysis), and the minimum electrical work is therefore $54.1 \times 32.7 = 1770$ kWh, or 1.77 MWh, per tonne of iron, before counting the heat for the endothermic reduction and the losses of real electrolyzers.
 
-Three limits on this analysis are worth stating plainly. Wüstite is nonstoichiometric, close to Fe$_{0.95}$O, and is stable only above about 570 °C; below that temperature magnetite reduces directly to iron. The constant-$\Delta_r H^\circ$ approximation shifts the crossing of nearly parallel lines, such as the H2O and CO2 lines, by tens of kelvin or more, and crossing temperatures should be taken from tabulated $\Delta_f G^\circ(T)$ data for design work. Finally, thermodynamics sets the gas composition at which reduction can occur, not how fast it occurs; the rate is set by diffusion of gas through the porous iron product, a topic for the [kinetics appendix](../../appendix/kinetics.md).
+This analysis has three limits. Wüstite is nonstoichiometric, close to Fe$_{0.95}$O, and is stable only above about 570 °C; below that temperature magnetite reduces directly to iron. The constant-$\Delta_r H^\circ$ approximation shifts the crossing of nearly parallel lines, such as the H2O and CO2 lines, by tens of kelvin or more, and crossing temperatures should be taken from tabulated $\Delta_f G^\circ(T)$ data for design work. Finally, thermodynamics sets the gas composition at which reduction can occur. The rate of reduction is set by diffusion of gas through the porous iron product, which the [kinetics appendix](../../appendix/kinetics.md#diffusion-limited-growth) treats.
 
-## References
-
-1. H. J. T. Ellingham, "Reducibility of oxides and sulphides in metallurgical processes," *Journal of the Society of Chemical Industry* **63**, 125 (1944).
-2. M. W. Chase Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data Monograph 9 (1998).
-3. D. R. Gaskell and D. E. Laughlin, *Introduction to the Thermodynamics of Materials*, 6th ed., CRC Press (2017), Chapter 12 (reactions involving gases and pure condensed phases, and Ellingham diagrams).
-
-% TODO (Colin): verify reference 1, the 570 C wustite stability limit, and the
+% TODO (Colin): verify Ellingham 1944, the 570 C wustite stability limit, and the
 % 1363 K boiling point of Mg.

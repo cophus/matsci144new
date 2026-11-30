@@ -7,7 +7,10 @@ The [minimum work page](minimum-work.md) found the least work that any process c
 The derivation of the minimum work on the previous page used the Clausius inequality, $Q \leq T\Delta S$. Writing the inequality as an equality, with the entropy generated made explicit, gives the work of a real process. Consider again a system at constant temperature $T$ and pressure $P$, in contact with a reservoir at $T$. The reservoir loses entropy $Q/T$ when the system absorbs heat $Q$, and the entropy generated is therefore $S_{\mathrm{gen}} = \Delta S - Q/T$, where $\Delta S$ is the entropy change of the system. Solving for the heat, $Q = T\Delta S - TS_{\mathrm{gen}}$. Substituting this into the first law, $Q = \Delta U + P\Delta V + W_{\mathrm{other}}$, gives
 
 $$
-W_{\mathrm{other}} = -(\Delta U + P\Delta V - T\Delta S) - TS_{\mathrm{gen}} = -\Delta G - TS_{\mathrm{gen}},
+\begin{aligned}
+W_{\mathrm{other}} &= -(\Delta U + P\Delta V - T\Delta S) - TS_{\mathrm{gen}} \\
+&= -\Delta G - TS_{\mathrm{gen}},
+\end{aligned}
 $$
 
 where $W_{\mathrm{other}}$ is the work other than expansion work done by the system and $\Delta G$ is the change in its Gibbs free energy. The work that must be supplied, $W_{\mathrm{in}} = -W_{\mathrm{other}}$, is therefore
@@ -16,7 +19,7 @@ $$
 W_{\mathrm{in}} = \Delta G + T S_{\mathrm{gen}} = W_{\mathrm{min}} + T S_{\mathrm{gen}} .
 $$ (eq-lost-work)
 
-The term $T S_{\mathrm{gen}}$ is the **lost work**, and Eq. [](#eq-lost-work) is known as the Gouy-Stodola theorem. Every joule per kelvin of entropy generated anywhere in a process at 298 K costs 298 J of additional work. The free expansion on the [second law page](second-law.md#free-expansion) is an example: it generated 5.76 J/K and lost the 1718 J that a reversible expansion would have delivered.
+The term $T S_{\mathrm{gen}}$ is the **lost work**, and Eq. [](#eq-lost-work) is known as the Gouy-Stodola theorem [@doi.org/10.1002/9781119245964, chap. 3]. Every joule per kelvin of entropy generated anywhere in a process at 298 K costs 298 J of additional work. The free expansion on the [second law page](second-law.md#free-expansion) is an example: it generated 5.76 J/K and lost the 1718 J that a reversible expansion would have delivered.
 
 ## Exergy and second-law efficiency
 
@@ -58,12 +61,15 @@ This is the most work that heat $Q_H$ at $T_H$ can provide in surroundings at $T
 
 ### Amine scrubbing
 
-The most developed capture technology for flue gas is **amine scrubbing**. Flue gas flows up through an absorber column against a falling stream of an aqueous amine solution, such as monoethanolamine, at about 40 °C, and the amine binds CO2 chemically. The CO2-rich solution is pumped to a second column, the stripper, where it is heated to about 120 °C. The bound CO2 is released along with steam, the steam is condensed, and the regenerated amine is cooled and returned to the absorber [1]. Aqueous monoethanolamine processes need roughly 3.5 GJ of heat per tonne of CO2 in the stripper [1].
+The most developed capture technology for flue gas is **amine scrubbing**. Flue gas flows up through an absorber column against a falling stream of an aqueous amine solution, such as monoethanolamine, at about 40 °C, and the amine binds CO2 chemically. The CO2-rich solution is pumped to a second column, the stripper, where it is heated to about 120 °C. The bound CO2 is released along with steam, the steam is condensed, and the regenerated amine is cooled and returned to the absorber [@doi.org/10.1126/science.1176731]. Aqueous monoethanolamine processes need roughly 3.5 GJ of heat per tonne of CO2 in the stripper [@doi.org/10.1126/science.1176731].
 
 Taking $T_H = 120$ °C $= 393.15$ K and $T_0 = 298.15$ K, Eq. [](#eq-heat-work-equivalent) gives the work equivalent of this heat as
 
 $$
-(3.5\ \text{GJ/t})\left(1 - \frac{298.15}{393.15}\right) = (3.5\ \text{GJ/t})(0.242) = 0.85\ \text{GJ/t}.
+\begin{aligned}
+&(3.5\ \text{GJ/t})\left(1 - \frac{298.15}{393.15}\right) \\
+&\qquad = (3.5\ \text{GJ/t})(0.242) = 0.85\ \text{GJ/t}.
+\end{aligned}
 $$
 
 The minimum work for capturing 90% of the CO2 from coal flue gas at 13% is 0.153 GJ/t, so the second-law efficiency of the separation is about $0.153/0.85 = 18\%$, before counting the work of pumps and fans or of compressing the product. Most of the entropy is generated in four places. The solution is mostly water, and heating it to the stripper temperature and cooling it again moves large amounts of heat across finite temperature differences in the heat exchangers. Some of the heat goes into producing steam that leaves the stripper with the CO2. The chemical bond between CO2 and the amine is much stronger than the 5 to 7 kJ/mol the separation strictly needs. The absorber therefore runs with a large chemical potential difference, and the heat released there, near 40 °C, is too cool to reuse. Finally, gas and liquid flow through both columns with pressure drops.
@@ -114,20 +120,17 @@ For capture from air in the small-capture limit, with $\bar{w}_{\mathrm{min}} = 
 Capture from air faces two costs beyond the higher minimum work. The first is the volume of gas. The [first page of this module](co2-problem.md#air-volume-per-tonne-of-co2) showed that a tonne of CO2 is spread through $1.32 \times 10^6$ m$^3$ of air, and a process that captures half of the CO2 passing through it must therefore move $2.65 \times 10^6$ m$^3$ of air per tonne. Pushing air through a contactor against a pressure drop $\Delta P$ takes fan work $V\Delta P$ for a volume $V$, and all of that work is lost, because the air leaves at atmospheric pressure. For an assumed pressure drop of 100 Pa, chosen here for illustration, the fan work is
 
 $$
-(2.65 \times 10^6\ \text{m}^3)(100\ \text{Pa}) = 2.65 \times 10^8\ \text{J} = 0.26\ \text{GJ per tonne},
+\begin{aligned}
+&(2.65 \times 10^6\ \text{m}^3)(100\ \text{Pa}) \\
+&\qquad = 2.65 \times 10^8\ \text{J} \\
+&\qquad = 0.26\ \text{GJ per tonne},
+\end{aligned}
 $$
 
 more than half the minimum work of the separation itself. The second cost is the sorbent. To take up CO2 at a partial pressure of only 42.6 Pa, a sorbent must bind CO2 strongly, which raises the temperature or the energy needed to release it.
 
-Published designs show how large the gap is in practice. Keith and coworkers reported an energy input of 8.81 GJ of natural gas per tonne of CO2 for a direct air capture plant design based on an aqueous potassium hydroxide solution and a calcium carbonate cycle [2]. Compared with the small-capture minimum of 0.438 GJ per tonne, this corresponds to a second-law efficiency of about $0.438/8.81 = 5\%$. The comparison is approximate, because the heating value of natural gas is not identical to its work equivalent and the reported energy covers steps beyond the separation itself, but it shows that real capture from air uses more than an order of magnitude more energy than the thermodynamic minimum. House and coworkers discuss in detail why mature gas separations operate far from their thermodynamic limits, and what that implies for capture from air [3].
+Published designs show how large the gap is in practice. Keith and coworkers reported an energy input of 8.81 GJ of natural gas per tonne of CO2 for a direct air capture plant design based on an aqueous potassium hydroxide solution and a calcium carbonate cycle [@doi.org/10.1016/j.joule.2018.05.006]. Compared with the small-capture minimum of 0.438 GJ per tonne, this corresponds to a second-law efficiency of about $0.438/8.81 = 5\%$. The comparison is approximate, because the heating value of natural gas is not identical to its work equivalent and the reported energy covers steps beyond the separation itself, but it shows that real capture from air uses more than an order of magnitude more energy than the thermodynamic minimum. House and coworkers discuss in detail why mature gas separations operate far from their thermodynamic limits, and what that implies for capture from air [@doi.org/10.1073/pnas.1012253108].
 
-## References
-
-1. G. T. Rochelle, "Amine scrubbing for CO2 capture," *Science* **325**, 1652 (2009).
-2. D. W. Keith, G. Holmes, D. St. Angelo, and K. Heidel, "A process for capturing CO2 from the atmosphere," *Joule* **2**, 1573 (2018).
-3. K. Z. House, A. C. Baclig, M. Ranjan, E. A. van Nierop, J. Wilcox, and H. J. Herzog, "Economic and energetic analysis of capturing CO2 from ambient air," *Proceedings of the National Academy of Sciences* **108**, 20428 (2011).
-4. A. Bejan, *Advanced Engineering Thermodynamics*, 4th ed., Wiley (2016), Chapter 3. Entropy generation and lost work.
-
-% TODO (Colin): verify references 1 to 3, the 3.5 GJ/t stripper heat duty and
+% TODO (Colin): verify Rochelle 2009, Keith 2018, and House 2011, the 3.5 GJ/t stripper heat duty and
 % the 40 and 120 °C column temperatures (ref 1), and the 8.81 GJ/t figure
 % (ref 2). Consider adding a measured second-law efficiency range from ref 3.

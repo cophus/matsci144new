@@ -37,7 +37,10 @@ where $\mu_i^\circ$ is the chemical potential of species $i$ in its standard sta
 Substituting Eq. [](#eq-activity) into Eq. [](#eq-reaction-gibbs), and using $\sum_i \nu_i \ln a_i = \ln \prod_i a_i^{\nu_i}$,
 
 $$
-\Delta_r G = \sum_i \nu_i \mu_i^\circ + RT \sum_i \nu_i \ln a_i = \Delta_r G^\circ + RT \ln Q ,
+\begin{aligned}
+\Delta_r G &= \sum_i \nu_i \mu_i^\circ + RT \sum_i \nu_i \ln a_i \\
+&= \Delta_r G^\circ + RT \ln Q ,
+\end{aligned}
 $$ (eq-reaction-quotient)
 
 where $\Delta_r G^\circ = \sum_i \nu_i \mu_i^\circ$ is the standard reaction Gibbs energy, computed from tabulated data as on the [Gibbs free energy page](gibbs-energy.md#reaction-data-and-hesss-law), and
@@ -50,7 +53,7 @@ is the **reaction quotient**: the product of the activities of the products divi
 
 ## The law of mass action
 
-At equilibrium $\Delta_r G = 0$, and Eq. [](#eq-reaction-quotient) requires the reaction quotient to take a particular value, called the **equilibrium constant** $K$:
+At equilibrium $\Delta_r G = 0$, and Eq. [](#eq-reaction-quotient) requires the reaction quotient to take a particular value, called the **equilibrium constant** $K$ [@doi.org/10.1201/9781315119038, chaps. 11 and 12; @doi.org/10.1093/oso/9780192895547.001.0001, chap. 5]:
 
 $$
 K = Q_{\mathrm{eq}} = \prod_i a_{i,\mathrm{eq}}^{\nu_i} = \exp\!\left(-\frac{\Delta_r G^\circ}{RT}\right).
@@ -61,7 +64,10 @@ This is the **law of mass action**. The equilibrium constant depends only on tem
 For a reaction among ideal gases, $a_i = p_i/P^\circ$, and writing each partial pressure as $p_i = x_i P$ with mole fraction $x_i$ and total pressure $P$,
 
 $$
-K = \prod_i \left(\frac{x_i P}{P^\circ}\right)^{\nu_i} = \left(\prod_i x_i^{\nu_i}\right)\left(\frac{P}{P^\circ}\right)^{\Delta\nu},
+\begin{aligned}
+K &= \prod_i \left(\frac{x_i P}{P^\circ}\right)^{\nu_i} \\
+&= \left(\prod_i x_i^{\nu_i}\right)\left(\frac{P}{P^\circ}\right)^{\Delta\nu},
+\end{aligned}
 $$ (eq-k-pressure)
 
 where $\Delta\nu = \sum_i \nu_i$ is the change in the number of moles of gas per mole of reaction. $K$ itself does not depend on pressure. If a reaction increases the number of gas molecules ($\Delta\nu > 0$), raising the pressure must lower the product of mole fractions: the equilibrium shifts toward the side with fewer gas molecules. This is Le Chatelier's principle, derived here rather than assumed.
@@ -78,8 +84,8 @@ If the reaction Gibbs energy did not depend on composition, $G(\xi)$ would be a 
 **Gibbs free energy against extent of reaction** for 1 mol CH$_4$ and 1 mol H$_2$O at 900 K and 1 bar: the sum of pure-species values (gray dashed), the mixing term (blue), and their total (red), whose minimum at $\xi = 0.373$ mol is the equilibrium composition (gold dot).
 :::
 
-% TODO: reaction-gibbs widget from S2 (G against extent with T and P sliders),
-% if Colin picks it.
+:::{anywidget} ../../widgets/reaction-gibbs.js
+:::
 
 ## Steam methane reforming
 
@@ -94,14 +100,19 @@ From the [data tables](../../appendix/data-tables.md), Eq. [](#eq-hess) gives $\
 At 900 K, $\Delta_r G^\circ = 206.17 - (900)(0.21462) = 13.01$ kJ/mol, and
 
 $$
-K = \exp\!\left(-\frac{13{,}010\ \text{J/mol}}{(8.314\ \text{J/(mol K)})(900\ \text{K})}\right) = 0.176 .
+\begin{aligned}
+K &= \exp\!\left(-\frac{13{,}010\ \text{J/mol}}{(8.314\ \text{J/(mol K)})(900\ \text{K})}\right) \\
+&= 0.176 .
+\end{aligned}
 $$
 
 Starting from 1 mol of CH4 and 1 mol of H2O, at extent $\xi$ the mixture holds $1-\xi$ mol each of CH4 and H2O, $\xi$ mol of CO, and $3\xi$ mol of H2, for a total of $2 + 2\xi$ mol. With $\Delta\nu = +2$, Eq. [](#eq-k-pressure) at total pressure $P$ becomes
 
 $$
-K = \frac{x_{\mathrm{CO}}\, x_{\mathrm{H_2}}^3}{x_{\mathrm{CH_4}}\, x_{\mathrm{H_2O}}}\left(\frac{P}{P^\circ}\right)^2
-= \frac{\xi\,(3\xi)^3}{(1-\xi)^2 (2+2\xi)^2}\left(\frac{P}{P^\circ}\right)^2 .
+\begin{aligned}
+K &= \frac{x_{\mathrm{CO}}\, x_{\mathrm{H_2}}^3}{x_{\mathrm{CH_4}}\, x_{\mathrm{H_2O}}}\left(\frac{P}{P^\circ}\right)^2 \\
+&= \frac{\xi\,(3\xi)^3}{(1-\xi)^2 (2+2\xi)^2}\left(\frac{P}{P^\circ}\right)^2 .
+\end{aligned}
 $$
 
 Solving numerically at $P = 1$ bar gives $\xi = 0.373$ mol: 37% of the methane reacts, and the equilibrium gas is 41% H2 and 23% CH4 by mole. At 10 bar the same equation gives $\xi = 0.126$, because the reaction makes more gas molecules than it consumes and pressure pushes it back. At 1100 K, where $K = 26.3$, it gives $\xi = 0.815$ at 1 bar. Industrial reformers therefore run hot and use excess steam, and the CO is converted to more hydrogen by the water-gas shift reaction, $\mathrm{CO} + \mathrm{H_2O} \rightleftharpoons \mathrm{CO_2} + \mathrm{H_2}$, which is exothermic ($\Delta_r H^\circ = -41.15$ kJ/mol) and favored at lower temperature. The two reactions together give $\mathrm{CH_4} + 2\mathrm{H_2O} \rightarrow \mathrm{CO_2} + 4\mathrm{H_2}$, one mole of CO2 for every four of H2, or $44.01/(4 \times 2.016) = 5.46$ kg of CO2 per kg of hydrogen from the stoichiometry alone, before counting the methane burned to heat the reformer.
@@ -139,16 +150,13 @@ Ammonia, made from nitrogen and hydrogen, is the basis of nitrogen fertilizer an
 When pure solids or liquids take part in a reaction, their activities are one and they drop out of $Q$ and $K$. Heating limestone releases CO2,
 
 $$
-\mathrm{CaCO_3(s)} \rightleftharpoons \mathrm{CaO(s)} + \mathrm{CO_2(g)}, \qquad K = \frac{p_{\mathrm{CO_2}}}{P^\circ},
+\begin{gathered}
+\mathrm{CaCO_3(s)} \rightleftharpoons \mathrm{CaO(s)} + \mathrm{CO_2(g)}, \\
+K = \frac{p_{\mathrm{CO_2}}}{P^\circ},
+\end{gathered}
 $$
 
 so the equilibrium constant is the CO2 pressure in equilibrium with the two solids. With $\Delta_r H^\circ = 179.17$ kJ/mol and $\Delta_r S^\circ = 160.19$ J/(mol K) from the data tables, the equilibrium CO2 pressure reaches 1 bar at $T = 179{,}170/160.19 = 1119$ K, or 846 °C, in the constant-$\Delta_r H^\circ$ approximation. Below this temperature, CaO takes up CO2 from any gas whose CO2 partial pressure exceeds the equilibrium value, and above it, CaCO3 releases pure CO2. This reaction is the calcium loop in the direct air capture process described on the [separations page](../entropy/separations.md#capture-from-air), where the calcination step needs heat at high temperature. The same kind of equilibrium between a metal, its oxide, and oxygen gas is the subject of the [next page](ellingham.md).
-
-## References
-
-1. D. R. Gaskell and D. E. Laughlin, *Introduction to the Thermodynamics of Materials*, 6th ed., CRC Press (2017), Chapters 11 and 12.
-2. D. V. Schroeder, *An Introduction to Thermal Physics*, Addison-Wesley (2000), Chapter 5.
-3. M. W. Chase Jr., *NIST-JANAF Thermochemical Tables*, 4th ed., Journal of Physical and Chemical Reference Data Monograph 9 (1998).
 
 % TODO (Colin): the SMR, NH3, and CaCO3 numbers use constant dH and dS from
 % 298 K data; consider replacing with JANAF dG(T) values for the high-T cases.

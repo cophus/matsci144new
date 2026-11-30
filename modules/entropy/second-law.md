@@ -10,7 +10,7 @@ Two ways of doubling the volume of 1 mol of ideal gas at 298 K show the differen
 
 ## Entropy
 
-Clausius defined the change in **entropy** $S$ of a system as the heat it absorbs along a reversible path, divided by the absolute temperature at which the heat is absorbed:
+Clausius defined the change in **entropy** $S$ of a system as the heat it absorbs along a reversible path, divided by the absolute temperature at which the heat is absorbed [@callen1985, chaps. 1 to 4; @doi.org/10.1201/9781420005851, chaps. 3 and 6]:
 
 $$
 \dd S = \frac{\delta Q_{\mathrm{rev}}}{T}, \qquad \Delta S = \int_1^2 \frac{\delta Q_{\mathrm{rev}}}{T}.
@@ -69,7 +69,7 @@ $$ (eq-absolute-entropy)
 
 where $\bar{C}_P(T')$ is the molar heat capacity of whichever phase is stable at the integration temperature $T'$, and $\Delta \bar{H}_{\mathrm{tr}}$ is the molar enthalpy of each transition, such as melting or boiling. The integral stays finite at its lower limit because heat capacities fall to zero as $T \to 0$, which is itself a consequence of the third law. For water at 1 atm, melting at 273.15 K with $\Delta \bar{H}_{\mathrm{fus}} = 6.01$ kJ/mol adds $6010/273.15 = 22.0$ J/(mol K), and boiling at 373.15 K with $\Delta \bar{H}_{\mathrm{vap}} = 40.65$ kJ/mol adds $40{,}650/373.15 = 108.9$ J/(mol K). Gases have much larger entropies than solids and liquids because of these latent heat terms and because each molecule has a large volume to move in.
 
-Measuring $\bar{C}_P$ from near 0 K and the latent heats gives the **standard molar entropies** $\bar{S}^\circ$ tabulated at 298.15 K and 1 bar, such as 130.68 J/(mol K) for H2 gas, 69.95 for liquid water, and 5.74 for graphite [4]. Some solids keep a **residual entropy** at 0 K because they freeze into one of many equivalent disordered arrangements; ice, with its disordered hydrogen positions, keeps about $R\ln(3/2) = 3.4$ J/(mol K), as Pauling showed [5]. Module 2 combines tabulated absolute entropies into reaction entropies, $\Delta_r S^\circ = \sum_i \nu_i \bar{S}_i^\circ$.
+Measuring $\bar{C}_P$ from near 0 K and the latent heats gives the **standard molar entropies** $\bar{S}^\circ$ tabulated at 298.15 K and 1 bar, such as 130.68 J/(mol K) for H2 gas, 69.95 for liquid water, and 5.74 for graphite [@doi.org/10.18434/T4D303]. Some solids keep a **residual entropy** at 0 K because they freeze into one of many equivalent disordered arrangements; ice, with its disordered hydrogen positions, keeps about $R\ln(3/2) = 3.4$ J/(mol K), as Pauling showed [@doi.org/10.1021/ja01315a102]. Module 2 combines tabulated absolute entropies into reaction entropies, $\Delta_r S^\circ = \sum_i \nu_i \bar{S}_i^\circ$.
 
 ## Entropy generation
 
@@ -94,7 +94,11 @@ This is positive only if $T_H > T_C$, which is the second law's explanation of w
 Heating 1 kg of water from 20 °C to 80 °C ($T_1 = 293.15$ K to $T_2 = 353.15$ K) shows how staging reduces entropy generation. Water has a heat capacity of $C = 4184$ J/K per kilogram, nearly independent of temperature. Its entropy change is fixed by its end states, and evaluating Eq. [](#eq-clausius-entropy) along a reversible path, with $\delta Q_{\mathrm{rev}} = C\, \dd T$, gives
 
 $$
-\Delta S_{\mathrm{water}} = \int_{T_1}^{T_2} \frac{C\, \dd T}{T} = C \ln\!\left(\frac{T_2}{T_1}\right) = (4184\ \text{J/K}) \ln\!\left(\frac{353.15}{293.15}\right) = 779.1\ \text{J/K}.
+\begin{aligned}
+\Delta S_{\mathrm{water}} &= \int_{T_1}^{T_2} \frac{C\, \dd T}{T} = C \ln\!\left(\frac{T_2}{T_1}\right) \\
+&= (4184\ \text{J/K}) \ln\!\left(\frac{353.15}{293.15}\right) \\
+&= 779.1\ \text{J/K}.
+\end{aligned}
 $$
 
 If all of the heat, $Q = C(T_2 - T_1) = 251.0$ kJ, comes from a single reservoir at 80 °C, the reservoir loses $251{,}040/353.15 = 710.9$ J/K, and $S_{\mathrm{gen}} = 779.1 - 710.9 = 68.2$ J/K. If the water is instead heated in two stages, from a reservoir at 50 °C and then one at 80 °C, each supplying half the heat, the reservoirs lose $125{,}520/323.15 + 125{,}520/353.15 = 743.9$ J/K, and $S_{\mathrm{gen}} = 35.2$ J/K. [](#fig-heating-stages) extends this to $N$ equally spaced reservoirs. The entropy generated falls roughly as $1/N$, and it reaches zero only with infinitely many reservoirs, each a vanishingly small step hotter than the water. That limit is the reversible heating path that Eq. [](#eq-clausius-entropy) assumes.
@@ -112,7 +116,7 @@ If all of the heat, $Q = C(T_2 - T_1) = 251.0$ kJ, comes from a single reservoir
 
 ## Entropy from counting
 
-Boltzmann gave entropy a molecular meaning. A macroscopic state, specified by quantities such as $U$, $V$, and $N$, can be realized by an enormous number $\Omega$ of microscopic arrangements of the molecules, called **microstates**. Boltzmann's entropy is
+Boltzmann gave entropy a molecular meaning [@doi.org/10.1093/oso/9780192895547.001.0001, chaps. 2 and 3]. A macroscopic state, specified by quantities such as $U$, $V$, and $N$, can be realized by an enormous number $\Omega$ of microscopic arrangements of the molecules, called **microstates**. Boltzmann's entropy is
 
 $$
 S = k_B \ln \Omega ,
@@ -131,13 +135,22 @@ $$ (eq-lattice-omega)
 For $N = 2$ molecules on $J = 4$ cells, $\Omega = 4!/(2!\,2!) = 6$, the six arrangements drawn in [](#fig-lattice-microstates). For a macroscopic gas the factorials are enormous, and we use [Stirling's approximation](../review/math-review.md#stirlings-approximation), $\ln N! \approx N \ln N - N$, on each of the three factorials:
 
 $$
-\ln \Omega \approx \big(J \ln J - J\big) - \big(N \ln N - N\big) - \big[(J - N)\ln(J - N) - (J - N)\big] = J \ln J - N \ln N - (J - N) \ln(J - N).
+\begin{aligned}
+\ln \Omega &\approx \big(J \ln J - J\big) \\
+&\quad - \big(N \ln N - N\big) \\
+&\quad - \big[(J - N)\ln(J - N) - (J - N)\big] \\
+&= J \ln J - N \ln N \\
+&\quad - (J - N) \ln(J - N).
+\end{aligned}
 $$
 
 The linear terms cancel. Writing $J \ln J = N \ln J + (J - N) \ln J$ and collecting terms gives $\ln \Omega = -N \ln(N/J) - (J - N) \ln((J - N)/J)$. With the occupancy $x = N/J$, the fraction of cells that hold a molecule,
 
 $$
-S = k_B \ln \Omega = -k_B J \left[x \ln x + (1 - x) \ln(1 - x)\right].
+\begin{aligned}
+S &= k_B \ln \Omega \\
+&= -k_B J \left[x \ln x + (1 - x) \ln(1 - x)\right].
+\end{aligned}
 $$ (eq-lattice-entropy)
 
 :::{figure} ../../assets/figures/lattice-microstates.svg
@@ -151,7 +164,11 @@ $$ (eq-lattice-entropy)
 A gas at 1 bar and 298 K is dilute, with about one cell in a thousand occupied, which means $x \ll 1$. Then $\ln(1 - x) \approx -x$ and $(1 - x)\ln(1 - x) \approx -x$, which reduces Eq. [](#eq-lattice-entropy) to
 
 $$
-S \approx k_B J (x - x \ln x) = N k_B \left[\ln\!\left(\frac{J}{N}\right) + 1\right] = N k_B \left[\ln\!\left(\frac{V}{N v_0}\right) + 1\right].
+\begin{aligned}
+S &\approx k_B J (x - x \ln x) \\
+&= N k_B \left[\ln\!\left(\frac{J}{N}\right) + 1\right] \\
+&= N k_B \left[\ln\!\left(\frac{V}{N v_0}\right) + 1\right].
+\end{aligned}
 $$
 
 When the gas expands at constant temperature from $V_1$ to $V_2$, the cell size and the number of molecules do not change, and the entropy rises by
@@ -169,12 +186,4 @@ Doubling the volume doubles the number of cells available to each molecule, and 
 % TODO: mixing-box or expansion-paths widget from S2 (partition removal and
 % microstate counting), if it ships.
 
-## References
-
-1. D. V. Schroeder, *An Introduction to Thermal Physics*, Addison-Wesley (2000), Chapters 2 and 3.
-2. H. B. Callen, *Thermodynamics and an Introduction to Thermostatistics*, 2nd ed., Wiley (1985), Chapters 1 to 4.
-3. R. T. DeHoff, *Thermodynamics in Materials Science*, 2nd ed., CRC Press (2006), Chapters 3 and 6.
-4. NIST Chemistry WebBook, NIST Standard Reference Database 69, https://webbook.nist.gov/chemistry/.
-5. L. Pauling, "The structure and entropy of ice and of other crystals with some randomness of atomic arrangement," *Journal of the American Chemical Society* **57**, 2680 (1935).
-
-% TODO (Colin): verify the water latent heats and references 4 and 5.
+% TODO (Colin): verify the water latent heats, the NIST WebBook values, and Pauling 1935.

@@ -4,7 +4,7 @@ The [fuel cells page](fuel-cells.md) used the bound $W_{\mathrm{other}} \leq -\D
 
 ## Open circuit as constrained equilibrium
 
-A fuel cell at open circuit, with no current flowing, is in a special kind of equilibrium. Each electrode reaction is at equilibrium, and the ions that the electrolyte conducts are in equilibrium across it, but the electrons are not, because the electrolyte blocks them and the external circuit is open. This **constrained equilibrium** is what produces a voltage.
+A fuel cell at open circuit, with no current flowing, is in a special kind of equilibrium [@bard2001, chap. 2; @doi.org/10.1201/9781315119038, chap. 15]. Each electrode reaction is at equilibrium, and the ions that the electrolyte conducts are in equilibrium across it, but the electrons are not, because the electrolyte blocks them and the external circuit is open. This **constrained equilibrium** is what produces a voltage.
 
 Charged species carry electrical as well as chemical energy. Moving one mole of a species with charge number $z_i$ (for example $z = -2$ for O$^{2-}$, $z = -1$ for an electron) into a phase at electric potential $\phi$ takes the chemical work $\mu_i$ plus the electrical work $z_i F\phi$, where $F$ is the Faraday constant. The quantity that must be equal between two phases at equilibrium is therefore the **electrochemical potential**
 
@@ -18,10 +18,10 @@ Consider the solid oxide fuel cell of [](#fig-fuel-cell-schematic) on the fuel c
 
 $$
 \begin{aligned}
-\text{cathode:}\quad & \mathrm{O_2} + 4e^-_{\mathrm{c}} \rightleftharpoons 2\mathrm{O}^{2-}_{\mathrm{c}}, &
-\mu_{\mathrm{O_2}} + 4\tilde{\mu}_{e,\mathrm{c}} &= 2\tilde{\mu}_{\mathrm{O^{2-}},\mathrm{c}} ,\\
-\text{anode:}\quad & 2\mathrm{H_2} + 2\mathrm{O}^{2-}_{\mathrm{a}} \rightleftharpoons 2\mathrm{H_2O} + 4e^-_{\mathrm{a}}, &
-2\mu_{\mathrm{H_2}} + 2\tilde{\mu}_{\mathrm{O^{2-}},\mathrm{a}} &= 2\mu_{\mathrm{H_2O}} + 4\tilde{\mu}_{e,\mathrm{a}} ,
+\text{cathode:}\ & \mathrm{O_2} + 4e^-_{\mathrm{c}} \rightleftharpoons 2\mathrm{O}^{2-}_{\mathrm{c}}, \\
+& \mu_{\mathrm{O_2}} + 4\tilde{\mu}_{e,\mathrm{c}} = 2\tilde{\mu}_{\mathrm{O^{2-}},\mathrm{c}} , \\
+\text{anode:}\ & 2\mathrm{H_2} + 2\mathrm{O}^{2-}_{\mathrm{a}} \rightleftharpoons 2\mathrm{H_2O} + 4e^-_{\mathrm{a}}, \\
+& 2\mu_{\mathrm{H_2}} + 2\tilde{\mu}_{\mathrm{O^{2-}},\mathrm{a}} = 2\mu_{\mathrm{H_2O}} + 4\tilde{\mu}_{e,\mathrm{a}} ,
 \end{aligned}
 $$
 
@@ -41,10 +41,13 @@ with $n_e = 4$ electrons for the reaction as written, or $n_e = 2$ per mole of H
 
 ## The Nernst equation
 
-Substituting the [reaction quotient form](chemical-equilibrium.md#activities-and-the-reaction-quotient) of the reaction Gibbs energy, $\Delta_r G = \Delta_r G^\circ + RT\ln Q$, into Eq. [](#eq-ocv) gives the **Nernst equation**,
+Substituting the [reaction quotient form](chemical-equilibrium.md#activities-and-the-reaction-quotient) of the reaction Gibbs energy, $\Delta_r G = \Delta_r G^\circ + RT\ln Q$, into Eq. [](#eq-ocv) gives the **Nernst equation** [@doi.org/10.1002/9781119191766, chap. 2],
 
 $$
-\mathsf{V} = \mathsf{V}^\circ - \frac{RT}{n_e F}\ln Q, \qquad \mathsf{V}^\circ = -\frac{\Delta_r G^\circ}{n_e F},
+\begin{aligned}
+\mathsf{V} &= \mathsf{V}^\circ - \frac{RT}{n_e F}\ln Q, \\
+\mathsf{V}^\circ &= -\frac{\Delta_r G^\circ}{n_e F},
+\end{aligned}
 $$ (eq-nernst)
 
 where $\mathsf{V}^\circ$ is the standard cell voltage, with every species at unit activity, and $Q = \prod_i a_i^{\nu_i}$ is the reaction quotient. For the hydrogen cell, $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O}$ with $n_e = 2$ and ideal gases,
@@ -58,7 +61,10 @@ where $a_{\mathrm{H_2O}} = 1$ if the water forms as a liquid and $a_{\mathrm{H_2
 The dependence is logarithmic and weak. At 298.15 K, $RT/2F = 12.85$ mV, so a tenfold change in the hydrogen pressure changes the voltage by $12.85 \times \ln 10 = 29.6$ mV. A PEM cell at 298 K fed pure hydrogen at 1 bar and air with $p_{\mathrm{O_2}} = 0.21$ bar, producing liquid water, has
 
 $$
-\mathsf{V} = 1.229\ \text{V} + (0.01285\ \text{V})\ln\!\left(0.21^{1/2}\right) = 1.229\ \text{V} - 0.010\ \text{V} = 1.219\ \text{V}.
+\begin{aligned}
+\mathsf{V} &= 1.229\ \text{V} + (0.01285\ \text{V})\ln\!\left(0.21^{1/2}\right) \\
+&= 1.229\ \text{V} - 0.010\ \text{V} = 1.219\ \text{V}.
+\end{aligned}
 $$
 
 Using air instead of pure oxygen costs only 10 mV.
@@ -68,7 +74,10 @@ Using air instead of pure oxygen costs only 10 mV.
 The Nernst equation matters more in a solid oxide fuel cell, where the water leaves as vapor in the fuel stream. As hydrogen flows along the anode it is converted to water, the ratio $p_{\mathrm{H_2}}/p_{\mathrm{H_2O}}$ falls, and so does the local voltage. At 1073 K, the standard voltage for water vapor is $\mathsf{V}^\circ = 1.006$ V (from the temperature dependence below) and $RT/2F = 46.2$ mV. With air on the cathode, a fuel of 97% H2 and 3% H2O at the inlet gives
 
 $$
-\mathsf{V} = 1.006 + 0.0462\ln\!\left(\frac{0.97 \times 0.21^{1/2}}{0.03}\right) = 1.006 + 0.0462 \times 2.696 = 1.131\ \text{V}.
+\begin{aligned}
+\mathsf{V} &= 1.006 + 0.0462\ln\!\left(\frac{0.97 \times 0.21^{1/2}}{0.03}\right) \\
+&= 1.006 + 0.0462 \times 2.696 = 1.131\ \text{V}.
+\end{aligned}
 $$
 
 Where half the hydrogen has been used, the gas is 48.5% H2 and 51.5% H2O and $\mathsf{V} = 0.967$ V, and at 90% **fuel utilization** it is 9.7% H2 and 90.3% H2O and $\mathsf{V} = 0.867$ V. [](#fig-fuel-utilization) shows the full curve. Because the electrode is a single conductor, the whole cell runs at one voltage, which can be no higher than the lowest local open-circuit voltage, the one at the fuel exit. A cell that uses more of its fuel therefore runs at a lower voltage, and real systems balance fuel utilization against voltage.
@@ -81,8 +90,8 @@ Where half the hydrogen has been used, the gas is 48.5% H2 and 51.5% H2O and $\m
 **Nernst voltage against fuel utilization** for a solid oxide fuel cell at 1073 K with air on the cathode and a fuel entering at 97% H$_2$ and 3% H$_2$O (red); the dashed line marks the standard voltage $\mathsf{V}^\circ$ at equal H$_2$ and H$_2$O pressures with pure O$_2$.
 :::
 
-% TODO: nernst widget from S2 (fuel, T, and partial pressure sliders), placed
-% here when it ships.
+:::{anywidget} ../../widgets/nernst.js
+:::
 
 ## Temperature dependence
 
@@ -147,7 +156,10 @@ Running a hydrogen fuel cell backward, by applying a voltage larger than its ope
 The electrolyzer also exchanges heat. At constant pressure, with the electrical work $W_{\mathrm{in}} = n_e F\mathsf{V}$ done on the cell, the first law gives the heat absorbed per mole of H2 as $Q = \Delta_r H - n_e F\mathsf{V}$, where $\Delta_r H = +285.83$ kJ/mol for splitting liquid water. The heat is zero at the **thermoneutral voltage**
 
 $$
-\mathsf{V}_{\mathrm{tn}} = \frac{\Delta_r H}{n_e F} = \frac{285{,}830\ \text{J/mol}}{2 \times 96{,}485\ \text{C/mol}} = 1.481\ \text{V}.
+\begin{aligned}
+\mathsf{V}_{\mathrm{tn}} &= \frac{\Delta_r H}{n_e F} = \frac{285{,}830\ \text{J/mol}}{2 \times 96{,}485\ \text{C/mol}} \\
+&= 1.481\ \text{V}.
+\end{aligned}
 $$
 
 Between 1.229 V and 1.481 V the cell absorbs heat from its surroundings, and above 1.481 V it releases heat. Practical electrolyzers run above the thermoneutral voltage because of the losses described on the next page.
@@ -155,12 +167,6 @@ Between 1.229 V and 1.481 V the cell absorbs heat from its surroundings, and abo
 Per kilogram of hydrogen (496.1 mol), the minimum electrical work is $(496.1)(237.14\ \text{kJ}) = 117.6$ MJ, or 32.7 kWh, and operating at the thermoneutral voltage takes 39.4 kWh. An electrolyzer cell operating at an assumed 1.8 V would use $1.8\ \text{V} \times 2 \times 96{,}485\ \text{C/mol} \times 496.1\ \text{mol} = 172$ MJ, or 47.9 kWh per kilogram, for a second-law efficiency of $\eta_{\mathrm{II}} = W_{\mathrm{min}}/W_{\mathrm{actual}} = 1.229/1.8 = 68\%$.
 
 High-temperature steam electrolysis, in a solid oxide cell run backward, takes advantage of Eq. [](#eq-dvdt). At 1073 K the reversible voltage for steam is 1.006 V, so less electricity is needed per mole of hydrogen, and the difference, $-T\Delta_r S = 47.7$ kJ/mol, is supplied as heat. That heat is not free: its exergy at 1073 K is $47.7 \times (1 - 298/1073) = 34.4$ kJ/mol by the [exergy of heat](../entropy/separations.md#heat-driven-separations). Steam electrolysis therefore saves the most when the heat is a byproduct of another process that would otherwise be wasted.
-
-## References
-
-1. R. O'Hayre, S.-W. Cha, W. G. Colella, and F. B. Prinz, *Fuel Cell Fundamentals*, 3rd ed., Wiley (2016), Chapter 2.
-2. A. J. Bard and L. R. Faulkner, *Electrochemical Methods: Fundamentals and Applications*, 2nd ed., Wiley (2001), Chapter 2.
-3. D. R. Gaskell and D. E. Laughlin, *Introduction to the Thermodynamics of Materials*, 6th ed., CRC Press (2017), Chapter 15.
 
 % TODO (Colin): consider citing a measured electrolyzer cell voltage or energy
 % use per kg H2 in place of the assumed 1.8 V example.

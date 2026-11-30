@@ -47,15 +47,19 @@ where $n$ is the amount of gas, $R = 8.314$ J/(mol K) is the gas constant, and $
 In an adiabatic step no heat crosses the boundary, $\delta Q = 0$, and the first law gives $\dd U = -\delta W = -P\,\dd V$. Any work the gas does comes out of its internal energy: the gas cools as it expands. With $\dd U = n\bar{C}_V\,\dd T$, where $\bar{C}_V$ is the molar heat capacity at constant volume, and $P = nRT/V$,
 
 $$
-n\bar{C}_V\,\dd T = -\frac{nRT}{V}\,\dd V
-\qquad \Rightarrow \qquad
-\bar{C}_V \frac{\dd T}{T} = -R\,\frac{\dd V}{V}.
+\begin{aligned}
+n\bar{C}_V\,\dd T &= -\frac{nRT}{V}\,\dd V \\
+\Rightarrow \qquad \bar{C}_V \frac{\dd T}{T} &= -R\,\frac{\dd V}{V}.
+\end{aligned}
 $$
 
 Integrating from $(T_1, V_1)$ to $(T_2, V_2)$ with $\bar{C}_V$ constant gives $\bar{C}_V \ln(T_2/T_1) = -R\ln(V_2/V_1)$, or $T_2 V_2^{R/\bar{C}_V} = T_1 V_1^{R/\bar{C}_V}$. The ratio of heat capacities $\gamma = \bar{C}_P/\bar{C}_V$ simplifies the exponent: with $\bar{C}_P = \bar{C}_V + R$ from Eq. [](#eq-cp-cv), $R/\bar{C}_V = \gamma - 1$. A reversible adiabatic step of an ideal gas therefore follows
 
 $$
-T V^{\gamma - 1} = \text{constant}, \qquad P V^{\gamma} = \text{constant},
+\begin{aligned}
+T V^{\gamma - 1} &= \text{constant}, \\
+P V^{\gamma} &= \text{constant},
+\end{aligned}
 $$ (eq-adiabat)
 
 where the second form follows from substituting $T = PV/nR$ into the first. For a monatomic gas $\gamma = \frac{5}{2}R / \frac{3}{2}R = \frac{5}{3}$, and for a diatomic gas such as N2 or air $\gamma = \frac{7}{2}R/\frac{5}{2}R = 1.4$. The work done by the gas equals its loss of internal energy,
@@ -68,7 +72,7 @@ A reversible adiabatic step exchanges no heat, and Eq. [](#eq-clausius-entropy) 
 
 ## The Carnot cycle
 
-Sadi Carnot described this cycle in 1824 [1]. Its four reversible steps, numbered by the states between them, are [2, 3]:
+Sadi Carnot described this cycle in 1824 [@carnot1824]. Its four reversible steps, numbered by the states between them, are [@doi.org/10.1093/oso/9780192895547.001.0001, chap. 4; @cengel, chaps. 6 and 7]:
 
 1. **1 to 2, isothermal expansion at $T_H$.** The gas is in contact with the hot reservoir and absorbs heat $Q_H$ while it expands from $V_1$ to $V_2$.
 2. **2 to 3, adiabatic expansion.** The gas is insulated and keeps expanding, from $V_2$ to $V_3$, and cools from $T_H$ to $T_C$.
@@ -78,14 +82,19 @@ Sadi Carnot described this cycle in 1824 [1]. Its four reversible steps, numbere
 Every heat exchange happens at a temperature equal to that of the reservoir, which is what makes the cycle reversible. From Eq. [](#eq-isothermal-work), the heat absorbed in step 1 to 2 and the magnitude of the heat rejected in step 3 to 4 are
 
 $$
-Q_H = nRT_H \ln\!\left(\frac{V_2}{V_1}\right), \qquad
-Q_C = nRT_C \ln\!\left(\frac{V_3}{V_4}\right).
+\begin{aligned}
+Q_H &= nRT_H \ln\!\left(\frac{V_2}{V_1}\right), \\
+Q_C &= nRT_C \ln\!\left(\frac{V_3}{V_4}\right).
+\end{aligned}
 $$
 
 The two adiabats connect the volumes. Applying Eq. [](#eq-adiabat) to step 2 to 3 and to step 4 to 1,
 
 $$
-T_H V_2^{\gamma - 1} = T_C V_3^{\gamma - 1}, \qquad T_H V_1^{\gamma - 1} = T_C V_4^{\gamma - 1}.
+\begin{aligned}
+T_H V_2^{\gamma - 1} &= T_C V_3^{\gamma - 1}, \\
+T_H V_1^{\gamma - 1} &= T_C V_4^{\gamma - 1}.
+\end{aligned}
 $$
 
 Dividing the first equation by the second gives $(V_2/V_1)^{\gamma-1} = (V_3/V_4)^{\gamma-1}$, which means $V_3/V_4 = V_2/V_1$. The logarithms in $Q_H$ and $Q_C$ are therefore equal, and
@@ -145,9 +154,8 @@ The Carnot cycle is a rectangle on a T-S diagram: the isotherms are horizontal l
 
 The T-S diagram also shows why no other reversible cycle between the same two temperatures does better. Any reversible cycle that stays between $T_C$ and $T_H$ absorbs heat over some part of the cycle, where its entropy rises by $\Delta S$, and rejects heat over the rest, where its entropy falls by the same $\Delta S$. The heat absorbed is at most $T_H\Delta S$, because no heat is absorbed above $T_H$, and the heat rejected is at least $T_C\Delta S$, because none is rejected below $T_C$. Together, $Q_C/Q_H \geq T_C/T_H$, and the efficiency is at most the Carnot value. A cycle that absorbs any of its heat below $T_H$, or rejects any above $T_C$, falls short. The [next page](carnot-theorem.md) extends the result to every engine, reversible or not.
 
-% TODO: S2 widget carnot-cycle.js (animated piston linked to P-V and T-S
-% diagrams, T_H, T_C, and V2/V1 sliders). Place it here when Colin relays the
-% embed line, e.g. :::{anywidget} ../../widgets/carnot-cycle.js
+:::{anywidget} ../../widgets/carnot-cycle.js
+:::
 
 ## Carnot efficiencies of real heat sources
 
@@ -162,11 +170,5 @@ The Carnot efficiency sets an upper bound on the work any heat source can provid
 | 600 °C | 873.15 | 0.659 |
 
 Geothermal resources lie in the range of the first four rows. Even a reversible engine running on 150 °C water could turn only 30% of the heat it absorbs into work, and the [geothermal page](geothermal.md) shows that the real limit for a stream of hot water that cools as it gives up heat is lower still. Steam turbines in fossil-fuel plants run with steam at around 600 °C, which is one reason they convert a larger fraction of their heat.
-
-## References
-
-1. S. Carnot, *Réflexions sur la puissance motrice du feu*, Bachelier, Paris (1824).
-2. D. V. Schroeder, *An Introduction to Thermal Physics*, Addison-Wesley (2000), Chapter 4.
-3. Y. A. Çengel and M. A. Boles, *Thermodynamics: An Engineering Approach*, McGraw-Hill, Chapters 6 and 7.
 
 % TODO (Colin): check the references and the edition of Çengel and Boles.

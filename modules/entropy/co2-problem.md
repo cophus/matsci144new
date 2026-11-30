@@ -1,19 +1,19 @@
 # The CO2 Problem and the Ideal Gas
 
-Burning fossil fuels has raised the concentration of carbon dioxide in the atmosphere from about 280 ppm before the industrial revolution to about 420 ppm today [1], and fossil fuel combustion and cement production now emit about 37 billion tonnes of CO2 per year [2]. One response is to capture CO2 before or after it enters the atmosphere and store it underground. Capture can target the exhaust of power plants and factories, where CO2 is relatively concentrated, or the air itself, where it is dilute. This module answers a thermodynamic question about both routes: the least amount of work needed to separate CO2 from a gas mixture, and how that minimum depends on the CO2 concentration. The answer needs the first and second laws of thermodynamics, entropy, and the entropy of mixing, and it starts with the gas itself.
+Burning fossil fuels has raised the concentration of carbon dioxide in the atmosphere from about 280 ppm before the industrial revolution to about 420 ppm today [@noaagml], and fossil fuel combustion and cement production now emit about 37 billion tonnes of CO2 per year [@doi.org/10.5194/essd-15-5301-2023]. One response is to capture CO2 before or after it enters the atmosphere and store it underground. Capture can target the exhaust of power plants and factories, where CO2 is relatively concentrated, or the air itself, where it is dilute. This module answers a thermodynamic question about both routes: the least amount of work needed to separate CO2 from a gas mixture, and how that minimum depends on the CO2 concentration. The answer needs the first and second laws of thermodynamics, entropy, and the entropy of mixing, and it starts with the gas itself.
 
 ## Carbon dioxide in the atmosphere
 
 % TODO: figure of the Mauna Loa CO2 record from the NOAA GML monthly mean data
 % file (public domain), showing the annual cycle and the long-term rise.
 
-Atmospheric concentrations are quoted in parts per million (ppm) by mole: 420 ppm means that 420 of every million molecules in dry air are CO2. Converting a concentration into a mass of CO2 shows how emissions and concentrations are connected. The dry atmosphere has a mass of about $5.13 \times 10^{18}$ kg [3] and a mean molar mass of 28.96 g/mol, so it contains
+Atmospheric concentrations are quoted in parts per million (ppm) by mole: 420 ppm means that 420 of every million molecules in dry air are CO2. Converting a concentration into a mass of CO2 shows how emissions and concentrations are connected. The dry atmosphere has a mass of about $5.13 \times 10^{18}$ kg [@doi.org/10.1175/JCLI-3299.1] and a mean molar mass of 28.96 g/mol, so it contains
 
 $$
 n_{\mathrm{atm}} = \frac{5.13 \times 10^{21}\ \text{g}}{28.96\ \text{g/mol}} = 1.77 \times 10^{20}\ \text{mol}
 $$
 
-of gas, where $n_{\mathrm{atm}}$ is the total amount of dry air. One ppm of CO2 is therefore $1.77 \times 10^{14}$ mol, which at 44.01 g/mol is $7.8 \times 10^{15}$ g, or 7.8 billion tonnes of CO2. If all 37 billion tonnes emitted each year stayed in the atmosphere, the concentration would rise by $37/7.8 = 4.7$ ppm per year. The measured rise over the past decade has been about 2.5 ppm per year [1], because the oceans and the land biosphere take up roughly half of the emitted CO2 [2].
+of gas, where $n_{\mathrm{atm}}$ is the total amount of dry air. One ppm of CO2 is therefore $1.77 \times 10^{14}$ mol, which at 44.01 g/mol is $7.8 \times 10^{15}$ g, or 7.8 billion tonnes of CO2. If all 37 billion tonnes emitted each year stayed in the atmosphere, the concentration would rise by $37/7.8 = 4.7$ ppm per year. The measured rise over the past decade has been about 2.5 ppm per year [@noaagml], because the oceans and the land biosphere take up roughly half of the emitted CO2 [@doi.org/10.5194/essd-15-5301-2023].
 
 ## Sources of CO2
 
@@ -26,7 +26,7 @@ The concentration of CO2 in a gas stream depends on where the stream comes from.
 | flue gas from a coal-fired power plant | about 12 to 15% |
 | CO2 ready for pipeline transport and storage | above 95% |
 
-The flue gas values come from the IPCC special report on carbon capture [4]. The [math review](../review/math-review.md#moles-mass-and-composition) shows where numbers like these come from: burning methane with exactly enough air gives 11.7% CO2 once the water is condensed, and a gas turbine runs with several times more air than that, which dilutes the CO2 to a few percent. Coal contains more carbon per unit of energy than natural gas and is burned with less excess air, which makes its flue gas more concentrated.
+The flue gas values come from the IPCC special report on carbon capture [@ipcc2005]. The [math review](../review/math-review.md#moles-mass-and-composition) shows where numbers like these come from: burning methane with exactly enough air gives 11.7% CO2 once the water is condensed, and a gas turbine runs with several times more air than that, which dilutes the CO2 to a few percent. Coal contains more carbon per unit of energy than natural gas and is burned with less excess air, which makes its flue gas more concentrated.
 
 ## Mole fraction and partial pressure
 
@@ -45,7 +45,10 @@ $$ (eq-partial-pressure)
 and the partial pressures sum to the total pressure, $\sum_i p_i = P$ (Dalton's law). Equation [](#eq-partial-pressure) is derived from kinetic theory below. For CO2 in air at a total pressure of 1 atm = 101,325 Pa, the partial pressure is
 
 $$
-p_{\mathrm{CO_2}} = (420 \times 10^{-6})(101{,}325\ \text{Pa}) = 42.6\ \text{Pa},
+\begin{aligned}
+p_{\mathrm{CO_2}} &= (420 \times 10^{-6})(101{,}325\ \text{Pa}) \\
+&= 42.6\ \text{Pa},
+\end{aligned}
 $$
 
 while in coal flue gas at 13% and the same total pressure it is 13,200 Pa, about 300 times higher. The partial pressure measures how strongly a species pushes against a boundary that only it can cross, such as a membrane permeable to CO2 alone, and it sets the minimum work of separation on the [minimum work page](minimum-work.md).
@@ -88,7 +91,7 @@ $$
 PV = \frac{1}{3} N m \langle v^2 \rangle = \frac{2}{3} N \langle \varepsilon_{\mathrm{tr}} \rangle,
 $$ (eq-kinetic-pressure)
 
-where $\langle \varepsilon_{\mathrm{tr}} \rangle = \frac{1}{2} m \langle v^2 \rangle$ is the average translational kinetic energy of one molecule. The product $PV$ is therefore two thirds of the total translational kinetic energy of the gas.
+where $\langle \varepsilon_{\mathrm{tr}} \rangle = \frac{1}{2} m \langle v^2 \rangle$ is the average translational kinetic energy of one molecule. The product $PV$ is therefore two thirds of the total translational kinetic energy of the gas [@doi.org/10.1093/oso/9780192895547.001.0001, chap. 1].
 
 ### Temperature
 
@@ -120,20 +123,27 @@ The kinetic derivation never used the mass of the molecules in the final result,
 
 ### Validity of the ideal gas law
 
-The ideal gas law neglects the volume of the molecules and the attractions between them. Both are small when the molecules are far apart compared with their size. At 1 bar and 298 K, each molecule has a volume $V/N = k_B T / P = 4.12 \times 10^{-26}$ m$^3$ to itself, a cube $3.45$ nm on a side, roughly ten times the diameter of an N2 or CO2 molecule. The deviation from ideality is measured by the compressibility factor $Z = PV/nRT$, which equals one for an ideal gas. For CO2 at 1 bar and 298 K, $Z \approx 0.995$ [5], which means the ideal gas law is accurate to about 0.5%, and for N2 and O2 the error is smaller still. Every gas in this module is treated as ideal. The approximation fails at the high pressures used to transport and store CO2, around 100 bar. Above its critical point of 31.0 °C and 73.8 bar, CO2 becomes a dense supercritical fluid, and the [phase equilibria page](../heat-engines/phase-equilibria.md) in module 3 treats real gases and the CO2 phase diagram.
+The ideal gas law neglects the volume of the molecules and the attractions between them. Both are small when the molecules are far apart compared with their size. At 1 bar and 298 K, each molecule has a volume $V/N = k_B T / P = 4.12 \times 10^{-26}$ m$^3$ to itself, a cube $3.45$ nm on a side, roughly ten times the diameter of an N2 or CO2 molecule. The deviation from ideality is measured by the compressibility factor $Z = PV/nRT$, which equals one for an ideal gas. For CO2 at 1 bar and 298 K, $Z \approx 0.995$ [@lemmonfluid], which means the ideal gas law is accurate to about 0.5%, and for N2 and O2 the error is smaller still. Every gas in this module is treated as ideal. The approximation fails at the high pressures used to transport and store CO2, around 100 bar. Above its critical point of 31.0 °C and 73.8 bar, CO2 becomes a dense supercritical fluid, and the [phase equilibria page](../heat-engines/phase-equilibria.md) in module 3 treats real gases and the CO2 phase diagram.
 
 ## Air volume per tonne of CO2
 
 The ideal gas law turns a concentration into an amount per volume. At 1 atm and 25 °C, a cubic meter of air contains
 
 $$
-\frac{n}{V} = \frac{P}{RT} = \frac{101{,}325\ \text{Pa}}{(8.314\ \text{J/(mol K)})(298.15\ \text{K})} = 40.9\ \text{mol/m}^3
+\begin{aligned}
+\frac{n}{V} &= \frac{P}{RT} \\
+&= \frac{101{,}325\ \text{Pa}}{(8.314\ \text{J/(mol K)})(298.15\ \text{K})} \\
+&= 40.9\ \text{mol/m}^3
+\end{aligned}
 $$
 
 of gas molecules. At 420 ppm, the CO2 content is
 
 $$
-(40.9\ \text{mol/m}^3)(420 \times 10^{-6}) = 0.0172\ \text{mol/m}^3,
+\begin{aligned}
+&(40.9\ \text{mol/m}^3)(420 \times 10^{-6}) \\
+&\qquad = 0.0172\ \text{mol/m}^3,
+\end{aligned}
 $$
 
 which at 44.01 g/mol is 0.756 g of CO2 per cubic meter of air. Capturing one tonne of CO2, $10^6$ g, therefore requires processing at least
@@ -144,14 +154,5 @@ $$
 
 of air, a cube 110 m on a side, and more than that in practice because no capture process removes every CO2 molecule from the air that passes through it. Coal flue gas at 13% carries 310 times more CO2 per cubic meter, so the same tonne passes through a volume about 300 times smaller. The large volume of air and the low partial pressure of CO2 in it are the two features that make capture from air harder than capture from flue gas, and the [minimum work page](minimum-work.md) puts a number on the second.
 
-## References
-
-1. NOAA Global Monitoring Laboratory, Trends in Atmospheric Carbon Dioxide, https://gml.noaa.gov/ccgg/trends/.
-2. P. Friedlingstein et al., "Global Carbon Budget 2023," *Earth System Science Data* **15**, 5301 (2023).
-3. K. E. Trenberth and L. Smith, "The mass of the atmosphere: a constraint on global analyses," *Journal of Climate* **18**, 864 (2005).
-4. B. Metz, O. Davidson, H. de Coninck, M. Loos, and L. Meyer (eds.), *IPCC Special Report on Carbon Dioxide Capture and Storage*, Cambridge University Press (2005), Chapters 2 and 3.
-5. NIST Chemistry WebBook, SRD 69, Thermophysical Properties of Fluid Systems, https://webbook.nist.gov/chemistry/fluid/.
-6. D. V. Schroeder, *An Introduction to Thermal Physics*, Addison-Wesley (2000), Chapter 1. The kinetic derivation of the ideal gas law above follows the standard treatment found there.
-
-% TODO (Colin): verify references 1 to 5 and the numbers drawn from them
+% TODO (Colin): verify NOAA, Friedlingstein 2023, Trenberth and Smith 2005, IPCC 2005, and the NIST fluid data, and the numbers drawn from them
 % (280 and 420 ppm, 37 Gt/yr, 2.5 ppm/yr, 5.13e18 kg, flue gas ranges, Z = 0.995).

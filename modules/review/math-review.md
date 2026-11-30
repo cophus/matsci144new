@@ -7,9 +7,11 @@ Thermodynamics uses a small set of mathematical tools over and over: unit conver
 Every quantity in this course carries SI units, and most mistakes in a thermodynamics calculation show up as a units mismatch long before they show up as a wrong number. The derived units we use most are
 
 $$
-1\ \text{J} = 1\ \text{N m} = 1\ \text{kg m}^2/\text{s}^2, \qquad
-1\ \text{Pa} = 1\ \text{N/m}^2, \qquad
-1\ \text{W} = 1\ \text{J/s},
+\begin{aligned}
+1\ \text{J} &= 1\ \text{N m} = 1\ \text{kg m}^2/\text{s}^2, \\
+1\ \text{Pa} &= 1\ \text{N/m}^2, \\
+1\ \text{W} &= 1\ \text{J/s},
+\end{aligned}
 $$
 
 where J is the joule (energy), N the newton (force), Pa the pascal (pressure), and W the watt (power). Multiplying the first two gives $1\ \text{Pa} \times 1\ \text{m}^3 = 1\ \text{J}$, so the product of a pressure and a volume is an energy. This is why $PV$ and $nRT$ in the ideal gas law $PV = nRT$ are both energies, with $P$ the pressure, $V$ the volume, $n$ the amount of gas in moles, $R = 8.314$ J/(mol K) the gas constant, and $T$ the absolute temperature.
@@ -17,10 +19,12 @@ where J is the joule (energy), N the newton (force), Pa the pascal (pressure), a
 As a first worked example, the molar volume of an ideal gas at $P = 1$ bar $= 10^5$ Pa and $T = 298.15$ K is
 
 $$
-\bar{V} = \frac{V}{n} = \frac{RT}{P}
-= \frac{(8.314\ \text{J/(mol K)})(298.15\ \text{K})}{10^5\ \text{Pa}}
-= \frac{2479\ \text{J/mol}}{10^5\ \text{J/m}^3}
-= 0.02479\ \text{m}^3/\text{mol},
+\begin{aligned}
+\bar{V} &= \frac{V}{n} = \frac{RT}{P} \\
+&= \frac{(8.314\ \text{J/(mol K)})(298.15\ \text{K})}{10^5\ \text{Pa}} \\
+&= \frac{2479\ \text{J/mol}}{10^5\ \text{J/m}^3} \\
+&= 0.02479\ \text{m}^3/\text{mol},
+\end{aligned}
 $$
 
 or 24.79 L/mol. Writing the pascal as J/m$^3$ makes the cancellation visible.
@@ -32,9 +36,10 @@ Two rules about dimensions are used constantly. First, both sides of an equation
 Energies can be quoted per particle or per mole, and the two differ by the Avogadro constant $N_A = 6.022 \times 10^{23}$ mol$^{-1}$. The thermal energy scale is $k_B T$ per particle or $RT$ per mole, with $k_B = 1.381 \times 10^{-23}$ J/K the Boltzmann constant and $R = N_A k_B$. At 298.15 K,
 
 $$
-k_B T = 4.116 \times 10^{-21}\ \text{J} = 0.02569\ \text{eV},
-\qquad
-RT = 2.479\ \text{kJ/mol},
+\begin{aligned}
+k_B T &= 4.116 \times 10^{-21}\ \text{J} = 0.02569\ \text{eV}, \\
+RT &= 2.479\ \text{kJ/mol},
+\end{aligned}
 $$
 
 where 1 eV $= 1.602 \times 10^{-19}$ J is the energy an electron gains crossing a potential difference of 1 V. Multiplying 1 eV by $N_A$ gives 96.49 kJ/mol. An energy of 1 eV per particle is therefore the same as 96.49 kJ/mol. Chemical bond energies are a few eV per bond, or a few hundred kJ/mol, roughly a hundred times $RT$. This ratio explains why most chemical bonds survive at room temperature. The same factor connects voltage to energy: moving one mole of electrons across a potential difference of $\mathsf{V}$ volts takes $F \mathsf{V}$ joules, where $F = N_A e = 96{,}485$ C/mol is the Faraday constant and $e$ the elementary charge, so 1 V corresponds to 96.49 kJ per mole of electrons.
@@ -44,10 +49,12 @@ where 1 eV $= 1.602 \times 10^{-19}$ J is the energy an electron gains crossing 
 Logarithms appear in thermodynamics for three reasons. Counting arguments multiply numbers of configurations while entropy adds them, and the logarithm turns products into sums. The work of an isothermal ideal gas expansion and the entropy of a gas both contain logarithms, because both come from integrating $1/V$. Finally, probabilities of thermally activated events contain exponentials such as $e^{-E/k_BT}$, whose inverse is a logarithm. The rules we use are
 
 $$
-\ln(ab) = \ln a + \ln b, \qquad
-\ln\!\left(\frac{a}{b}\right) = \ln a - \ln b, \qquad
-\ln\!\left(a^b\right) = b \ln a, \qquad
-e^{\ln a} = a,
+\begin{aligned}
+\ln(ab) &= \ln a + \ln b, \\
+\ln\!\left(\frac{a}{b}\right) &= \ln a - \ln b, \\
+\ln\!\left(a^b\right) &= b \ln a, \\
+e^{\ln a} &= a,
+\end{aligned}
 $$
 
 for positive $a$ and any real $b$, along with $\ln 1 = 0$ and $\ln e = 1$. Here $\ln$ is the natural logarithm, with base $e = 2.71828$. The base 10 logarithm is $\log_{10} a = \ln a / \ln 10$, with $\ln 10 = 2.303$, so a factor of 10 in the argument of a natural logarithm adds 2.303.
@@ -55,9 +62,10 @@ for positive $a$ and any real $b$, along with $\ln 1 = 0$ and $\ln e = 1$. Here 
 Two limits matter for the entropy of mixing in module 1. For a small number $\varepsilon$, the Taylor series gives
 
 $$
-\ln(1 + \varepsilon) = \varepsilon - \frac{\varepsilon^2}{2} + \frac{\varepsilon^3}{3} - \cdots \approx \varepsilon,
-\qquad
-e^{\varepsilon} \approx 1 + \varepsilon .
+\begin{aligned}
+\ln(1 + \varepsilon) &= \varepsilon - \frac{\varepsilon^2}{2} + \frac{\varepsilon^3}{3} - \cdots \approx \varepsilon, \\
+e^{\varepsilon} &\approx 1 + \varepsilon .
+\end{aligned}
 $$
 
 For example, with $\varepsilon = -420 \times 10^{-6}$ (the mole fraction of CO2 in air, with a minus sign), $\ln(1 + \varepsilon) = -4.2009 \times 10^{-4}$, equal to $\varepsilon$ to four significant figures. The second limit is
@@ -73,9 +81,11 @@ because $x$ goes to zero faster than $\ln x$ goes to $-\infty$. The values $x \l
 The derivative $\dd f / \dd x$ of a function $f(x)$ is its slope, the limit of $\Delta f / \Delta x$ as $\Delta x \to 0$. The derivatives used most in this course are
 
 $$
-\frac{\dd}{\dd x} x^m = m x^{m-1}, \qquad
-\frac{\dd}{\dd x} \ln x = \frac{1}{x}, \qquad
-\frac{\dd}{\dd x} e^{a x} = a e^{a x},
+\begin{aligned}
+\frac{\dd}{\dd x} x^m &= m x^{m-1}, \\
+\frac{\dd}{\dd x} \ln x &= \frac{1}{x}, \\
+\frac{\dd}{\dd x} e^{a x} &= a e^{a x},
+\end{aligned}
 $$
 
 for constants $m$ and $a$, together with the product rule $(fg)' = f'g + fg'$ and the chain rule $\dd f(u(x))/\dd x = (\dd f/\dd u)(\dd u/\dd x)$.
@@ -89,7 +99,10 @@ $$
 where $x$ is the mole fraction of one gas. Using the product rule on each term,
 
 $$
-\frac{\dd s}{\dd x} = -\ln x - 1 + \ln(1 - x) + 1 = \ln\!\left(\frac{1 - x}{x}\right).
+\begin{aligned}
+\frac{\dd s}{\dd x} &= -\ln x - 1 + \ln(1 - x) + 1 \\
+&= \ln\!\left(\frac{1 - x}{x}\right).
+\end{aligned}
 $$
 
 Setting this to zero requires $(1 - x)/x = 1$, so $x = 1/2$. The second derivative, $\dd^2 s/\dd x^2 = -1/x - 1/(1-x)$, is negative for every $x$ between 0 and 1, which makes $x = 1/2$ a maximum: an equal mixture has the largest mixing entropy, $s(1/2) = \ln 2 = 0.693$.
@@ -105,8 +118,10 @@ $$
 A **partial derivative** is the slope with respect to one variable while the others are held fixed, and we write the fixed variables as subscripts:
 
 $$
-\left(\frac{\partial P}{\partial T}\right)_V = \frac{nR}{V}, \qquad
-\left(\frac{\partial P}{\partial V}\right)_T = -\frac{nRT}{V^2}.
+\begin{aligned}
+\left(\frac{\partial P}{\partial T}\right)_V &= \frac{nR}{V}, \\
+\left(\frac{\partial P}{\partial V}\right)_T &= -\frac{nRT}{V^2}.
+\end{aligned}
 $$
 
 Mathematics courses often drop the subscript, because the other variables are obvious from the function's argument list. In thermodynamics they are not, because the same quantity can be written as a function of different pairs of variables, and the partial derivative changes with the choice. The internal energy of an ideal gas is a clear example. For a gas of $n$ moles with molar heat capacity $\bar{C}_V$ at constant volume (introduced on the [first law page](../entropy/first-law.md)), $U = n \bar{C}_V T$ plus a constant, independent of volume, so
@@ -134,9 +149,10 @@ $$ (eq-total-differential)
 called the **total differential** of $z$. Each term is a slope times a small step. For the ideal gas,
 
 $$
-\dd P = \frac{nR}{V}\, \dd T - \frac{nRT}{V^2}\, \dd V,
-\qquad \text{or} \qquad
-\frac{\dd P}{P} = \frac{\dd T}{T} - \frac{\dd V}{V}
+\begin{aligned}
+\dd P &= \frac{nR}{V}\, \dd T - \frac{nRT}{V^2}\, \dd V, \\
+\text{or} \quad \frac{\dd P}{P} &= \frac{\dd T}{T} - \frac{\dd V}{V}
+\end{aligned}
 $$
 
 after dividing by $P = nRT/V$. Heating a gas from 298.15 K by 1 K while compressing it by 1% therefore raises its pressure by $1/298.15 + 0.01 = 0.0134$, or 1.34%.
@@ -161,24 +177,31 @@ $$
 with $M$ and $N$ any two functions, is called a **differential form**. It is **exact** if it is the total differential of some function $z(x, y)$, in which case $M = (\partial z/\partial x)_y$ and $N = (\partial z/\partial y)_x$. Equation [](#eq-mixed-partials) then gives the test
 
 $$
-\left(\frac{\partial M}{\partial y}\right)_x = \left(\frac{\partial N}{\partial x}\right)_y
-\quad \text{if and only if the form is exact.}
+\begin{gathered}
+\left(\frac{\partial M}{\partial y}\right)_x = \left(\frac{\partial N}{\partial x}\right)_y \\
+\text{if and only if the form is exact.}
+\end{gathered}
 $$ (eq-exactness-test)
 
 The integral of an exact differential between two points depends only on the endpoints, because it equals $z(\text{end}) - z(\text{start})$. The integral of an inexact differential depends on the path taken between them. A simple example makes the difference visible. Integrate the two forms
 
 $$
-\delta a = y\, \dd x \qquad \text{and} \qquad \dd b = y\, \dd x + x\, \dd y
+\begin{aligned}
+\delta a &= y\, \dd x \quad \text{and} \\
+\dd b &= y\, \dd x + x\, \dd y
+\end{aligned}
 $$
 
 from the point $(x, y) = (1, 1)$ to the point $(2, 2)$ along two paths. On path 1 we first move along $x$ at $y = 1$, then along $y$ at $x = 2$. On path 2 we first move along $y$ at $x = 1$, then along $x$ at $y = 2$. Along a segment at fixed $y$, $\dd y = 0$; along a segment at fixed $x$, $\dd x = 0$. The four integrals are
 
 $$
 \begin{aligned}
-\text{path 1:}\quad \int \delta a &= \int_1^2 (1)\, \dd x + 0 = 1, &
-\int \dd b &= \int_1^2 (1)\, \dd x + \int_1^2 (2)\, \dd y = 1 + 2 = 3, \\
-\text{path 2:}\quad \int \delta a &= 0 + \int_1^2 (2)\, \dd x = 2, &
-\int \dd b &= \int_1^2 (1)\, \dd y + \int_1^2 (2)\, \dd x = 1 + 2 = 3.
+&\text{path 1:} \\
+\int \delta a &= \int_1^2 (1)\, \dd x + 0 = 1, \\
+\int \dd b &= \int_1^2 (1)\, \dd x + \int_1^2 (2)\, \dd y = 3, \\
+&\text{path 2:} \\
+\int \delta a &= 0 + \int_1^2 (2)\, \dd x = 2, \\
+\int \dd b &= \int_1^2 (1)\, \dd y + \int_1^2 (2)\, \dd x = 3.
 \end{aligned}
 $$
 
@@ -207,9 +230,11 @@ Now $\partial (n\bar{C}_V/T)/\partial V = 0$ and $\partial (nR/V)/\partial T = 0
 The definite integral $\int_a^b f(x)\, \dd x$ is the area under $f(x)$ between $x = a$ and $x = b$, and by the fundamental theorem of calculus it equals $F(b) - F(a)$ for any antiderivative $F$ with $F' = f$. In thermodynamics an integral is usually a total change built from small steps, such as the work $W = \int P\, \dd V$ or the heat $Q = \int C\, \dd T$, where $C$ is a heat capacity. The integrals used most are
 
 $$
-\int_a^b \frac{\dd x}{x} = \ln\!\left(\frac{b}{a}\right), \qquad
-\int x^m\, \dd x = \frac{x^{m+1}}{m+1} \ (m \neq -1), \qquad
-\int \ln x\, \dd x = x \ln x - x .
+\begin{aligned}
+\int_a^b \frac{\dd x}{x} &= \ln\!\left(\frac{b}{a}\right), \\
+\int x^m\, \dd x &= \frac{x^{m+1}}{m+1} \quad (m \neq -1), \\
+\int \ln x\, \dd x &= x \ln x - x .
+\end{aligned}
 $$
 
 The first one gives the work of an isothermal ideal gas expansion: with $P = nRT/V$ at constant $T$,
@@ -225,7 +250,12 @@ where $V_1$ and $V_2$ are the initial and final volumes. When an integrand depen
 Entropy is computed by counting configurations, and the counts involve factorials of enormous numbers. For large $N$, the factorial $N! = 1 \times 2 \times \cdots \times N$ is handled with **Stirling's approximation**. Taking the logarithm turns the product into a sum, and the sum is close to an integral:
 
 $$
-\ln N! = \sum_{k=1}^{N} \ln k \approx \int_1^N \ln x\, \dd x = \Big[x \ln x - x\Big]_1^N = N \ln N - N + 1 .
+\begin{aligned}
+\ln N! &= \sum_{k=1}^{N} \ln k \\
+&\approx \int_1^N \ln x\, \dd x \\
+&= \Big[x \ln x - x\Big]_1^N \\
+&= N \ln N - N + 1 .
+\end{aligned}
 $$
 
 Dropping the 1, which is negligible against $N \ln N$, gives

@@ -37,10 +37,14 @@ html.dark {
    their own colors. */
 article a:not(.myst-home-link),
 article .link,
-article .hover-link {
+article .hover-link,
+.hover-document a,
+.hover-document .link {
   color: var(--msc-accent) !important;
   text-decoration-color: var(--msc-accent) !important;
 }
+/* .hover-document is the popup shown when hovering a citation or a
+   cross-reference. It renders in a portal outside <article>. */
 
 /* Cards: accent title, neutral body text */
 article a.myst-card {
@@ -147,6 +151,14 @@ header.myst-fm-authors-affiliations {
 }
 
 /* ---------- Landing page ---------- */
+img.msc-splash,
+.msc-splash img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 0 0 0.5rem 0;
+}
 .msc-hero {
   max-width: 34rem;
   margin: 1.5rem auto 0.5rem auto;
@@ -332,4 +344,13 @@ div.article.footer.myst-primary-sidebar-footer {
 }
 .myst-primary-sidebar-footer p a:hover {
   opacity: 1;
+}
+
+/* ---------- Display math on phones ----------
+   KaTeX sets display math at 1.21em. On narrow screens, bring it down
+   to 1.05em so more equations fit the column without scrolling. */
+@media (max-width: 639px) {
+  article .katex-display > .katex {
+    font-size: 1.05em;
+  }
 }

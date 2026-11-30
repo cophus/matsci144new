@@ -1,6 +1,6 @@
 # Gibbs Free Energy and Chemical Potential
 
-Module 1 introduced the Gibbs free energy $G = H - TS$ through a single result: at constant temperature and pressure, $-\Delta G$ is the most work other than expansion work that a process can deliver. This page builds $G$ up systematically. It starts from the fundamental relation for the internal energy, constructs the enthalpy, the Helmholtz free energy, and the Gibbs free energy as Legendre transforms, defines the chemical potential and partial molar quantities, derives the Maxwell relations and the Gibbs-Helmholtz equation, and shows how reaction quantities are computed from tabulated data. These are the tools used for chemical equilibrium, fuel cells, phase equilibria, and battery electrodes in the rest of the course.
+Module 1 introduced the Gibbs free energy $G = H - TS$ through a single result: at constant temperature and pressure, $-\Delta G$ is the most work other than expansion work that a process can deliver. This page builds $G$ up systematically. It starts from the fundamental relation for the internal energy, constructs the enthalpy, the Helmholtz free energy, and the Gibbs free energy as Legendre transforms, defines the chemical potential and partial molar quantities, derives the Maxwell relations and the Gibbs-Helmholtz equation, and shows how reaction quantities are computed from tabulated data [@doi.org/10.1201/9781315119038, chaps. 5 and 6; @doi.org/10.1201/9781420005851, chaps. 4 and 5]. These are the tools used for chemical equilibrium, fuel cells, phase equilibria, and battery electrodes in the rest of the course.
 
 ## The fundamental relation
 
@@ -13,16 +13,17 @@ $$
 Because every quantity in this equation is a state function, it holds for any change between two equilibrium states, reversible or not; only the split of $\dd U$ into heat and work depends on the path. If the amounts $n_i$ of the chemical species in the system can change, through reactions or through matter crossing the boundary, the internal energy also changes with each $n_i$:
 
 $$
-\dd U = T\,\dd S - P\,\dd V + \sum_i \mu_i\, \dd n_i ,
-\qquad
-\mu_i = \left(\frac{\partial U}{\partial n_i}\right)_{S,\,V,\,n_{j \neq i}} .
+\begin{aligned}
+\dd U &= T\,\dd S - P\,\dd V + \sum_i \mu_i\, \dd n_i , \\
+\mu_i &= \left(\frac{\partial U}{\partial n_i}\right)_{S,\,V,\,n_{j \neq i}} .
+\end{aligned}
 $$ (eq-fundamental-u)
 
 This is the **fundamental relation**. It says that $U$ is naturally a function of $S$, $V$, and the $n_i$, its **natural variables**, and its partial derivatives are $T = (\partial U/\partial S)_{V,n}$, $P = -(\partial U/\partial V)_{S,n}$, and the chemical potentials $\mu_i$. If $U(S, V, n_i)$ is known for a system, every other thermodynamic property follows from it by differentiation. The difficulty is practical: no laboratory instrument holds entropy constant, and holding the volume of a solid or liquid constant while heating it requires enormous pressures. Experiments and devices control temperature and pressure instead.
 
 ## Legendre transforms
 
-A **Legendre transform** replaces a natural variable by the slope conjugate to it, without losing any information. [](#fig-legendre-tangent) shows the idea for $U(S)$ at fixed volume. The curve can be described by its points $(S, U)$, or equally well by its family of tangent lines, each specified by its slope and its intercept. The slope at a point is $T = \partial U/\partial S$, and the tangent line meets the axis $S = 0$ at the intercept $U - TS$. Because $U(S)$ is convex, each slope $T$ belongs to exactly one tangent line, and the intercept as a function of slope, $A(T) = U - TS$, contains the same information as $U(S)$.
+A **Legendre transform** replaces a natural variable by the slope conjugate to it, without losing any information [@callen1985, chaps. 3, 5, and 7]. [](#fig-legendre-tangent) shows the idea for $U(S)$ at fixed volume. The curve can be described by its points $(S, U)$, or equally well by its family of tangent lines, each specified by its slope and its intercept. The slope at a point is $T = \partial U/\partial S$, and the tangent line meets the axis $S = 0$ at the intercept $U - TS$. Because $U(S)$ is convex, each slope $T$ belongs to exactly one tangent line, and the intercept as a function of slope, $A(T) = U - TS$, contains the same information as $U(S)$.
 
 :::{figure} ../../assets/figures/legendre-tangent.svg
 :label: fig-legendre-tangent
@@ -35,20 +36,30 @@ A **Legendre transform** replaces a natural variable by the slope conjugate to i
 Applying the transform to one or both of the variables $S$ and $V$ gives three new energy functions. The **enthalpy** replaces $V$ by $P$:
 
 $$
-H = U + PV, \qquad \dd H = \dd U + P\,\dd V + V\,\dd P = T\,\dd S + V\,\dd P + \sum_i \mu_i\, \dd n_i ,
+\begin{aligned}
+H &= U + PV, \\
+\dd H &= \dd U + P\,\dd V + V\,\dd P \\
+&= T\,\dd S + V\,\dd P + \sum_i \mu_i\, \dd n_i ,
+\end{aligned}
 $$
 
 where the second step substitutes Eq. [](#eq-fundamental-u) and the $P\,\dd V$ terms cancel. The **Helmholtz free energy** replaces $S$ by $T$:
 
 $$
-A = U - TS, \qquad \dd A = \dd U - T\,\dd S - S\,\dd T = -S\,\dd T - P\,\dd V + \sum_i \mu_i\, \dd n_i .
+\begin{aligned}
+A &= U - TS, \\
+\dd A &= \dd U - T\,\dd S - S\,\dd T \\
+&= -S\,\dd T - P\,\dd V + \sum_i \mu_i\, \dd n_i .
+\end{aligned}
 $$
 
 The **Gibbs free energy** replaces both:
 
 $$
-G = U + PV - TS = H - TS, \qquad
-\dd G = \dd U + P\,\dd V + V\,\dd P - T\,\dd S - S\,\dd T ,
+\begin{aligned}
+G &= U + PV - TS = H - TS, \\
+\dd G &= \dd U + P\,\dd V + V\,\dd P - T\,\dd S - S\,\dd T ,
+\end{aligned}
 $$
 
 and substituting Eq. [](#eq-fundamental-u) for $\dd U$, the $T\,\dd S$ and $P\,\dd V$ terms cancel, leaving
@@ -71,7 +82,10 @@ The Gibbs free energy has the two variables that experiments control as its natu
 The [minimum work page](../entropy/minimum-work.md#minimum-work-and-the-gibbs-free-energy) showed that for a process at constant $T$ and $P$, in contact with surroundings at $T$, the work other than expansion work done by the system obeys $W_{\mathrm{other}} \leq -\Delta G$. If the system does no such work, as in a beaker of reacting chemicals, $W_{\mathrm{other}} = 0$ and the inequality becomes
 
 $$
-\Delta G \leq 0 \qquad \text{(constant } T \text{ and } P,\ W_{\mathrm{other}} = 0\text{)}.
+\begin{gathered}
+\Delta G \leq 0 \\
+\text{(constant } T \text{ and } P,\ W_{\mathrm{other}} = 0\text{)}.
+\end{gathered}
 $$
 
 Every spontaneous change at constant temperature and pressure lowers the Gibbs free energy, and the system reaches equilibrium when $G$ can fall no further: **at equilibrium, $G$ is a minimum**. This is the second law, rewritten for a system in contact with a reservoir. The entropy of the system plus reservoir is maximized, and the reservoir's share of it has been expressed through the heat the system exchanges with it. The same argument shows that $A$ is a minimum at equilibrium at constant $T$ and $V$.
@@ -117,7 +131,10 @@ The chemical potential is one example of a **partial molar quantity**, defined f
 For a mixture of two species $A$ and $B$, there is a graphical construction for the partial molar quantities that module 4 uses repeatedly. Write the molar Gibbs free energy of the mixture as a function of the mole fraction of $B$, $\bar{G}(x)$ with $x = x_B = n_B/n$, so that $G = n\bar{G}(x)$ for a total amount $n = n_A + n_B$. Differentiating with respect to $n_B$ at fixed $n_A$, using the chain rule and $\partial x/\partial n_B = n_A/n^2 = (1-x)/n$,
 
 $$
-\mu_B = \frac{\partial (n\bar{G})}{\partial n_B} = \bar{G} + n \frac{\dd \bar{G}}{\dd x}\frac{1-x}{n} = \bar{G} + (1-x)\frac{\dd \bar{G}}{\dd x} .
+\begin{aligned}
+\mu_B &= \frac{\partial (n\bar{G})}{\partial n_B} = \bar{G} + n \frac{\dd \bar{G}}{\dd x}\frac{1-x}{n} \\
+&= \bar{G} + (1-x)\frac{\dd \bar{G}}{\dd x} .
+\end{aligned}
 $$
 
 The same steps with $\partial x/\partial n_A = -n_B/n^2 = -x/n$ give
@@ -139,7 +156,10 @@ These are the two ends of the tangent line to $\bar{G}(x)$. A line tangent to th
 For an ideal gas mixture, the [minimum work page](../entropy/minimum-work.md#chemical-potential-of-an-ideal-gas) found $\mu_i = \mu_i^\circ + RT\ln(x_i P/P^\circ)$. At $P = P^\circ$, Eq. [](#eq-euler-g) then gives the molar Gibbs free energy of the mixture as
 
 $$
-\bar{G}(x) = (1-x)\mu_A^\circ + x\mu_B^\circ + RT\left[x\ln x + (1-x)\ln(1-x)\right],
+\begin{aligned}
+\bar{G}(x) &= (1-x)\mu_A^\circ + x\mu_B^\circ \\
+&+ RT\left[x\ln x + (1-x)\ln(1-x)\right],
+\end{aligned}
 $$
 
 a straight line between the pure components plus the mixing term $-T\Delta \bar{S}_{\mathrm{mix}}$ from module 1, which bows the curve downward. This is the curve in [](#fig-tangent-intercept). Module 4 adds an interaction term to it, which can make the curve develop two minima and the mixture separate into two phases.
@@ -149,9 +169,10 @@ a straight line between the pure components plus the mixing term $-T\Delta \bar{
 Each differential in the table above is an exact differential of a state function, and its mixed second derivatives are therefore equal, as shown in the [math review](../review/math-review.md#the-total-differential). Applying this to Eq. [](#eq-dg) at fixed composition, the coefficients of $\dd T$ and $\dd P$ are $(\partial G/\partial T)_P = -S$ and $(\partial G/\partial P)_T = V$, and equating the two orders of differentiation,
 
 $$
-\frac{\partial}{\partial P}\left(\frac{\partial G}{\partial T}\right)_P = \frac{\partial}{\partial T}\left(\frac{\partial G}{\partial P}\right)_T
-\qquad \Rightarrow \qquad
--\left(\frac{\partial S}{\partial P}\right)_T = \left(\frac{\partial V}{\partial T}\right)_P .
+\begin{aligned}
+\frac{\partial}{\partial P}\left(\frac{\partial G}{\partial T}\right)_P &= \frac{\partial}{\partial T}\left(\frac{\partial G}{\partial P}\right)_T \\
+\Rightarrow \qquad -\left(\frac{\partial S}{\partial P}\right)_T &= \left(\frac{\partial V}{\partial T}\right)_P .
+\end{aligned}
 $$
 
 The same step applied to $\dd U$, $\dd H$, and $\dd A$ gives the full set of **Maxwell relations**:
@@ -166,7 +187,12 @@ The same step applied to $\dd U$, $\dd H$, and $\dd A$ gives the full set of **M
 The Maxwell relations convert derivatives of entropy, which cannot be measured directly, into derivatives of $P$, $V$, and $T$, which can. For an ideal gas, $V = nRT/P$ gives $(\partial V/\partial T)_P = nR/P$, so the last relation gives $(\partial S/\partial P)_T = -nR/P$, and integrating at constant temperature, $\Delta S = -nR\ln(P_2/P_1)$. This is the result derived from a reversible expansion path on the [second law page](../entropy/second-law.md#entropy-of-an-ideal-gas), now obtained from the equation of state alone. For a solid, $(\partial V/\partial T)_P = \alpha V$, where $\alpha$ is the volumetric thermal expansion coefficient. Copper has a molar volume of 7.09 cm$^3$/mol and $\alpha = 4.95 \times 10^{-5}$ K$^{-1}$ (three times its linear expansion coefficient of $16.5 \times 10^{-6}$ K$^{-1}$), so compressing it isothermally by 1 GPa changes its entropy by
 
 $$
-\Delta \bar{S} = -\alpha \bar{V} \Delta P = -(4.95 \times 10^{-5}\ \text{K}^{-1})(7.09 \times 10^{-6}\ \text{m}^3/\text{mol})(10^9\ \text{Pa}) = -0.35\ \text{J/(mol K)},
+\begin{aligned}
+\Delta \bar{S} &= -\alpha \bar{V} \Delta P \\
+&= -(4.95 \times 10^{-5}\ \text{K}^{-1}) \\
+&\qquad \times (7.09 \times 10^{-6}\ \text{m}^3/\text{mol})(10^9\ \text{Pa}) \\
+&= -0.35\ \text{J/(mol K)},
+\end{aligned}
 $$
 
 about a hundred times less than compressing an ideal gas by a factor of two, $R\ln 2 = 5.76$ J/(mol K).
@@ -184,7 +210,10 @@ Because entropy is always positive, $G$ falls as temperature rises, and it falls
 The temperature derivative is often more useful in a form that involves the enthalpy. Differentiating $G/T$ with the product rule and then substituting $(\partial G/\partial T)_P = -S$ and $G + TS = H$,
 
 $$
-\left(\frac{\partial (G/T)}{\partial T}\right)_P = \frac{1}{T}\left(\frac{\partial G}{\partial T}\right)_P - \frac{G}{T^2} = -\frac{TS + G}{T^2} = -\frac{H}{T^2} .
+\begin{aligned}
+\left(\frac{\partial (G/T)}{\partial T}\right)_P &= \frac{1}{T}\left(\frac{\partial G}{\partial T}\right)_P - \frac{G}{T^2} \\
+&= -\frac{TS + G}{T^2} = -\frac{H}{T^2} .
+\end{aligned}
 $$ (eq-gibbs-helmholtz)
 
 This is the **Gibbs-Helmholtz equation**. It holds for any change at constant pressure as well, so that $\partial(\Delta G/T)/\partial T = -\Delta H/T^2$ for a reaction. The [chemical equilibrium page](chemical-equilibrium.md#temperature-dependence-of-k) uses it to find how equilibrium constants change with temperature, and the [fuel cell voltage page](fuel-cell-voltage.md#temperature-dependence) uses the first form, Eq. [](#eq-g-derivatives), to find how the cell voltage changes with temperature.
@@ -194,9 +223,11 @@ This is the **Gibbs-Helmholtz equation**. It holds for any change at constant pr
 Because enthalpy, entropy, and Gibbs free energy are state functions, their changes for a reaction do not depend on how the reaction is carried out. This is **Hess's law**. It lets us build any reaction out of formation reactions, in which one mole of a compound is formed from its elements in their standard states. With the standard enthalpies of formation $\Delta_f H_i^\circ$ and standard molar entropies $\bar{S}_i^\circ$ from the [data tables](../../appendix/data-tables.md), the standard reaction quantities are
 
 $$
-\Delta_r H^\circ = \sum_i \nu_i \Delta_f H_i^\circ, \qquad
-\Delta_r S^\circ = \sum_i \nu_i \bar{S}_i^\circ, \qquad
-\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ ,
+\begin{aligned}
+\Delta_r H^\circ &= \sum_i \nu_i \Delta_f H_i^\circ, \\
+\Delta_r S^\circ &= \sum_i \nu_i \bar{S}_i^\circ, \\
+\Delta_r G^\circ &= \Delta_r H^\circ - T\Delta_r S^\circ ,
+\end{aligned}
 $$ (eq-hess)
 
 with the stoichiometric coefficients $\nu_i$ positive for products and negative for reactants. The entropy sum uses the absolute entropies fixed by the [third law](../entropy/second-law.md#third-law), and elements in their standard states have $\Delta_f H^\circ = 0$ but nonzero $\bar{S}^\circ$.
@@ -205,19 +236,17 @@ For the hydrogen fuel cell reaction, $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \ri
 
 $$
 \begin{aligned}
-\Delta_r H^\circ &= -285.83 - 0 - \tfrac{1}{2}(0) = -285.83\ \text{kJ/mol}, \\
-\Delta_r S^\circ &= 69.95 - 130.68 - \tfrac{1}{2}(205.15) = -163.31\ \text{J/(mol K)}, \\
-\Delta_r G^\circ &= -285.83\ \text{kJ/mol} - (298.15\ \text{K})(-0.16331\ \text{kJ/(mol K)}) = -237.14\ \text{kJ/mol}.
+\Delta_r H^\circ &= -285.83 - 0 - \tfrac{1}{2}(0) \\
+&= -285.83\ \text{kJ/mol}, \\
+\Delta_r S^\circ &= 69.95 - 130.68 - \tfrac{1}{2}(205.15) \\
+&= -163.31\ \text{J/(mol K)}, \\
+\Delta_r G^\circ &= -285.83\ \text{kJ/mol} \\
+&\quad - (298.15\ \text{K})(-0.16331\ \text{kJ/(mol K)}) \\
+&= -237.14\ \text{kJ/mol}.
 \end{aligned}
 $$
 
 The entropy falls because 1.5 moles of gas become 1 mole of liquid, so $-T\Delta_r S^\circ = +48.69$ kJ/mol makes $\Delta_r G^\circ$ less negative than $\Delta_r H^\circ$. If the water forms as vapor, $\Delta_r H^\circ = -241.83$ kJ/mol, $\Delta_r S^\circ = -44.42$ J/(mol K), and $\Delta_r G^\circ = -228.58$ kJ/mol. For methane burned to CO2 and liquid water, $\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O(l)}$, the same sums give $\Delta_r H^\circ = -890.30$ kJ/mol, $\Delta_r S^\circ = -242.87$ J/(mol K), and $\Delta_r G^\circ = -817.89$ kJ/mol. In both reactions most of the enthalpy is available as work, and the fraction $\Delta_r G^\circ / \Delta_r H^\circ$ (83% for hydrogen with liquid water, 92% for methane) is the maximum efficiency of a fuel cell running the reaction, as the [fuel cell voltage page](fuel-cell-voltage.md#efficiency) develops.
-
-## References
-
-1. H. B. Callen, *Thermodynamics and an Introduction to Thermostatistics*, 2nd ed., Wiley (1985), Chapters 3, 5, and 7.
-2. D. R. Gaskell and D. E. Laughlin, *Introduction to the Thermodynamics of Materials*, 6th ed., CRC Press (2017), Chapters 5 and 6.
-3. R. T. DeHoff, *Thermodynamics in Materials Science*, 2nd ed., CRC Press (2006), Chapters 4 and 5.
 
 % TODO (Colin): verify the copper molar volume and thermal expansion coefficient.
 % TODO: tangent-intercept and legendre widgets from S2 (concepts 10 and 11), if

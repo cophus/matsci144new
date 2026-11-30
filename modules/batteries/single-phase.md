@@ -9,7 +9,10 @@ Write an intercalation electrode as Li$_X$H, where H is the host and $X$ is the 
 Let the electrode contain $N_s$ moles of sites, of which $n_{\mathrm{Li}} = XN_s$ are filled, and let $\bar{G}(X)$ be its Gibbs free energy per mole of sites, so that $G = N_s\bar{G}(X)$. The chemical potential of lithium is the change in $G$ when one mole of lithium is added with the host fixed, Eq. [](#eq-mu-definition):
 
 $$
-\mu_{\mathrm{Li}} = \left(\frac{\partial G}{\partial n_{\mathrm{Li}}}\right)_{T,P,N_s} = N_s\frac{\dd\bar{G}}{\dd X}\frac{\partial X}{\partial n_{\mathrm{Li}}} = \frac{\dd\bar{G}}{\dd X},
+\begin{aligned}
+\mu_{\mathrm{Li}} &= \left(\frac{\partial G}{\partial n_{\mathrm{Li}}}\right)_{T,P,N_s} \\
+&= N_s\frac{\dd\bar{G}}{\dd X}\frac{\partial X}{\partial n_{\mathrm{Li}}} = \frac{\dd\bar{G}}{\dd X},
+\end{aligned}
 $$ (eq-mu-from-gbar)
 
 using $\partial X/\partial n_{\mathrm{Li}} = 1/N_s$. The chemical potential of lithium is the slope of the free energy curve. Combined with Eq. [](#eq-potential-vs-li), the electrode potential against lithium metal is
@@ -25,7 +28,10 @@ Any model of $\bar{G}(X)$ therefore predicts a voltage curve.
 The free energy per mole of sites has three parts. A filled host and an empty host have free energies $\bar{G}_{\mathrm{full}}$ and $\bar{G}_{\mathrm{empty}}$ per mole of sites. A mixture of the two at composition $X$, without mixing at the atomic scale, would have $X\bar{G}_{\mathrm{full}} + (1 - X)\bar{G}_{\mathrm{empty}}$. Spreading the lithium randomly over the sites adds a free energy of mixing, $\Delta\bar{G}_{\mathrm{mix}}$:
 
 $$
-\bar{G}(X) = X\bar{G}_{\mathrm{full}} + (1 - X)\bar{G}_{\mathrm{empty}} + \Delta\bar{G}_{\mathrm{mix}} .
+\begin{aligned}
+\bar{G}(X) &= X\bar{G}_{\mathrm{full}} + (1 - X)\bar{G}_{\mathrm{empty}} \\
+&\quad + \Delta\bar{G}_{\mathrm{mix}} .
+\end{aligned}
 $$
 
 In an **ideal solution**, the lithium atoms do not interact with each other, the enthalpy of mixing is zero, and the only contribution is the entropy of distributing the atoms over the sites. This is the lattice gas of the [second law page](../entropy/second-law.md#the-lattice-gas), with lithium atoms in place of gas molecules and host sites in place of cells. Eq. [](#eq-lattice-entropy), per mole of sites, gives the configurational entropy of mixing
@@ -48,21 +54,26 @@ $$ (eq-ideal-electrode-voltage)
 
 where $\mathsf{V}^\circ = (\mu^\circ_{\mathrm{Li}} - \bar{G}_{\mathrm{full}} + \bar{G}_{\mathrm{empty}})/F$ is the potential at $X = 1/2$. The equation has the same form as the Nernst equation of module 2. The ratio $X/(1 - X)$, filled sites over empty sites, plays the role that the ratio of partial pressures played for gases: adding lithium fills a site and removes a vacancy.
 
-At 298.15 K, $RT/F = 25.69$ mV. At $X = 0.1$ the potential lies $-(25.69)\ln(0.1/0.9) = +56.5$ mV above $\mathsf{V}^\circ$, and at $X = 0.9$ it lies 56.5 mV below. Between 10% and 90% filling, an ideal solution electrode changes its potential by only 113 mV, with a slope at the midpoint of $\dd\mathsf{V}/\dd X = -4RT/F = -103$ mV per unit of $X$. Near the two ends the potential diverges: the last few empty sites are hard to fill, and the last few lithium atoms are hard to remove, because each changes the configurational entropy by a large amount. Most real single-phase electrodes change their potential by several hundred millivolts across their range [3], which the ideal solution cannot explain.
+At 298.15 K, $RT/F = 25.69$ mV. At $X = 0.1$ the potential lies $-(25.69)\ln(0.1/0.9) = +56.5$ mV above $\mathsf{V}^\circ$, and at $X = 0.9$ it lies 56.5 mV below. Between 10% and 90% filling, an ideal solution electrode changes its potential by only 113 mV, with a slope at the midpoint of $\dd\mathsf{V}/\dd X = -4RT/F = -103$ mV per unit of $X$. Near the two ends the potential diverges: the last few empty sites are hard to fill, and the last few lithium atoms are hard to remove, because each changes the configurational entropy by a large amount. Most real single-phase electrodes change their potential by several hundred millivolts across their range [@doi.org/10.1007/978-0-387-76424-5], which the ideal solution cannot explain.
 
 ## The regular solution
 
-The **regular solution** adds interactions between neighboring atoms while keeping the random arrangement of the ideal solution [1, 2]. Let each site have $z$ nearest-neighbor sites, and let the energy of a pair of neighbors be $\varepsilon_{\mathrm{LL}}$ for two lithium atoms, $\varepsilon_{\mathrm{VV}}$ for two vacancies, and $\varepsilon_{\mathrm{LV}}$ for a lithium atom next to a vacancy. One mole of sites has $zN_A/2$ neighbor pairs, where $N_A$ is the Avogadro constant. If the lithium is placed at random, a fraction $X^2$ of the pairs are lithium-lithium, $(1 - X)^2$ are vacancy-vacancy, and $2X(1 - X)$ are mixed. The energy per mole of sites is then
+The **regular solution** adds interactions between neighboring atoms while keeping the random arrangement of the ideal solution [@doi.org/10.1201/9781439883570, chap. 1; @doi.org/10.1201/9781315119038]. Let each site have $z$ nearest-neighbor sites, and let the energy of a pair of neighbors be $\varepsilon_{\mathrm{LL}}$ for two lithium atoms, $\varepsilon_{\mathrm{VV}}$ for two vacancies, and $\varepsilon_{\mathrm{LV}}$ for a lithium atom next to a vacancy. One mole of sites has $zN_A/2$ neighbor pairs, where $N_A$ is the Avogadro constant. If the lithium is placed at random, a fraction $X^2$ of the pairs are lithium-lithium, $(1 - X)^2$ are vacancy-vacancy, and $2X(1 - X)$ are mixed. The energy per mole of sites is then
 
 $$
-\bar{U}_{\mathrm{mixed}} = \frac{zN_A}{2}\left[X^2\varepsilon_{\mathrm{LL}} + (1 - X)^2\varepsilon_{\mathrm{VV}} + 2X(1 - X)\varepsilon_{\mathrm{LV}}\right].
+\begin{aligned}
+\bar{U}_{\mathrm{mixed}} &= \frac{zN_A}{2}\Big[X^2\varepsilon_{\mathrm{LL}} + (1 - X)^2\varepsilon_{\mathrm{VV}} \\
+&\qquad + 2X(1 - X)\varepsilon_{\mathrm{LV}}\Big].
+\end{aligned}
 $$
 
 Separate regions of filled and empty host have $\bar{U}_{\mathrm{sep}} = (zN_A/2)[X\varepsilon_{\mathrm{LL}} + (1 - X)\varepsilon_{\mathrm{VV}}]$. With $X^2 - X = -X(1 - X)$ and $(1 - X)^2 - (1 - X) = -X(1 - X)$, the difference is
 
 $$
-\Delta\bar{H}_{\mathrm{mix}} \approx \bar{U}_{\mathrm{mixed}} - \bar{U}_{\mathrm{sep}} = \Omega X(1 - X), \qquad
-\Omega = zN_A\left(\varepsilon_{\mathrm{LV}} - \frac{\varepsilon_{\mathrm{LL}} + \varepsilon_{\mathrm{VV}}}{2}\right),
+\begin{aligned}
+\Delta\bar{H}_{\mathrm{mix}} &\approx \bar{U}_{\mathrm{mixed}} - \bar{U}_{\mathrm{sep}} = \Omega X(1 - X), \\
+\Omega &= zN_A\left(\varepsilon_{\mathrm{LV}} - \frac{\varepsilon_{\mathrm{LL}} + \varepsilon_{\mathrm{VV}}}{2}\right),
+\end{aligned}
 $$ (eq-regular-solution)
 
 where the enthalpy and internal energy of mixing are taken as equal, because volume changes in a solid are small. The **interaction parameter** $\Omega$, in J/mol, measures how much a mixed pair costs relative to the average of two like pairs. (This $\Omega$ is unrelated to the number of microstates of the second law page.) When $\Omega > 0$, like neighbors are favored and the atoms tend to cluster. When $\Omega < 0$, unlike neighbors are favored and the lithium atoms tend to spread apart, as charged ions in a host often do.
@@ -70,13 +81,19 @@ where the enthalpy and internal energy of mixing are taken as equal, because vol
 The free energy of mixing is
 
 $$
-\Delta\bar{G}_{\mathrm{mix}} = \Omega X(1 - X) + RT\left[X\ln X + (1 - X)\ln(1 - X)\right],
+\begin{aligned}
+\Delta\bar{G}_{\mathrm{mix}} &= \Omega X(1 - X) \\
+&\quad + RT\left[X\ln X + (1 - X)\ln(1 - X)\right],
+\end{aligned}
 $$ (eq-regular-gmix)
 
 and differentiating, with $\dd[X(1 - X)]/\dd X = 1 - 2X$, the electrode potential becomes
 
 $$
-\mathsf{V}(X) = \mathsf{V}^\circ - \frac{\Omega(1 - 2X)}{F} - \frac{RT}{F}\ln\!\left(\frac{X}{1 - X}\right).
+\begin{aligned}
+\mathsf{V}(X) &= \mathsf{V}^\circ - \frac{\Omega(1 - 2X)}{F} \\
+&\quad - \frac{RT}{F}\ln\!\left(\frac{X}{1 - X}\right).
+\end{aligned}
 $$ (eq-regular-electrode-voltage)
 
 The slope at the midpoint is $\dd\mathsf{V}/\dd X = (2\Omega - 4RT)/F$. A negative $\Omega$ steepens the curve. With $\Omega = -10$ kJ/mol, the slope at $X = 1/2$ is $[2(-10{,}000) - 4(2479)]/96{,}485 = -0.310$ V per unit of $X$, and the potential falls by 279 mV between $X = 0.1$ and $X = 0.9$, against 113 mV for the ideal solution. A positive $\Omega$ flattens the curve: with $\Omega = +4$ kJ/mol the drop is only 47 mV. [](#fig-single-phase-voltage) shows the three cases.
@@ -104,7 +121,10 @@ and $\gamma_A$ measures how far the solution departs from ideal behavior. In an 
 For a regular solution of A and B with interaction parameter $\Omega$, the Gibbs free energy of $n_A$ moles of A and $n_B$ moles of B is $G = n_A\mu_A^\circ + n_B\mu_B^\circ + RT(n_A\ln x_A + n_B\ln x_B) + \Omega n_A n_B/(n_A + n_B)$, where the last term is Eq. [](#eq-regular-solution) multiplied by the total amount $n_A + n_B$. Differentiating the last term with respect to $n_A$ gives $\Omega[n_B(n_A + n_B) - n_A n_B]/(n_A + n_B)^2 = \Omega x_B^2$, and the ideal terms give $RT\ln x_A$, which means
 
 $$
-RT\ln\gamma_A = \Omega x_B^2 = \Omega(1 - x_A)^2, \qquad RT\ln\gamma_B = \Omega x_A^2 .
+\begin{aligned}
+RT\ln\gamma_A &= \Omega x_B^2 = \Omega(1 - x_A)^2, \\
+RT\ln\gamma_B &= \Omega x_A^2 .
+\end{aligned}
 $$ (eq-regular-activity)
 
 A positive $\Omega$ raises the activity of each component above its mole fraction, and a negative $\Omega$ lowers it. The lattice of an electrode is a special case: there the two components are lithium and vacancies, and the voltage depends on the difference between their chemical potentials, which is why Eq. [](#eq-regular-electrode-voltage) contains the ratio $X/(1 - X)$.
@@ -154,11 +174,5 @@ the **Gibbs-Duhem equation**. When the composition changes, the chemical potenti
 The regular solution satisfies it. From Eq. [](#eq-regular-activity), $RT\,\dd\ln\gamma_A = 2\Omega x_B\,\dd x_B$ and $RT\,\dd\ln\gamma_B = 2\Omega x_A\,\dd x_A = -2\Omega x_A\,\dd x_B$. Then $x_A(2\Omega x_B\,\dd x_B) + x_B(-2\Omega x_A\,\dd x_B) = 0$.
 
 The Gibbs-Duhem equation is how the chemical potential of one component is found from measurements on the other. A cell with pure lithium as one electrode and a lithium alloy as the other has an open-circuit voltage that gives the activity of lithium in the alloy at each composition, $a_{\mathrm{Li}} = \exp(-F\mathsf{V}/RT)$. Integrating Eq. [](#eq-gibbs-duhem) then gives the activity of the other metal, which is much harder to measure directly. Liquid metal batteries, in which a molten alkali or alkaline earth metal alloys with a molten heavier metal on discharge, are characterized this way.
-
-## References
-
-1. D. A. Porter, K. E. Easterling, and M. Y. Sherif, *Phase Transformations in Metals and Alloys*, 3rd ed., CRC Press (2009), Chapter 1.
-2. D. R. Gaskell and D. E. Laughlin, *Introduction to the Thermodynamics of Materials*, 6th ed., CRC Press (2017).
-3. R. A. Huggins, *Advanced Batteries: Materials Science Aspects*, Springer (2009).
 
 % TODO (Colin): check the liquid metal battery statement.

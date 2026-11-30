@@ -19,6 +19,9 @@ project:
   exclude:
     - README.md
     - CLAUDE.md
+  # Works with no DOI, and corrected records for a few DOIs; see the header.
+  bibliography:
+    - references.bib
   abbreviations:
     COP: coefficient of performance
     DAC: direct air capture

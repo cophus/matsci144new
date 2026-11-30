@@ -12,13 +12,16 @@ $$ (eq-surface-energy)
 
 where $\mathcal{A}$ is the surface area, following the notation of the [conventions page](../../conventions.md). Its units are J/m$^2$, equivalent to N/m. For a liquid it equals the surface tension. The same definition applies to the interface between two solid phases, with an interfacial energy that is usually smaller than the surface energy of either solid.
 
-A count of broken bonds estimates $\gamma$ for a solid. In copper, a face-centered cubic metal, each atom has $z = 12$ nearest neighbors. Subliming one mole of copper breaks all of its bonds. Each bond is shared by two atoms, which makes the energy per bond $2\Delta H_{\mathrm{sub}}/(zN_A)$, where $\Delta H_{\mathrm{sub}} = 337.4$ kJ/mol is the enthalpy of sublimation [1]. An atom on a close-packed (111) surface has lost 3 of its 12 neighbors. Cleaving the crystal breaks these bonds and creates two surfaces, and each surface atom carries half of each broken bond, an energy of
+A count of broken bonds estimates $\gamma$ for a solid. In copper, a face-centered cubic metal, each atom has $z = 12$ nearest neighbors. Subliming one mole of copper breaks all of its bonds. Each bond is shared by two atoms, which makes the energy per bond $2\Delta H_{\mathrm{sub}}/(zN_A)$, where $\Delta H_{\mathrm{sub}} = 337.4$ kJ/mol is the enthalpy of sublimation [@doi.org/10.18434/T4D303]. An atom on a close-packed (111) surface has lost 3 of its 12 neighbors. Cleaving the crystal breaks these bonds and creates two surfaces, and each surface atom carries half of each broken bond, an energy of
 
 $$
-\frac{3}{2}\cdot\frac{2\Delta H_{\mathrm{sub}}}{zN_A} = \frac{3}{12}\cdot\frac{337{,}400\ \text{J/mol}}{6.022 \times 10^{23}\ \text{mol}^{-1}} = 1.40 \times 10^{-19}\ \text{J} = 0.87\ \text{eV}.
+\begin{aligned}
+\frac{3}{2}\cdot\frac{2\Delta H_{\mathrm{sub}}}{zN_A} &= \frac{3}{12}\cdot\frac{337{,}400\ \text{J/mol}}{6.022 \times 10^{23}\ \text{mol}^{-1}} \\
+&= 1.40 \times 10^{-19}\ \text{J} = 0.87\ \text{eV}.
+\end{aligned}
 $$
 
-The (111) surface of an fcc crystal with lattice parameter $a = 0.3615$ nm has $4/(\sqrt{3}a^2) = 1.77 \times 10^{19}$ atoms per m$^2$, and the estimate is $\gamma = (1.40 \times 10^{-19})(1.77 \times 10^{19}) = 2.5$ J/m$^2$. Measured surface energies of solid copper are about 1.8 J/m$^2$ [2]: the estimate has the right size and overshoots, because the atoms that remain at a surface relax and strengthen their remaining bonds. Liquids have weaker cohesion and lower surface energies. Water at 25 °C has $\gamma = 0.0720$ J/m$^2$ [3].
+The (111) surface of an fcc crystal with lattice parameter $a = 0.3615$ nm has $4/(\sqrt{3}a^2) = 1.77 \times 10^{19}$ atoms per m$^2$, and the estimate is $\gamma = (1.40 \times 10^{-19})(1.77 \times 10^{19}) = 2.5$ J/m$^2$. Measured surface energies of solid copper are about 1.8 J/m$^2$ [@tyson1977]: the estimate has the right size and overshoots, because the atoms that remain at a surface relax and strengthen their remaining bonds. Liquids have weaker cohesion and lower surface energies. Water at 25 °C has $\gamma = 0.0720$ J/m$^2$ [@lemmonfluid].
 
 ## The Laplace pressure
 
@@ -41,7 +44,11 @@ $$ (eq-kelvin)
 the **Kelvin equation**, where $P_{\mathrm{sat}}(\infty)$ is the vapor pressure over a flat surface from the [phase equilibria page](../heat-engines/phase-equilibria.md#vapor-pressure-and-humidity). For water at 25 °C, with $\bar{V} = 18.07$ cm$^3$/mol, a droplet of radius 10 nm has
 
 $$
-\frac{2\gamma\bar{V}}{rRT} = \frac{2(0.0720)(18.07 \times 10^{-6})}{(10^{-8})(8.314)(298.15)} = 0.105, \qquad \frac{P_{\mathrm{sat}}(r)}{P_{\mathrm{sat}}(\infty)} = e^{0.105} = 1.11 .
+\begin{aligned}
+\frac{2\gamma\bar{V}}{rRT} &= \frac{2(0.0720)(18.07 \times 10^{-6})}{(10^{-8})(8.314)(298.15)} \\
+&= 0.105, \\
+\frac{P_{\mathrm{sat}}(r)}{P_{\mathrm{sat}}(\infty)} &= e^{0.105} = 1.11 .
+\end{aligned}
 $$
 
 The droplet needs air 11% above saturation to keep from evaporating. [](#fig-kelvin-nucleation)a shows the ratio against the radius. Small droplets evaporate in air that is exactly saturated over a flat surface, which is why clouds form on dust and salt particles rather than from droplets that grow out of pure vapor.
@@ -68,7 +75,7 @@ $$
 T_m(r) = T_m\left(1 - \frac{2\gamma_{sl}\bar{V}_s}{\Delta H_m\, r}\right),
 $$ (eq-melting-point-depression)
 
-where $\gamma_{sl}$ is the solid-liquid interfacial energy and $\bar{V}_s$ the molar volume of the solid. Gold particles a few nanometers across melt hundreds of kelvin below the melting point of bulk gold [4].
+where $\gamma_{sl}$ is the solid-liquid interfacial energy and $\bar{V}_s$ the molar volume of the solid. Gold particles a few nanometers across melt hundreds of kelvin below the melting point of bulk gold [@doi.org/10.1103/PhysRevA.13.2287].
 
 ### The voltage of small particles
 
@@ -78,7 +85,7 @@ $$
 \Delta\mathsf{V} = \frac{2\gamma\bar{V}}{Fr} .
 $$ (eq-size-voltage-shift)
 
-For LiFePO4, with a molar volume of 43.9 cm$^3$/mol, and an assumed $\gamma = 0.5$ J/m$^2$, particles of radius 10 nm shift the plateau by $2(0.5)(43.9 \times 10^{-6})/[(96{,}485)(10^{-8})] = 0.046$ V, and particles of radius 50 nm by 9.1 mV. The shift falls as $1/r$ because the interface area per mole of material falls as $r^2/r^3$. The interface between the two phases inside a particle also costs energy. In small enough particles it narrows the two-phase region, as measured for nanoscale LiFePO4 [5].
+For LiFePO4, with a molar volume of 43.9 cm$^3$/mol, and an assumed $\gamma = 0.5$ J/m$^2$, particles of radius 10 nm shift the plateau by $2(0.5)(43.9 \times 10^{-6})/[(96{,}485)(10^{-8})] = 0.046$ V, and particles of radius 50 nm by 9.1 mV. The shift falls as $1/r$ because the interface area per mole of material falls as $r^2/r^3$. The interface between the two phases inside a particle also costs energy. In small enough particles it narrows the two-phase region, as measured for nanoscale LiFePO4 [@doi.org/10.1149/1.2710960].
 
 ## Nucleation
 
@@ -97,35 +104,32 @@ $$
 and nuclei larger than $r^*$ lower their free energy by growing. Substituting $r^*$ into Eq. [](#eq-nucleation) gives the height of the **nucleation barrier**,
 
 $$
-\Delta G^* = -\frac{4}{3}\pi\frac{8\gamma^3}{\Delta g_v^3}\Delta g_v + 4\pi\frac{4\gamma^2}{\Delta g_v^2}\gamma = \frac{16\pi\gamma^3}{3\,\Delta g_v^2} .
+\begin{aligned}
+\Delta G^* &= -\frac{4}{3}\pi\frac{8\gamma^3}{\Delta g_v^3}\Delta g_v + 4\pi\frac{4\gamma^2}{\Delta g_v^2}\gamma \\
+&= \frac{16\pi\gamma^3}{3\,\Delta g_v^2} .
+\end{aligned}
 $$ (eq-nucleation-barrier)
 
-Nuclei form by random fluctuations. The rate at which they form is proportional to $\exp(-\Delta G^*/k_BT)$, which the [kinetics appendix](../../appendix/kinetics.md) develops. Because $\Delta G^*$ scales as $1/\Delta g_v^2$, a small driving force gives an enormous barrier, and a material can stay in a metastable state far inside a two-phase region.
+Nuclei form by random fluctuations. The rate at which they form is proportional to $\exp(-\Delta G^*/k_BT)$, which the [kinetics appendix](../../appendix/kinetics.md#nucleation-rate) develops. Because $\Delta G^*$ scales as $1/\Delta g_v^2$, a small driving force gives an enormous barrier, and a material can stay in a metastable state far inside a two-phase region.
 
 ### Nucleation overpotential
 
 In an electrode, the driving force comes from the potential. Pushing the potential past the plateau by an overpotential $\eta$ makes each mole of lithium transferred deliver an extra free energy $F|\eta|$ to the new phase, which gives $\Delta g_v = F|\eta|/\bar{V}$ per unit volume. With an assumed interfacial energy of 0.1 J/m$^2$ and the molar volume of LiFePO4, an overpotential of 10 mV gives
 
 $$
-\Delta g_v = \frac{(96{,}485)(0.010)}{43.9 \times 10^{-6}} = 2.20 \times 10^7\ \text{J/m}^3, \qquad
-r^* = \frac{2(0.1)}{2.20 \times 10^7} = 9.1\ \text{nm},
+\begin{aligned}
+\Delta g_v &= \frac{(96{,}485)(0.010)}{43.9 \times 10^{-6}} \\
+&= 2.20 \times 10^7\ \text{J/m}^3, \\
+r^* &= \frac{2(0.1)}{2.20 \times 10^7} = 9.1\ \text{nm},
+\end{aligned}
 $$
 
 and a barrier $\Delta G^* = 16\pi(0.1)^3/[3(2.20 \times 10^7)^2] = 3.47 \times 10^{-17}$ J. At 298 K, $k_BT = 4.12 \times 10^{-21}$ J, and the barrier is 8400 $k_BT$: no nucleus will ever form. At 100 mV, the barrier falls a hundredfold, to 84 $k_BT$, with $r^* = 0.91$ nm. [](#fig-kelvin-nucleation)b shows the barrier at three overpotentials. A cell must therefore be driven past its plateau before the new phase nucleates. The voltage at the start of a plateau often shows a dip on discharge, or a peak on charge, that relaxes once the new phase has formed and grows. Lithium metal plated onto a current collector shows the same nucleation overpotential. In practice, nuclei form preferentially on surfaces, defects, and particle edges, where part of the interface already exists and the barrier is lower.
 
 ## Ostwald ripening
 
-The Gibbs-Thomson relation also drives particles to coarsen. In a collection of particles of different sizes that can exchange atoms through a surrounding medium, the small particles have a higher chemical potential than the large ones, by Eq. [](#eq-gibbs-thomson). Atoms therefore dissolve from the small particles, diffuse through the medium, and deposit on the large ones. The small particles shrink and vanish, the large ones grow, and the total interfacial area and its energy fall. This process is **Ostwald ripening**. The platinum nanoparticle catalysts of the PEM fuel cells in [module 2](../fuel-cells/fuel-cells.md#fuel-cell-structure) lose surface area this way over their lifetime: platinum dissolves from the smallest particles and redeposits on larger ones. The thermodynamics fixes the direction of ripening. Its rate depends on diffusion through the medium. For diffusion-limited ripening, the cube of the mean particle radius grows in proportion to time [6].
+The Gibbs-Thomson relation also drives particles to coarsen. In a collection of particles of different sizes that can exchange atoms through a surrounding medium, the small particles have a higher chemical potential than the large ones, by Eq. [](#eq-gibbs-thomson). Atoms therefore dissolve from the small particles, diffuse through the medium, and deposit on the large ones. The small particles shrink and vanish, the large ones grow, and the total interfacial area and its energy fall. This process is **Ostwald ripening**. The platinum nanoparticle catalysts of the PEM fuel cells in [module 2](../fuel-cells/fuel-cells.md#fuel-cell-structure) lose surface area this way over their lifetime: platinum dissolves from the smallest particles and redeposits on larger ones. The thermodynamics fixes the direction of ripening. Its rate depends on diffusion through the medium. For diffusion-limited ripening, the cube of the mean particle radius grows in proportion to time [@doi.org/10.1201/9781439883570, chaps. 4 and 5].
 
-## References
-
-1. NIST Chemistry WebBook, NIST Standard Reference Database 69, https://webbook.nist.gov/chemistry/.
-2. W. R. Tyson and W. A. Miller, "Surface free energies of solid metals: estimation from liquid surface tension measurements," *Surface Science* 62, 267 (1977).
-3. E. W. Lemmon, I. H. Bell, M. L. Huber, and M. O. McLinden, "Thermophysical Properties of Fluid Systems," in *NIST Chemistry WebBook*, NIST Standard Reference Database 69.
-4. Ph. Buffat and J.-P. Borel, "Size effect on the melting temperature of gold particles," *Physical Review A* 13, 2287 (1976).
-5. N. Meethong, H.-Y. S. Huang, W. C. Carter, and Y.-M. Chiang, "Size-dependent lithium miscibility gap in nanoscale Li$_{1-x}$FePO$_4$," *Electrochemical and Solid-State Letters* 10, A134 (2007).
-6. D. A. Porter, K. E. Easterling, and M. Y. Sherif, *Phase Transformations in Metals and Alloys*, 3rd ed., CRC Press (2009), Chapters 4 and 5.
-
-% TODO (Colin): check references 2, 4, and 5 and the values taken from them,
+% TODO (Colin): check Tyson and Miller 1977, Buffat and Borel 1976, and Meethong 2007 and the values taken from them,
 % the effective interfacial energies assumed for LiFePO4 (0.5 and 0.1 J/m2),
-% and the Ostwald ripening rate law attributed to [6].
+% and the Ostwald ripening rate law attributed to Porter 2009.

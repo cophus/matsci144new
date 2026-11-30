@@ -4,7 +4,7 @@ The [previous page](carnot-cycle.md) found the efficiency of one engine, a rever
 
 ## Kelvin and Clausius statements
 
-The second law was first stated in terms of what engines and refrigerators cannot do [1, 2]:
+The second law was first stated in terms of what engines and refrigerators cannot do [@kelvin1848; @doi.org/10.1002/andp.18501550306]:
 
 - **Kelvin-Planck statement.** No device operating in a cycle can absorb heat from a single reservoir and convert all of it into work.
 - **Clausius statement.** No device operating in a cycle can transfer heat from a colder body to a hotter one with no other effect.
@@ -25,7 +25,7 @@ Every heat and work keeps its magnitude and changes sign. The reversed engine ta
 
 ## The Carnot theorem
 
-The **Carnot theorem** has two parts [4]:
+The **Carnot theorem** has two parts [@doi.org/10.1093/oso/9780192895547.001.0001, chap. 4]:
 
 1. No engine operating between two reservoirs is more efficient than a reversible engine operating between the same two reservoirs.
 2. All reversible engines operating between the same two reservoirs have the same efficiency.
@@ -45,7 +45,10 @@ Suppose an engine X, reversible or not, had a higher efficiency than a reversibl
 Because $\eta_X > \eta_R$ and both engines handle the same $W$, X needs less heat than R delivers, $Q_H' < Q_H$. Taken together, the two engines do no net work. The hot reservoir gains $Q_H - Q_H' > 0$, and the cold reservoir loses
 
 $$
-Q_C - Q_C' = (Q_H - W) - (Q_H' - W) = Q_H - Q_H' > 0 .
+\begin{aligned}
+Q_C - Q_C' &= (Q_H - W) - (Q_H' - W) \\
+&= Q_H - Q_H' > 0 .
+\end{aligned}
 $$
 
 The pair moves heat $Q_H - Q_H'$ from the cold reservoir to the hot one with no other effect, which the Clausius statement forbids. The assumption was wrong, and $\eta_X \leq \eta_R$, which proves part 1.
@@ -70,9 +73,9 @@ The first term is the Carnot work and the second is the lost work, the Gouy-Stod
 
 ## The thermodynamic temperature scale
 
-For any reversible engine, $Q_C/Q_H = T_C/T_H$, independent of the working substance. Kelvin proposed in 1848 to use this ratio to define temperature itself [1]: the ratio of two temperatures is the ratio of the heats that a reversible engine exchanges with reservoirs at those temperatures. The resulting **thermodynamic temperature** does not depend on the properties of any material. The previous page showed that a Carnot engine running on an ideal gas gives $Q_C/Q_H = T_C/T_H$ with $T$ the temperature in $PV = nRT$, and the ideal-gas temperature and the thermodynamic temperature are therefore the same scale.
+For any reversible engine, $Q_C/Q_H = T_C/T_H$, independent of the working substance. Kelvin proposed in 1848 to use this ratio to define temperature itself [@kelvin1848]: the ratio of two temperatures is the ratio of the heats that a reversible engine exchanges with reservoirs at those temperatures. The resulting **thermodynamic temperature** does not depend on the properties of any material. The previous page showed that a Carnot engine running on an ideal gas gives $Q_C/Q_H = T_C/T_H$ with $T$ the temperature in $PV = nRT$, and the ideal-gas temperature and the thermodynamic temperature are therefore the same scale.
 
-A ratio fixes a scale only up to a constant factor. From 1954 to 2019, the kelvin was fixed by assigning exactly 273.16 K to the triple point of water, the state where ice, liquid water, and water vapor coexist, which the [phase equilibria page](phase-equilibria.md) describes. Since 2019 it has been fixed instead by assigning an exact value to the Boltzmann constant, $k_B = 1.380649 \times 10^{-23}$ J/K [3].
+A ratio fixes a scale only up to a constant factor. From 1954 to 2019, the kelvin was fixed by assigning exactly 273.16 K to the triple point of water, the state where ice, liquid water, and water vapor coexist, which the [phase equilibria page](phase-equilibria.md) describes. Since 2019 it has been fixed instead by assigning an exact value to the Boltzmann constant, $k_B = 1.380649 \times 10^{-23}$ J/K [@bipm2019].
 
 ## Second-law efficiency of an engine
 
@@ -89,16 +92,13 @@ where $\eta$ is the thermal efficiency of the engine. An engine running between 
 Suppose a company claims a power unit that draws 2.5 MW of heat from geothermal water at 150 °C, delivers 1.0 MW of electrical power, and rejects 1.5 MW to the surroundings at 25 °C. The claimed efficiency is $1.0/2.5 = 0.40$. The Carnot efficiency between 423.15 K and 298.15 K is $1 - 298.15/423.15 = 0.295$, which means the claim is impossible. Eq. [](#eq-engine-sgen), applied to rates of heat flow, gives the same verdict:
 
 $$
-\dot{S}_{\mathrm{gen}} = \frac{1.5\ \text{MW}}{298.15\ \text{K}} - \frac{2.5\ \text{MW}}{423.15\ \text{K}} = (5.031 - 5.908)\ \text{kW/K} = -0.877\ \text{kW/K},
+\begin{aligned}
+\dot{S}_{\mathrm{gen}} &= \frac{1.5\ \text{MW}}{298.15\ \text{K}} - \frac{2.5\ \text{MW}}{423.15\ \text{K}} \\
+&= (5.031 - 5.908)\ \text{kW/K} \\
+&= -0.877\ \text{kW/K},
+\end{aligned}
 $$
 
 where the dot marks a rate. A negative entropy generation violates the second law. The most power that 2.5 MW of heat at 150 °C can provide in surroundings at 25 °C is $(2.5\ \text{MW})(0.295) = 0.74$ MW, and even this assumes the water stays at 150 °C as it gives up its heat.
 
-## References
-
-1. W. Thomson (Lord Kelvin), "On an absolute thermometric scale founded on Carnot's theory of the motive power of heat," *Philosophical Magazine* 33, 313 (1848); and "On the dynamical theory of heat," *Transactions of the Royal Society of Edinburgh* 20, 261 (1851).
-2. R. Clausius, "Ueber die bewegende Kraft der Wärme," *Annalen der Physik* 79, 368 and 500 (1850).
-3. Bureau International des Poids et Mesures, *The International System of Units (SI)*, 9th ed. (2019).
-4. D. V. Schroeder, *An Introduction to Thermal Physics*, Addison-Wesley (2000), Chapter 4.
-
-% TODO (Colin): check the historical references 1 and 2 (volume and page numbers).
+% TODO (Colin): check the historical references, Kelvin 1848 and Clausius 1850 (volume and page numbers).

@@ -5,6 +5,12 @@ site:
   hide_title_block: true
 ---
 
+:::{image} assets/images/plant01.jpg
+:alt: Illustration of a geothermal power plant beside a lake, with steam rising from its cooling towers and from two wellheads, in pastel colors
+:width: 100%
+:class: msc-splash
+:::
+
 # Thermodynamic Evaluation of Green Energy Technologies
 
 :::{div}

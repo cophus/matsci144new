@@ -10,7 +10,7 @@ $$
 \Delta U = Q - W,
 $$ (eq-conv-first-law)
 
-where $\Delta U$ is the change in the internal energy of the system, $Q$ is the heat added **to** the system, and $W$ is the work done **by** the system on its surroundings. Gaskell and Laughlin [1] and Çengel and Boles [2] use the same convention, as did earlier versions of this course. The signs work out as follows:
+where $\Delta U$ is the change in the internal energy of the system, $Q$ is the heat added **to** the system, and $W$ is the work done **by** the system on its surroundings. @doi.org/10.1201/9781315119038 and @cengel use the same convention, as did earlier versions of this course. The signs work out as follows:
 
 | Process | Sign |
 | --- | --- |
@@ -19,7 +19,7 @@ where $\Delta U$ is the change in the internal energy of the system, $Q$ is the 
 | The system expands against its surroundings, or drives a current through an external load | $W > 0$ |
 | The surroundings compress the system, or drive a current through it | $W < 0$ |
 
-Schroeder [3], Atkins [4], and the IUPAC recommendations [5] use the opposite sign for work. They write $\Delta U = Q + W_{\mathrm{on}}$, where $W_{\mathrm{on}}$ is the work done **on** the system, so that compressing a gas is positive work. The two conventions describe the same physics, with $W_{\mathrm{on}} = -W$, and any equation from those sources can be converted by replacing their $W$ with $-W$. Heat has the same sign in both conventions.
+@doi.org/10.1093/oso/9780192895547.001.0001, @atkins, and the IUPAC recommendations [@doi.org/10.1039/9781847557889] use the opposite sign for work. They write $\Delta U = Q + W_{\mathrm{on}}$, where $W_{\mathrm{on}}$ is the work done **on** the system, so that compressing a gas is positive work. The two conventions describe the same physics, with $W_{\mathrm{on}} = -W$, and any equation from those sources can be converted by replacing their $W$ with $-W$. Heat has the same sign in both conventions.
 
 When a process needs work from the outside, such as separating CO2 or charging a battery, we often quote the **work input**
 
@@ -127,12 +127,4 @@ Temperatures in equations are always in kelvin. Celsius appears only in prose, w
 
 The last row uses the molar mass of CO2, 44.01 g/mol. The values of $N_A$, $k_B$, and $e$ are exact by the definition of the SI units, so $R$ and $F$ are exact as well, and the digits shown are truncated.
 
-## References
-
-1. D. R. Gaskell and D. E. Laughlin, *Introduction to the Thermodynamics of Materials*, 6th ed., CRC Press (2017).
-2. Y. A. Çengel and M. A. Boles, *Thermodynamics: An Engineering Approach*, McGraw-Hill.
-3. D. V. Schroeder, *An Introduction to Thermal Physics*, Addison-Wesley (2000).
-4. P. Atkins and J. de Paula, *Atkins' Physical Chemistry*, Oxford University Press.
-5. E. R. Cohen et al., *Quantities, Units and Symbols in Physical Chemistry* (the IUPAC Green Book), 3rd ed., RSC Publishing (2007).
-
-% TODO (Colin): confirm the editions of references 2 and 4.
+% TODO (Colin): confirm the editions of Cengel and Boles and of Atkins to cite.

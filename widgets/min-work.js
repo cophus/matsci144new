@@ -40,14 +40,17 @@ function separation(xF, f, yP, T) {
   return { nCO2, nP, nD, xD, W, perCO2: W / nCO2 };
 }
 
-// typical CO2 mole fractions of each source, after the figure the 2025
-// reader adapted from doi:10.1016/j.ccst.2023.100145 (air 380 to 500 ppm)
+// CO2 mole fractions of each source, from the table on the reader's CO2
+// problem page (IPCC special report on carbon capture): air about 420 ppm,
+// natural gas combined cycle flue gas 3 to 4%, coal flue gas 12 to 15%.
+// The presets are the values used in the reader's worked examples.
 const SOURCES = [
-  { key: "air", name: "air", lo: 3.8e-4, hi: 5.0e-4, x: 4.2e-4 },
-  { key: "gas", name: "gas plant", lo: 0.05, hi: 0.08, x: 0.065 },
-  { key: "coal", name: "coal plant", lo: 0.10, hi: 0.15, x: 0.125 },
-  { key: "igcc", name: "IGCC", lo: 0.40, hi: 0.60, x: 0.50 },
+  { key: "air", name: "air", btn: "air, 420 ppm", lo: 4.2e-4, hi: 4.2e-4, x: 4.2e-4 },
+  { key: "gas", name: "natural gas", btn: "natural gas flue gas, 4%", lo: 0.03, hi: 0.04, x: 0.04 },
+  { key: "coal", name: "coal", btn: "coal flue gas, 13%", lo: 0.12, hi: 0.15, x: 0.13 },
 ];
+// work axis tops, stepped so the axis does not move while dragging
+const YTOPS = [35, 50, 70, 100, 150, 200, 300, 500, 700];
 
 function fmtFrac(x) {
   if (x <= 0) return "0 ppm";
@@ -109,9 +112,12 @@ function render({ model, el }) {
       <input class="w-y" type="range" min="0.5" max="1" step="0.005"></label>
     <label>temperature <b class="w-tv"></b>
       <input class="w-t" type="range" min="250" max="400" step="1"></label>
+    <label>second-law efficiency of the process η<sub>II</sub> <b class="w-ev"></b>
+      <input class="w-e" type="range" min="0.05" max="1" step="0.01"></label>
     <div class="w-box">
-      minimum work <b class="w-w w-big"></b><br>
-      per kilogram <b class="w-wk"></b><br>
+      minimum work W<sub>min</sub> <b class="w-w w-big"></b><br>
+      per tonne of CO₂ <b class="w-wk"></b><br>
+      actual work W<sub>min</sub>/η<sub>II</sub> <b class="w-wa"></b><br>
       CO₂ left in the lean stream <b class="w-xd"></b>
     </div>
     <div class="w-note">W is work done by the gas, so W<sub>min</sub> &lt; 0 means work done on the gas.</div>
@@ -124,24 +130,23 @@ function render({ model, el }) {
   cap.style.cssText = "margin:10px 2px 0 2px; font-size:13.5px; line-height:1.5; color:var(--w-muted);";
   cap.innerHTML = "<b style='color:var(--w-fg)'>Minimum work to capture CO₂.</b> " +
     "Reversible work per mole of captured CO₂ for ideal gases at constant temperature and 1 atm. " +
-    "Dashed gray: full separation into pure CO₂. Red: the chosen capture fraction and purity. " +
-    "Blue bands: typical CO₂ fractions of each source. The flow diagram counts moles per mole of CO₂ captured.";
+    "Dashed gray: full separation into pure CO₂. Red: the chosen capture fraction and purity. Dotted red: the work of a real process with second-law efficiency η<sub>II</sub>. " +
+    "Blue: CO₂ fractions of air, natural gas flue gas, and coal flue gas. The flow diagram counts moles per mole of CO₂ captured.";
   root.appendChild(cap);
 
   const cv = root.querySelector(".w-cv");
   const flow = root.querySelector(".w-flow");
   const inX = root.querySelector(".w-x"), inF = root.querySelector(".w-f");
-  const inY = root.querySelector(".w-y"), inT = root.querySelector(".w-t");
+  const inY = root.querySelector(".w-y"), inT = root.querySelector(".w-t"), inE = root.querySelector(".w-e");
   const btnBox = root.querySelector(".w-btns");
 
-  const st = prev || { lx: Math.log10(4.2e-4), f: 1, y: 1, T: 298 };
+  const st = prev || { lx: Math.log10(4.2e-4), f: 1, y: 1, T: 298.15, eta: 1 };
   el._mwState = st;
-  inX.value = st.lx; inF.value = st.f; inY.value = st.y; inT.value = st.T;
+  inX.value = st.lx; inF.value = st.f; inY.value = st.y; inT.value = st.T; inE.value = st.eta;
 
   const btns = SOURCES.map(s => {
     const b = document.createElement("button");
-    b.textContent = s.name;
-    b.title = s.name + ": " + fmtFrac(s.lo) + " to " + fmtFrac(s.hi) + " CO₂";
+    b.textContent = s.btn;
     b.onclick = () => { st.lx = Math.log10(s.x); inX.value = st.lx; draw(); };
     btnBox.appendChild(b);
     return [s, b];
@@ -153,13 +158,16 @@ function render({ model, el }) {
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
   // plot geometry, shared by draw() and the pointer handler
-  const LX0 = -4, LX1 = 0, YMAX = 35;
+  const LX0 = -4, LX1 = 0;
+  let YMAX = 35;
   const geo = { mL: 52, mR: 14, mT: 30, mB: 42, w: 400, h: 330 };
   const X = lx => geo.mL + (lx - LX0) / (LX1 - LX0) * (geo.w - geo.mL - geo.mR);
   const Y = v => geo.mT + (1 - v / YMAX) * (geo.h - geo.mT - geo.mB);
 
   function draw() {
-    const xF = Math.pow(10, st.lx), f = st.f, yP = st.y, T = st.T;
+    const xF = Math.pow(10, st.lx), f = st.f, yP = st.y, T = st.T, eta = st.eta;
+    YMAX = YTOPS.find(t => t >= 33 / eta) || YTOPS[YTOPS.length - 1];
+    const yStep = YMAX <= 50 ? 5 : YMAX <= 100 ? 10 : YMAX <= 200 ? 25 : 100;
     const isD = dark();
     const acc = isD ? "rgb(255,63,63)" : "rgb(204,0,0)";
     const fg = isD ? "#ddd" : "#333", mut = isD ? "#999" : "#777";
@@ -186,7 +194,7 @@ function render({ model, el }) {
     for (let e = -4; e <= 0; e++) {
       q.beginPath(); q.moveTo(X(e), mT); q.lineTo(X(e), h - mB); q.stroke();
     }
-    for (let v = 0; v <= YMAX; v += 5) {
+    for (let v = 0; v <= YMAX; v += yStep) {
       q.beginPath(); q.moveTo(mL, Y(v)); q.lineTo(w - mR, Y(v)); q.stroke();
     }
     // full separation reference (dashed gray)
@@ -212,6 +220,19 @@ function render({ model, el }) {
     }
     if (!first) q.lineTo(X(lyP), Y(0));
     q.stroke();
+    // a real process at second-law efficiency eta (dotted red)
+    if (eta < 1) {
+      q.lineWidth = 2; q.setLineDash([2, 3]);
+      q.beginPath(); first = true;
+      for (let lx = LX0; lx < lyP; lx += 0.01) {
+        const r = separation(Math.pow(10, lx), f, yP, T);
+        if (!r) break;
+        const yy = Y(Math.min(YMAX, -r.perCO2 / 1000 / eta));
+        first ? q.moveTo(X(lx), yy) : q.lineTo(X(lx), yy); first = false;
+      }
+      if (!first) q.lineTo(X(lyP), Y(0));
+      q.stroke(); q.setLineDash([]);
+    }
     // labels on panel-coloured pads
     q.font = "12px system-ui";
     const pad = (txt, x, y, col) => {
@@ -235,12 +256,12 @@ function render({ model, el }) {
     }
     q.fillText("CO₂ mole fraction in the source", mL + (w - mL - mR) / 2, h - 7);
     q.textAlign = "right";
-    for (let v = 0; v <= YMAX; v += 5) q.fillText(String(v), mL - 6, Y(v) + 4);
-    // rotated y label with a real subscript: "work input -W_min (kJ/mol CO2)"
+    for (let v = 0; v <= YMAX; v += yStep) q.fillText(String(v), mL - 6, Y(v) + 4);
+    // rotated y label: "work input -W (kJ/mol CO2)"
     q.save();
     q.translate(13, mT + (h - mT - mB) / 2); q.rotate(-Math.PI / 2);
     q.textAlign = "left";
-    const parts = [["work input −W", 12, 0], ["min", 9, 3], [" (kJ/mol CO₂)", 12, 0]];
+    const parts = [["work input −W (kJ/mol CO₂)", 12, 0]];
     let tw = 0;
     for (const [s, fs] of parts) { q.font = fs + "px system-ui"; tw += q.measureText(s).width; }
     let tx = -tw / 2;
@@ -256,20 +277,28 @@ function render({ model, el }) {
     if (r) {
       const v = -r.perCO2 / 1000;
       q.fillStyle = acc;
+      if (eta < 1) {
+        q.strokeStyle = acc; q.lineWidth = 2;
+        q.beginPath(); q.arc(X(st.lx), Y(Math.min(YMAX, v / eta)), 5, 0, 6.3); q.stroke();
+      }
       q.beginPath(); q.arc(X(st.lx), Y(Math.min(YMAX, v)), 6, 0, 6.3); q.fill();
-      root.querySelector(".w-w").textContent = (r.perCO2 / 1000).toFixed(1) + " kJ/mol CO₂";
-      root.querySelector(".w-wk").textContent = Math.round(r.perCO2 / 1000 / M_CO2) + " kJ/kg CO₂";
+      root.querySelector(".w-w").textContent = (r.perCO2 / 1000).toFixed(1).replace("-", "−") + " kJ/mol CO₂";
+      const neg = v => v.replace("-", "−");
+      root.querySelector(".w-wk").textContent = neg((r.perCO2 / M_CO2 / 1e6).toFixed(3)) + " GJ";
+      root.querySelector(".w-wa").textContent = neg((r.perCO2 / 1000 / eta).toFixed(1)) + " kJ/mol, " + neg((r.perCO2 / M_CO2 / 1e6 / eta).toFixed(2)) + " GJ/t";
       root.querySelector(".w-xd").textContent = fmtFrac(r.xD);
     } else {
       root.querySelector(".w-w").textContent = "no separation";
       root.querySelector(".w-wk").textContent = "–";
+      root.querySelector(".w-wa").textContent = "–";
       root.querySelector(".w-xd").textContent = "–";
       pad("purity must exceed the source fraction", mL + 10, mT + 18, acc);
     }
     root.querySelector(".w-xv").textContent = fmtFrac(xF);
     root.querySelector(".w-fv").textContent = Math.round(f * 100) + "%";
     root.querySelector(".w-yv").textContent = (yP * 100).toFixed(1) + "%";
-    root.querySelector(".w-tv").textContent = T + " K";
+    root.querySelector(".w-tv").textContent = (Number.isInteger(T) ? T : T.toFixed(2)) + " K";
+    root.querySelector(".w-ev").textContent = eta.toFixed(2);
     for (const [s, b] of btns) b.classList.toggle("on", Math.abs(st.lx - Math.log10(s.x)) < 1e-6);
 
     // ---------- flow diagram, per mole of CO2 captured ----------
@@ -327,7 +356,7 @@ function render({ model, el }) {
     p.fillStyle = fg; p.textAlign = "center";
     p.fillText("separator", sepX + sepW / 2, sepY + 21);
     p.fillStyle = acc;
-    p.fillText(r ? (-r.perCO2 / 1000).toFixed(1) + " kJ in" : "–", sepX + sepW / 2, sepY + 38);
+    p.fillText(r ? (-r.perCO2 / 1000 / eta).toFixed(1) + " kJ in" : "–", sepX + sepW / 2, sepY + 38);
     p.textAlign = "left";
     arrow(sx + bw, sepY + sepH / 2, sepX - 2, sepY + sepH / 2);
     if (r) {
@@ -340,6 +369,7 @@ function render({ model, el }) {
   inF.addEventListener("input", () => { st.f = +inF.value; draw(); });
   inY.addEventListener("input", () => { st.y = +inY.value; draw(); });
   inT.addEventListener("input", () => { st.T = +inT.value; draw(); });
+  inE.addEventListener("input", () => { st.eta = +inE.value; draw(); });
 
   // drag along the plot to move the source composition
   let dragging = false;

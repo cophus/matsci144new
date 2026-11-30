@@ -4,7 +4,7 @@ Wind and solar power arrive when the wind blows and the sun shines, not when the
 
 ## Storing work
 
-Work can be stored in many forms. Pumping water uphill stores gravitational potential energy, compressing air stores the free energy of a compressed gas, a spinning flywheel stores kinetic energy, and a battery or a tank of hydrogen stores chemical free energy. The amount stored per kilogram differs by orders of magnitude. Water raised by 300 m, the height difference of a large pumped hydroelectric plant, stores $gh = (9.81\ \text{m/s}^2)(300\ \text{m}) = 2.94$ kJ/kg, or 0.82 Wh/kg, where $g$ is the acceleration due to gravity and $h$ the height. Commercial lithium-ion cells store roughly 0.15 to 0.3 kWh/kg [1], two to three hundred times more. Hydrogen stores 39.4 kWh/kg as its enthalpy of combustion, from the [fuel cells page](../fuel-cells/fuel-cells.md#hydrogen-as-a-fuel), but it is a gas that must be compressed or liquefied and converted back to work in a fuel cell or an engine.
+Work can be stored in many forms. Pumping water uphill stores gravitational potential energy, compressing air stores the free energy of a compressed gas, a spinning flywheel stores kinetic energy, and a battery or a tank of hydrogen stores chemical free energy. The amount stored per kilogram differs by orders of magnitude. Water raised by 300 m, the height difference of a large pumped hydroelectric plant, stores $gh = (9.81\ \text{m/s}^2)(300\ \text{m}) = 2.94$ kJ/kg, or 0.82 Wh/kg, where $g$ is the acceleration due to gravity and $h$ the height. Commercial lithium-ion cells store roughly 0.15 to 0.3 kWh/kg [@doi.org/10.1007/978-0-387-76424-5], two to three hundred times more. Hydrogen stores 39.4 kWh/kg as its enthalpy of combustion, from the [fuel cells page](../fuel-cells/fuel-cells.md#hydrogen-as-a-fuel), but it is a gas that must be compressed or liquefied and converted back to work in a fuel cell or an engine.
 
 Batteries hold their energy as Gibbs free energy, which is exergy: in principle all of it can be returned as work. Heat stored in a hot tank, by contrast, can be returned as work only up to the Carnot limit of [module 3](../heat-engines/carnot-cycle.md). The exergy limit of this module is therefore the free energy stored in a charged battery, and the second-law efficiencies below measure how much of it a real battery takes in and gives back.
 
@@ -36,7 +36,7 @@ with $M$ in g/mol. For LiFePO4, with $M = 157.76$ g/mol and $n_e = 1$, $q_{\math
 | LiFePO4 | FePO4 + Li → LiFePO4 | 1 | 157.76 | 170 |
 | LiCoO2 | CoO2 + Li → LiCoO2 | 1 | 97.87 | 274 |
 
-These are upper limits. LiCoO2, for example, is cycled only between about LiCoO2 and Li0.5CoO2 in practice, because removing more lithium damages its structure [1], and its usable capacity is about half the theoretical value.
+These are upper limits. LiCoO2, for example, is cycled only between about LiCoO2 and Li0.5CoO2 in practice, because removing more lithium damages its structure [@doi.org/10.1007/978-0-387-76424-5], and its usable capacity is about half the theoretical value.
 
 The energy stored is the charge times the voltage at which it is delivered. A cell with a LiFePO4 positive electrode and a graphite negative electrode runs at about 3.3 V. One mole of Li cycled through it delivers $(96{,}485\ \text{C})(3.3\ \text{V}) = 318$ kJ and needs 157.76 g of LiFePO4 and 72.07 g of graphite, 229.8 g of active material in all. The specific energy of the active materials is $318\ \text{kJ}/0.2298\ \text{kg} = 1.38$ MJ/kg, or 385 Wh/kg. A packaged cell also contains electrolyte, separator, current collectors, and casing, and its specific energy is well below that of its active materials.
 
@@ -47,8 +47,10 @@ A fuel cell and a battery run on the same principle. Both split a reaction into 
 Consider a hydrogen fuel cell sealed with a fixed amount of gas: 1 bar of H2 and 0.5 bar of O2 at 298 K, in the ratio of the reaction, with the water product condensed as liquid at unit activity. As a fraction $\xi$ of the hydrogen reacts, the partial pressures at constant volume and temperature fall in proportion to the amounts that remain, $p_{\mathrm{H_2}} = (1 - \xi)$ bar and $p_{\mathrm{O_2}} = 0.5(1 - \xi)$ bar. The Nernst equation for the hydrogen cell, Eq. [](#eq-nernst-h2), gives the open-circuit voltage
 
 $$
-\mathsf{V}(\xi) = 1.229\ \text{V} + \frac{RT}{2F}\ln\!\left[(1 - \xi)\left(0.5(1 - \xi)\right)^{1/2}\right]
-= 1.229\ \text{V} + \frac{RT}{2F}\left[1.5\ln(1 - \xi) + 0.5\ln 0.5\right],
+\begin{aligned}
+\mathsf{V}(\xi) &= 1.229\ \text{V} + \frac{RT}{2F}\ln\!\left[(1 - \xi)\left(0.5(1 - \xi)\right)^{1/2}\right] \\
+&= 1.229\ \text{V} + \frac{RT}{2F}\left[1.5\ln(1 - \xi) + 0.5\ln 0.5\right],
+\end{aligned}
 $$
 
 with $RT/2F = 12.85$ mV at 298 K. The voltage starts at 1.2245 V, falls to 1.2112 V at $\xi = 0.5$ and 1.1802 V at $\xi = 0.9$, and drops steeply as the last of the hydrogen is consumed, as [](#fig-closed-fuel-cell) shows.
@@ -78,8 +80,10 @@ where $\mathsf{V}_{\mathrm{oc}}$ is the open-circuit voltage and $\Delta G_{\mat
 Charging consumes work, and its second-law efficiency is the minimum work over the actual work, Eq. [](#eq-second-law-efficiency). Discharging produces work, and its second-law efficiency is the actual work over the maximum work, Eq. [](#eq-second-law-efficiency-produce). The free energy stored is both the minimum work of charging and the maximum work of discharging:
 
 $$
-\eta_{\mathrm{II,\,charge}} = \frac{W_{\mathrm{rev}}}{W_{\mathrm{charge}}}, \qquad
-\eta_{\mathrm{II,\,discharge}} = \frac{W_{\mathrm{discharge}}}{W_{\mathrm{rev}}} .
+\begin{aligned}
+\eta_{\mathrm{II,\,charge}} &= \frac{W_{\mathrm{rev}}}{W_{\mathrm{charge}}}, \\
+\eta_{\mathrm{II,\,discharge}} &= \frac{W_{\mathrm{discharge}}}{W_{\mathrm{rev}}} .
+\end{aligned}
 $$ (eq-battery-eta2)
 
 Their product is the **round-trip efficiency**, the work returned over the work put in,
@@ -90,9 +94,5 @@ $$ (eq-round-trip)
 
 As an example, suppose a LiFePO4 and graphite cell has an average open-circuit voltage of 3.30 V, charges at an average of 3.40 V, and discharges at an average of 3.20 V, with the same charge passed each way. These voltages are assumed for the example. With the same charge in each integral, the efficiencies reduce to voltage ratios: $\eta_{\mathrm{II,\,charge}} = 3.30/3.40 = 0.971$, $\eta_{\mathrm{II,\,discharge}} = 3.20/3.30 = 0.970$, and $\eta_{\mathrm{rt}} = 3.20/3.40 = 0.941$. Delivering 1 kWh from this cell takes $1/0.941 = 1.063$ kWh of charging, and 63 Wh becomes heat. If side reactions consume some of the charge, so that less charge comes out than went in, the round-trip efficiency falls further by the ratio of the two charges, the **coulombic efficiency**.
 
-## References
-
-1. R. A. Huggins, *Advanced Batteries: Materials Science Aspects*, Springer (2009).
-
 % TODO (Colin): check the range of specific energies quoted for commercial
-% lithium-ion cells and the LiCoO2 practical capacity statement against [1].
+% lithium-ion cells and the LiCoO2 practical capacity statement against Huggins 2009.

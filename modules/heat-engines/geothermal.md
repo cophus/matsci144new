@@ -4,13 +4,13 @@ A geothermal power plant converts the heat of hot water and steam drawn from und
 
 ## Earth's heat
 
-Heat flows out of Earth's interior at a total rate of about 44 to 47 TW [1, 2]. It comes partly from the decay of radioactive isotopes of uranium, thorium, and potassium in the crust and mantle, and partly from heat left over from Earth's formation. Spread over Earth's surface area of $5.10 \times 10^{14}$ m$^2$, 47 TW is an average flux of $47 \times 10^{12}/5.10 \times 10^{14} = 0.092$ W/m$^2$. The total is about 2.4 times the world's primary energy use of 620 EJ per year, or $620 \times 10^{18}\ \text{J}/(3.156 \times 10^7\ \text{s}) = 19.6$ TW, from the [minimum work page](../entropy/minimum-work.md#scale), but it is far too diffuse to collect over most of the surface.
+Heat flows out of Earth's interior at a total rate of about 44 to 47 TW [@doi.org/10.1029/93RG01249; @doi.org/10.5194/se-1-5-2010]. It comes partly from the decay of radioactive isotopes of uranium, thorium, and potassium in the crust and mantle, and partly from heat left over from Earth's formation. Spread over Earth's surface area of $5.10 \times 10^{14}$ m$^2$, 47 TW is an average flux of $47 \times 10^{12}/5.10 \times 10^{14} = 0.092$ W/m$^2$. The total is about 2.4 times the world's primary energy use of 620 EJ per year, or $620 \times 10^{18}\ \text{J}/(3.156 \times 10^7\ \text{s}) = 19.6$ TW, from the [minimum work page](../entropy/minimum-work.md#scale), but it is far too diffuse to collect over most of the surface.
 
-Temperature rises with depth, typically by 25 to 30 °C per km in continental crust [3]. Geothermal power plants use places where the heat is concentrated near the surface, mostly near plate boundaries and volcanic regions. There, water circulating through permeable rock is heated by hot rock or magma at depth and trapped beneath an impermeable cap rock, forming a **hydrothermal reservoir** at temperatures of about 150 to 350 °C and depths of 1 to 3 km [3]. Wells bring the hot fluid to the surface. A plant mines heat stored in the rock faster than the conductive flux replaces it, and a reservoir is managed by returning the cooled fluid underground.
+Temperature rises with depth, typically by 25 to 30 °C per km in continental crust [@doi.org/10.1016/C2014-0-02885-7]. Geothermal power plants use places where the heat is concentrated near the surface, mostly near plate boundaries and volcanic regions. There, water circulating through permeable rock is heated by hot rock or magma at depth and trapped beneath an impermeable cap rock, forming a **hydrothermal reservoir** at temperatures of about 150 to 350 °C and depths of 1 to 3 km [@doi.org/10.1016/C2014-0-02885-7]. Wells bring the hot fluid to the surface. A plant mines heat stored in the rock faster than the conductive flux replaces it, and a reservoir is managed by returning the cooled fluid underground.
 
 ## Types of geothermal plant
 
-[](#fig-geothermal-plants) shows the three main designs [3].
+[](#fig-geothermal-plants) shows the three main designs [@doi.org/10.1016/C2014-0-02885-7].
 
 :::{figure} ../../assets/figures/geothermal-plants.svg
 :label: fig-geothermal-plants
@@ -20,7 +20,7 @@ Temperature rises with depth, typically by 25 to 30 °C per km in continental cr
 **Three types of geothermal power plant.** (a) Dry steam: steam (gold) from the well drives the turbine directly, and the condensate (blue) is reinjected. (b) Single flash: hot liquid brine (red) partly boils, a separator sends the steam to the turbine, and the separated brine and condensate are reinjected. (c) Binary: the brine heats a separate working fluid (green) in a heat exchanger, and the working fluid runs a closed cycle through a turbine, condenser, and pump.
 :::
 
-- **Dry steam plants** use reservoirs that produce steam with little liquid. The steam is piped from the wells to the turbine. Such reservoirs are rare. The Larderello field in Italy, where geothermal steam first generated electricity in 1904, and The Geysers in California are the main examples [3].
+- **Dry steam plants** use reservoirs that produce steam with little liquid. The steam is piped from the wells to the turbine. Such reservoirs are rare. The Larderello field in Italy, where geothermal steam first generated electricity in 1904, and The Geysers in California are the main examples [@doi.org/10.1016/C2014-0-02885-7].
 - **Flash plants** use the more common reservoirs that hold hot liquid water under pressure. As the liquid rises in the well and its pressure falls below the vapor pressure, part of it boils, or **flashes**, to steam. A separator at the surface sends the steam to the turbine and the remaining liquid, the separated brine, back underground.
 - **Binary plants** use moderate-temperature resources, below about 150 °C, where flashing would yield little steam. The brine passes through a heat exchanger and boils a second working fluid with a lower boiling point, such as isobutane or isopentane, which drives the turbine in a closed loop. The brine never reaches the turbine and is reinjected.
 
@@ -44,7 +44,10 @@ A geothermal plant does not draw its heat from a reservoir at fixed temperature.
 Consider a mass $m$ of brine at temperature $T_b$ with constant specific heat capacity $c$, in surroundings at $T_0$. As the brine cools by $\dd T$ it releases heat $\delta Q = -mc\,\dd T$ at temperature $T$, and a reversible engine running between $T$ and $T_0$ can turn this heat into work $\delta W = \delta Q(1 - T_0/T)$. Cooling the brine all the way to $T_0$ gives the maximum work
 
 $$
-W_{\mathrm{max}} = \int_{T_0}^{T_b} mc\left(1 - \frac{T_0}{T}\right)\dd T = mc\left[(T_b - T_0) - T_0\ln\!\left(\frac{T_b}{T_0}\right)\right],
+\begin{aligned}
+W_{\mathrm{max}} &= \int_{T_0}^{T_b} mc\left(1 - \frac{T_0}{T}\right)\dd T \\
+&= mc\left[(T_b - T_0) - T_0\ln\!\left(\frac{T_b}{T_0}\right)\right],
+\end{aligned}
 $$ (eq-finite-source)
 
 from heat $Q = mc(T_b - T_0)$. The maximum fraction of the heat that can become work is
@@ -60,15 +63,21 @@ The second term is $T_0/\bar{T}$, where $\bar{T} = (T_b - T_0)/\ln(T_b/T_0)$ is 
 The same limit follows for any stream from the energy and entropy balances of a steady-flow device, without assuming a constant heat capacity. Suppose a stream enters a device with specific enthalpy $h$ and specific entropy $s$ and leaves at the dead state, in equilibrium with the surroundings, with $h_0$ and $s_0$. The device exchanges heat $q$ only with the surroundings at $T_0$ and delivers work $w$. Eq. [](#eq-steady-flow) gives $q - w = h_0 - h$, and the entropy balance gives $s_0 - s = q/T_0 + s_{\mathrm{gen}}$. Eliminating $q$,
 
 $$
-w = (h - h_0) - T_0(s - s_0) - T_0 s_{\mathrm{gen}} \leq (h - h_0) - T_0(s - s_0) \equiv e .
+\begin{aligned}
+w &= (h - h_0) - T_0(s - s_0) - T_0 s_{\mathrm{gen}} \\
+&\leq (h - h_0) - T_0(s - s_0) \equiv e .
+\end{aligned}
 $$ (eq-flow-exergy)
 
 The quantity $e$ is the **flow exergy** of the stream, the most work it can deliver as it comes to equilibrium with the surroundings, neglecting its kinetic and potential energy and any difference in composition from the surroundings. For a liquid with constant $c$, $h - h_0 = c(T - T_0)$ and $s - s_0 = c\ln(T/T_0)$, and Eq. [](#eq-flow-exergy) reduces to Eq. [](#eq-finite-source) per unit mass.
 
-For water at 150 °C, with the dead state at $T_0 = 25$ °C, the NIST data give $h - h_0 = 632.18 - 104.83 = 527.35$ kJ/kg and $s - s_0 = 1.8418 - 0.3672 = 1.4746$ kJ/(kg K) [4]. The flow exergy is
+For water at 150 °C, with the dead state at $T_0 = 25$ °C, the NIST data give $h - h_0 = 632.18 - 104.83 = 527.35$ kJ/kg and $s - s_0 = 1.8418 - 0.3672 = 1.4746$ kJ/(kg K) [@lemmonfluid]. The flow exergy is
 
 $$
-e = 527.35 - (298.15)(1.4746) = 527.35 - 439.65 = 87.7\ \text{kJ/kg},
+\begin{aligned}
+e &= 527.35 - (298.15)(1.4746) \\
+&= 527.35 - 439.65 = 87.7\ \text{kJ/kg},
+\end{aligned}
 $$
 
 which is 16.6% of the heat released in cooling to 25 °C. A reversible engine that received all of the heat at 150 °C could convert 29.5% of it, almost twice as much. [](#fig-finite-source) compares the two limits across the range of geothermal temperatures.
@@ -89,18 +98,21 @@ $$
 \eta_{\mathrm{II}} = \frac{w_{\mathrm{net}}}{e} ,
 $$ (eq-geothermal-eta2)
 
-Eq. [](#eq-second-law-efficiency-produce) with $W_{\mathrm{max}} = e$. In the geothermal literature this ratio is called the **utilization efficiency** [3]. Using the flow exergy instead of the Carnot work credits the plant only with the work that the cooling brine could provide.
+Eq. [](#eq-second-law-efficiency-produce) with $W_{\mathrm{max}} = e$. In the geothermal literature this ratio is called the **utilization efficiency** [@doi.org/10.1016/C2014-0-02885-7]. Using the flow exergy instead of the Carnot work credits the plant only with the work that the cooling brine could provide.
 
 ## A single-flash plant
 
-Take a reservoir whose fluid reaches the surface as saturated liquid at 250 °C. The separator runs at 150 °C, the condenser at 50 °C, and the turbine has an isentropic efficiency of 0.85. These are assumed values for the example, and the states are numbered as in [](#fig-flash-plant)a. All properties are from the NIST water data [4].
+Take a reservoir whose fluid reaches the surface as saturated liquid at 250 °C. The separator runs at 150 °C, the condenser at 50 °C, and the turbine has an isentropic efficiency of 0.85. These are assumed values for the example, and the states are numbered as in [](#fig-flash-plant)a. All properties are from the NIST water data [@lemmonfluid].
 
 **State 1**, saturated liquid at 250 °C: $h_1 = 1085.77$ kJ/kg, $s_1 = 2.7935$ kJ/(kg K).
 
 **State 2**, after flashing to the separator pressure, the saturation pressure at 150 °C, 4.76 bar. Flashing is a throttling process, and $h_2 = h_1$. At 150 °C, saturated liquid and vapor have $h_f = 632.18$ and $h_g = 2745.93$ kJ/kg, and the steam fraction is
 
 $$
-x_2 = \frac{h_2 - h_f}{h_g - h_f} = \frac{1085.77 - 632.18}{2745.93 - 632.18} = \frac{453.59}{2113.75} = 0.2146 .
+\begin{aligned}
+x_2 &= \frac{h_2 - h_f}{h_g - h_f} = \frac{1085.77 - 632.18}{2745.93 - 632.18} \\
+&= \frac{453.59}{2113.75} = 0.2146 .
+\end{aligned}
 $$
 
 Only 21.5% of the geofluid becomes steam. The separator sends the saturated steam, **state 4**, with $h_4 = 2745.93$ kJ/kg and $s_4 = 6.8371$ kJ/(kg K), to the turbine, and the saturated liquid, **state 3**, back underground.
@@ -110,7 +122,10 @@ Only 21.5% of the geofluid becomes steam. The separator sends the saturated stea
 Per kilogram of geofluid from the well, the plant delivers
 
 $$
-w = x_2 (h_4 - h_5) = (0.2146)(471.4) = 101.2\ \text{kJ/kg}.
+\begin{aligned}
+w &= x_2 (h_4 - h_5) = (0.2146)(471.4) \\
+&= 101.2\ \text{kJ/kg}.
+\end{aligned}
 $$
 
 The flow exergy of the geofluid at state 1, with the dead state at 25 °C, is $e_1 = (1085.77 - 104.83) - (298.15)(2.7935 - 0.3672) = 980.94 - 723.40 = 257.5$ kJ/kg, and Eq. [](#eq-geothermal-eta2) gives $\eta_{\mathrm{II}} = 101.2/257.5 = 0.39$. Measured against the heat released in cooling the geofluid to 25 °C, the plant converts $101.2/980.9 = 10.3\%$. A 50 MW plant of this design needs $50{,}000\ \text{kW}/(101.2\ \text{kJ/kg}) = 494$ kg of geofluid per second.
@@ -140,13 +155,13 @@ The exergy entering the plant leaves in five ways, each computed per kilogram of
 | Turbine | $x_2 T_0(s_5 - s_4)$ | 16.5 | 6% |
 | Flow exergy of the geofluid | $e_1$ | 257.5 | 100% |
 
-The largest single loss is the hot brine sent back underground. A **double-flash** plant flashes the separated brine a second time at a lower pressure and sends the extra steam to a low-pressure stage of the turbine, and some plants recover heat from the brine with a binary unit [3]. The flashing loss is the throttling loss of the [irreversibility page](irreversibility.md#unrestrained-expansion-and-throttling) in another form: the geofluid drops from 39.8 bar to 4.76 bar without doing work.
+The largest single loss is the hot brine sent back underground. A **double-flash** plant flashes the separated brine a second time at a lower pressure and sends the extra steam to a low-pressure stage of the turbine, and some plants recover heat from the brine with a binary unit [@doi.org/10.1016/C2014-0-02885-7]. The flashing loss is the throttling loss of the [irreversibility page](irreversibility.md#unrestrained-expansion-and-throttling) in another form: the geofluid drops from 39.8 bar to 4.76 bar without doing work.
 
 ## Binary plants
 
 The heat exchanger of a binary plant raises a separate problem. The brine cools as it gives up heat, while a pure working fluid boils at a single temperature. To keep heat flowing from the brine to the working fluid everywhere in the exchanger, the working fluid must stay colder than the brine at every point.
 
-Consider brine that enters a binary plant at 150 °C and is reinjected at 70 °C. From the NIST data, it gives up $q = 339.1$ kJ/kg and its flow exergy falls from 87.7 to 13.0 kJ/kg, a drop of 74.8 kJ/kg [4]. [](#fig-binary-hx) compares two working fluids that each stay at least 5 K colder than the brine.
+Consider brine that enters a binary plant at 150 °C and is reinjected at 70 °C. From the NIST data, it gives up $q = 339.1$ kJ/kg and its flow exergy falls from 87.7 to 13.0 kJ/kg, a drop of 74.8 kJ/kg [@lemmonfluid]. [](#fig-binary-hx) compares two working fluids that each stay at least 5 K colder than the brine.
 
 :::{figure} ../../assets/figures/binary-heat-exchanger.svg
 :label: fig-binary-hx
@@ -158,20 +173,12 @@ Consider brine that enters a binary plant at 150 °C and is reinjected at 70 °C
 
 A working fluid that absorbs all of the heat while boiling at 65 °C receives exergy $q(1 - T_0/T) = (339.1)(1 - 298.15/338.15) = 40.1$ kJ/kg. The heat exchanger destroys the remaining 34.6 kJ/kg, almost half of the exergy the brine gives up. The entropy balance gives the same number: the brine loses 0.8867 kJ/(kg K) of entropy, the working fluid gains $339.1/338.15 = 1.0028$ kJ/(kg K), and $T_0 s_{\mathrm{gen}} = (298.15)(0.1162) = 34.6$ kJ/kg.
 
-A working fluid whose temperature rises as it absorbs heat, from 65 °C to 145 °C in step with the brine, keeps the temperature difference at 5 K everywhere. Its entropy rises by $c\ln(418.15/338.15) = (4.239)(0.2123) = 0.900$ kJ/(kg K), where $c = 339.1/80 = 4.239$ kJ/(kg K) is the mean heat capacity of the brine over the range, and $T_0 s_{\mathrm{gen}} = (298.15)(0.900 - 0.8867) = 4.0$ kJ/kg. The exchanger now passes on 70.7 of the 74.8 kJ/kg. Real binary cycles approach this by preheating the liquid working fluid before it boils, by running above the critical pressure of the working fluid so that it never boils at a fixed temperature, or by using a mixture whose boiling temperature rises as it evaporates, such as ammonia and water [3]. The same matching problem leads to the transcritical CO2 heat pumps of the [heat pumps page](heat-pumps.md#refrigerant-choice).
+A working fluid whose temperature rises as it absorbs heat, from 65 °C to 145 °C in step with the brine, keeps the temperature difference at 5 K everywhere. Its entropy rises by $c\ln(418.15/338.15) = (4.239)(0.2123) = 0.900$ kJ/(kg K), where $c = 339.1/80 = 4.239$ kJ/(kg K) is the mean heat capacity of the brine over the range, and $T_0 s_{\mathrm{gen}} = (298.15)(0.900 - 0.8867) = 4.0$ kJ/kg. The exchanger now passes on 70.7 of the 74.8 kJ/kg. Real binary cycles approach this by preheating the liquid working fluid before it boils, by running above the critical pressure of the working fluid so that it never boils at a fixed temperature, or by using a mixture whose boiling temperature rises as it evaporates, such as ammonia and water [@doi.org/10.1016/C2014-0-02885-7]. The same matching problem leads to the transcritical CO2 heat pumps of the [heat pumps page](heat-pumps.md#refrigerant-choice).
 
-The 13.0 kJ/kg left in the reinjected brine is lost as well. The reinjection temperature is often set by the minerals dissolved in the brine, mainly silica, which precipitate and clog pipes and wells if the brine is cooled too far [3].
+The 13.0 kJ/kg left in the reinjected brine is lost as well. The reinjection temperature is often set by the minerals dissolved in the brine, mainly silica, which precipitate and clog pipes and wells if the brine is cooled too far [@doi.org/10.1016/C2014-0-02885-7].
 
 ## Geothermal fluids and CO2
 
-Geothermal fluids carry dissolved gases, mainly CO2 and some H2S, which separate from the steam and leave a flash or dry steam plant through the condenser. A geothermal plant therefore emits some CO2, although far less per kilowatt-hour than a fossil-fuel plant. At the Hellisheiði plant in Iceland, the CarbFix project dissolves the CO2 and H2S from the plant in water and injects them into basalt, where most of the CO2 reacted to form carbonate minerals within two years [5]. The project ties this module back to module 1: the same rock formations that store heat can store captured CO2.
+Geothermal fluids carry dissolved gases, mainly CO2 and some H2S, which separate from the steam and leave a flash or dry steam plant through the condenser. A geothermal plant therefore emits some CO2, although far less per kilowatt-hour than a fossil-fuel plant. At the Hellisheiði plant in Iceland, the CarbFix project dissolves the CO2 and H2S from the plant in water and injects them into basalt, where most of the CO2 reacted to form carbonate minerals within two years [@doi.org/10.1126/science.aad8132]. The project ties this module back to module 1: the same rock formations that store heat can store captured CO2.
 
-## References
-
-1. H. N. Pollack, S. J. Hurter, and J. R. Johnson, "Heat flow from the Earth's interior: analysis of the global data set," *Reviews of Geophysics* 31, 267 (1993).
-2. J. H. Davies and D. R. Davies, "Earth's surface heat flux," *Solid Earth* 1, 5 (2010).
-3. R. DiPippo, *Geothermal Power Plants: Principles, Applications, Case Studies and Environmental Impact*, 4th ed., Butterworth-Heinemann (2016).
-4. E. W. Lemmon, I. H. Bell, M. L. Huber, and M. O. McLinden, "Thermophysical Properties of Fluid Systems," in *NIST Chemistry WebBook*, NIST Standard Reference Database 69, https://webbook.nist.gov/chemistry/fluid/. Tables used here are in `scripts/figures/nist/`.
-5. J. M. Matter et al., "Rapid carbon mineralization for permanent disposal of anthropogenic carbon dioxide emissions," *Science* 352, 1312 (2016).
-
-% TODO (Colin): check the references, the geothermal gradient and reservoir ranges attributed to [3], the 150 °C binary-plant threshold, and the CarbFix summary against [5].
+% TODO (Colin): check the references, the geothermal gradient and reservoir ranges attributed to DiPippo 2016, the 150 °C binary-plant threshold, and the CarbFix summary against Matter 2016.

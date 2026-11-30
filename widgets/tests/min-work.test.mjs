@@ -72,3 +72,17 @@ for (const [x, f, y] of [[4.2e-4, 1, 1], [4.2e-4, 0.9, 0.99], [4.2e-4, 0.5, 0.99
   const r = separation(x, f, y, 298);
   console.log(`x=${x} f=${f} y=${y}: W=${(r.perCO2 / 1000).toFixed(2)} kJ/mol CO2, xD=${r.xD.toExponential(2)}, source per CO2=${(1 / r.nCO2).toFixed(1)} mol`);
 }
+
+// the capture table on the reader's minimum work page, kJ per mol CO2 and GJ/t at 298.15 K
+for (const [x, f, kj, gj] of [[4.2e-4, 0.9, 21.1, 0.480], [4.2e-4, 0.5, 20.0, 0.455], [4.2e-4, 1, 21.8, 0.494],
+  [0.04, 0.9, 9.8, 0.222], [0.04, 1, 10.4, 0.236], [0.04, 0.5, 8.7, 0.198],
+  [0.13, 0.9, 6.8, 0.153], [0.13, 1, 7.4, 0.167], [0.13, 0.5, 5.7, 0.130]]) {
+  const w = -separation(x, f, 1, T).perCO2;
+  close(w / 1000, kj, 0.05, `page table x=${x} f=${f}: ${kj} kJ/mol`);
+  close(w / M / 1e6, gj, 0.0006, `page table x=${x} f=${f}: ${gj} GJ/t`);
+}
+// lean stream for air at f = 0.9 is 42.0 ppm
+close(separation(4.2e-4, 0.9, 1, T).xD * 1e6, 42.0, 0.05, "air at f = 0.9 leaves 42.0 ppm");
+// separations page: 90% capture from coal flue gas at 0.85 GJ/t has eta_II = 0.153/0.85 = 18%
+close(-separation(0.13, 0.9, 1, T).perCO2 / M / 1e6 / 0.85, 0.18, 0.005, "coal capture at 0.85 GJ/t: eta_II = 18%");
+console.log("page table checks passed");
