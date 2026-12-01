@@ -6,7 +6,15 @@ A geothermal power plant converts the heat of hot water and steam drawn from und
 
 Heat flows out of Earth's interior at a total rate of about 44 to 47 TW [@doi.org/10.1029/93RG01249; @doi.org/10.5194/se-1-5-2010]. It comes partly from the decay of radioactive isotopes of uranium, thorium, and potassium in the crust and mantle, and partly from heat left over from Earth's formation. Spread over Earth's surface area of $5.10 \times 10^{14}$ m$^2$, 47 TW is an average flux of $47 \times 10^{12}/5.10 \times 10^{14} = 0.092$ W/m$^2$. The total is about 2.4 times the world's primary energy use of 620 EJ per year, or $620 \times 10^{18}\ \text{J}/(3.156 \times 10^7\ \text{s}) = 19.6$ TW, from the [minimum work page](../entropy/minimum-work.md#scale), but it is far too diffuse to collect over most of the surface.
 
-Temperature rises with depth, typically by 25 to 30 °C per km in continental crust [@doi.org/10.1016/C2014-0-02885-7]. Geothermal power plants use places where the heat is concentrated near the surface, mostly near plate boundaries and volcanic regions. There, water circulating through permeable rock is heated by hot rock or magma at depth and trapped beneath an impermeable cap rock, forming a **hydrothermal reservoir** at temperatures of about 150 to 350 °C and depths of 1 to 3 km [@doi.org/10.1016/C2014-0-02885-7]. Wells bring the hot fluid to the surface. A plant mines heat stored in the rock faster than the conductive flux replaces it, and a reservoir is managed by returning the cooled fluid underground.
+Temperature rises with depth, typically by 25 to 30 °C per km in continental crust [@doi.org/10.1016/C2014-0-02885-7]. Geothermal power plants use places where the heat is concentrated near the surface, mostly near plate boundaries and volcanic regions. There, water circulating through permeable rock is heated by hot rock or magma at depth and trapped beneath an impermeable cap rock, forming a **hydrothermal reservoir** ([](#fig-hydrothermal-reservoir)) at temperatures of about 150 to 350 °C and depths of 1 to 3 km [@doi.org/10.1016/C2014-0-02885-7]. Wells bring the hot fluid to the surface. A plant mines heat stored in the rock faster than the conductive flux replaces it, and a reservoir is managed by returning the cooled fluid underground.
+
+:::{figure} ../../assets/schematics/hydrothermal-reservoir.svg
+:label: fig-hydrothermal-reservoir
+:alt: a geothermal field in cross-section with hot rock at depth, a permeable reservoir under an impermeable cap rock, recharge along faults, and production and injection wells
+:width: 100%
+
+**A hydrothermal reservoir.** Rain recharges the reservoir along faults (blue arrows), the water is heated by hot rock beneath the cap rock, and it is brought up a production well (red) and returned down an injection well (purple).
+:::
 
 ## Types of geothermal plant
 
@@ -102,6 +110,16 @@ Eq. [](#eq-second-law-efficiency-produce) with $W_{\mathrm{max}} = e$. In the ge
 
 ## A single-flash plant
 
+[](#fig-geothermal-flash-plant) shows a single-flash plant with its wells and reservoir.
+
+:::{figure} ../../assets/schematics/geothermal-flash-plant.svg
+:label: fig-geothermal-flash-plant
+:alt: a single-flash geothermal plant with production well, separator, turbine and generator, condenser, cooling tower, and injection well above the reservoir
+:width: 100%
+
+**A single-flash plant.** Hot brine (red) flashes as it rises in the production well, the separator sends steam (gold) to the turbine and generator, the condenser rejects heat through cooling water (blue) to the cooling tower, and the separated brine and condensate return down the injection well (purple).
+:::
+
 Take a reservoir whose fluid reaches the surface as saturated liquid at 250 °C. The separator runs at 150 °C, the condenser at 50 °C, and the turbine has an isentropic efficiency of 0.85. These are assumed values for the example, and the states are numbered as in [](#fig-flash-plant)a. All properties are from the NIST water data [@lemmonfluid].
 
 **State 1**, saturated liquid at 250 °C: $h_1 = 1085.77$ kJ/kg, $s_1 = 2.7935$ kJ/(kg K).
@@ -159,7 +177,15 @@ The largest single loss is the hot brine sent back underground. A **double-flash
 
 ## Binary plants
 
-The heat exchanger of a binary plant raises a separate problem. The brine cools as it gives up heat, while a pure working fluid boils at a single temperature. To keep heat flowing from the brine to the working fluid everywhere in the exchanger, the working fluid must stay colder than the brine at every point.
+The heat exchanger of a binary plant ([](#fig-geothermal-binary-plant)) raises a separate problem. The brine cools as it gives up heat, while a pure working fluid boils at a single temperature. To keep heat flowing from the brine to the working fluid everywhere in the exchanger, the working fluid must stay colder than the brine at every point.
+
+:::{figure} ../../assets/schematics/geothermal-binary-plant.svg
+:label: fig-geothermal-binary-plant
+:alt: a binary geothermal plant with brine passing through a heat exchanger and a working fluid loop through turbine, air-cooled condenser, and pump
+:width: 100%
+
+**A binary plant.** Brine (red) from the production well heats a working fluid (green) in the heat exchanger and returns down the injection well (purple), while the working fluid runs a closed loop through the turbine, an air-cooled condenser, and a pump; work $W$ is gold.
+:::
 
 Consider brine that enters a binary plant at 150 °C and is reinjected at 70 °C. From the NIST data, it gives up $q = 339.1$ kJ/kg and its flow exergy falls from 87.7 to 13.0 kJ/kg, a drop of 74.8 kJ/kg [@lemmonfluid]. [](#fig-binary-hx) compares two working fluids that each stay at least 5 K colder than the brine.
 
@@ -179,6 +205,14 @@ The 13.0 kJ/kg left in the reinjected brine is lost as well. The reinjection tem
 
 ## Geothermal fluids and CO2
 
-Geothermal fluids carry dissolved gases, mainly CO2 and some H2S, which separate from the steam and leave a flash or dry steam plant through the condenser. A geothermal plant therefore emits some CO2, although far less per kilowatt-hour than a fossil-fuel plant. At the Hellisheiði plant in Iceland, the CarbFix project dissolves the CO2 and H2S from the plant in water and injects them into basalt, where most of the CO2 reacted to form carbonate minerals within two years [@doi.org/10.1126/science.aad8132]. The project ties this module back to module 1: the same rock formations that store heat can store captured CO2.
+Geothermal fluids carry dissolved gases, mainly CO2 and some H2S, which separate from the steam and leave a flash or dry steam plant through the condenser. A geothermal plant therefore emits some CO2, although far less per kilowatt-hour than a fossil-fuel plant. At the Hellisheiði plant in Iceland, the CarbFix project ([](#fig-carbfix)) dissolves the CO2 and H2S from the plant in water and injects them into basalt, where most of the CO2 reacted to form carbonate minerals within two years [@doi.org/10.1126/science.aad8132]. The project ties this module back to module 1: the same rock formations that store heat can store captured CO2.
+
+:::{figure} ../../assets/schematics/carbfix.svg
+:label: fig-carbfix
+:alt: CO2 and H2S from a geothermal plant dissolved in water and injected into basalt, with an inset of carbonate minerals growing in the pores
+:width: 100%
+
+**CO2 storage in basalt.** CO2 and H2S (orange) from a geothermal plant are dissolved in water (blue) and injected into basalt (purple plume), where carbonate minerals (white) grow in the pores.
+:::
 
 % TODO (Colin): check the references, the geothermal gradient and reservoir ranges attributed to DiPippo 2016, the 150 °C binary-plant threshold, and the CarbFix summary against Matter 2016.

@@ -1,4 +1,4 @@
-"""Module 4 figures: closed fuel cell discharge, Li-ion cell schematic,
+"""Module 4 figures: closed fuel cell discharge,
 single-phase electrode solution models, activity with Raoult and Henry limits,
 common tangent and voltage plateau, miscibility gap and T-X diagram, a model
 eutectic diagram, and Kelvin and nucleation curves.
@@ -14,7 +14,6 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Rectangle, Circle
 from scipy.optimize import brentq
 import figstyle as st
 
@@ -32,10 +31,6 @@ def save(fig, name):
                     dpi=80, facecolor="white", bbox_inches="tight")
     plt.close(fig)
 
-
-def arrow(ax, p0, p1, color, lw=1.8, ms=13):
-    ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=ms,
-                                 color=color, lw=lw))
 
 
 def smix(x):
@@ -57,42 +52,7 @@ fig.tight_layout()
 save(fig, "closed-fuel-cell.svg")
 
 
-# ---- 2. Li-ion cell schematic -----------------------------------------------
-fig, ax = plt.subplots(figsize=(8.6, 4.6))
-ax.axis("off")
-ax.set_xlim(0, 12)
-ax.set_ylim(-1.6, 7.2)
-ax.add_patch(Rectangle((1.2, 0), 2.8, 4.4, color=st.GRAY, alpha=0.30, lw=0))
-ax.add_patch(Rectangle((8.0, 0), 2.8, 4.4, color=st.BLUE, alpha=0.20, lw=0))
-ax.add_patch(Rectangle((4.0, 0), 4.0, 4.4, color=st.GOLD, alpha=0.08, lw=0))
-ax.plot([6.0, 6.0], [0, 4.4], color=st.GRAY, lw=1.2, ls=":")
-for yy in np.arange(0.4, 4.2, 0.55):           # graphene layers
-    ax.plot([1.4, 3.8], [yy, yy], color=st.GRAY, lw=1.4)
-for yy in np.arange(0.68, 4.1, 0.55):          # Li between layers
-    for xx in (1.9, 2.9):
-        ax.add_patch(Circle((xx, yy), 0.09, color=st.ACCENT, lw=0))
-for xx in (8.6, 9.4, 10.2):                    # host framework of positive electrode
-    for yy in np.arange(0.5, 4.2, 0.7):
-        ax.add_patch(Rectangle((xx - 0.18, yy - 0.18), 0.36, 0.36, fc="none", ec=st.BLUE, lw=1.1))
-ax.text(2.6, -0.45, "negative electrode\n(graphite, LiC$_6$)", ha="center", va="top", fontsize=10.5)
-ax.text(9.4, -0.45, "positive electrode\n(FePO$_4$ / LiFePO$_4$)", ha="center", va="top", fontsize=10.5)
-ax.text(6.0, -0.45, "electrolyte and\nseparator", ha="center", va="top", fontsize=10.5)
-for yy in (1.2, 2.2, 3.2):
-    arrow(ax, (4.3, yy), (7.7, yy), st.ACCENT, lw=1.8, ms=13)
-ax.text(6.0, 3.55, r"Li$^+$", color=st.ACCENT, ha="center", fontsize=12)
-ax.plot([2.6, 2.6, 9.4, 9.4], [4.4, 6.2, 6.2, 4.4], color=st.TEXT, lw=1.5)
-ax.add_patch(Rectangle((5.3, 5.85), 1.4, 0.7, fc="none", ec=st.TEXT, lw=1.5))
-ax.text(6.0, 6.2, "load", ha="center", va="center", fontsize=10.5)
-arrow(ax, (3.2, 6.2), (4.6, 6.2), st.GOLD, lw=2.2, ms=15)
-arrow(ax, (7.4, 6.2), (8.8, 6.2), st.GOLD, lw=2.2, ms=15)
-ax.text(3.9, 6.45, r"$e^-$", color=st.GOLD, ha="center", fontsize=12)
-ax.text(8.1, 6.45, r"$e^-$", color=st.GOLD, ha="center", fontsize=12)
-ax.text(0.9, 2.2, "−", fontsize=18, ha="center", va="center")
-ax.text(11.2, 2.2, "+", fontsize=18, ha="center", va="center")
-save(fig, "li-ion-cell.svg")
-
-
-# ---- 3. Single-phase electrode: ideal and regular solutions -----------------
+# ---- 2. Single-phase electrode: ideal and regular solutions -----------------
 X = np.linspace(1e-4, 1 - 1e-4, 2000)
 cases = [(-10000.0, st.BLUE, r"$\Omega$ = −10 kJ/mol"), (0.0, st.TEXT, r"$\Omega$ = 0 (ideal)"),
          (4000.0, st.ACCENT, r"$\Omega$ = +4 kJ/mol")]
@@ -119,7 +79,7 @@ fig.tight_layout()
 save(fig, "single-phase-voltage.svg")
 
 
-# ---- 4. Activity of a regular solution with Raoult and Henry limits ---------
+# ---- 3. Activity of a regular solution with Raoult and Henry limits ---------
 xa = np.linspace(1e-4, 1, 1000)
 fig, ax = plt.subplots(figsize=(7.0, 4.6))
 ax.plot([0, 1], [0, 1], color=st.GRAY, lw=1.4, ls="--")
@@ -144,7 +104,7 @@ fig.tight_layout()
 save(fig, "activity-regular-solution.svg")
 
 
-# ---- 5. Common tangent and voltage plateau ----------------------------------
+# ---- 4. Common tangent and voltage plateau ----------------------------------
 Om7 = 7500.0
 g7 = lambda x_: Om7 * (1 - 2 * x_) + R * T0 * math.log(x_ / (1 - x_))
 xb7 = brentq(g7, 1e-9, 0.45)
@@ -186,7 +146,7 @@ fig.tight_layout()
 save(fig, "common-tangent.svg")
 
 
-# ---- 6. Miscibility gap swept in temperature --------------------------------
+# ---- 5. Miscibility gap swept in temperature --------------------------------
 Om = 11000.0
 Tc = Om / (2 * R)
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.5))
@@ -229,7 +189,7 @@ print("tie line at 500 K: X = %.4f and %.4f; lever f_beta(0.65) = %.3f" %
       (xt, 1 - xt, (0.65 - xt) / (1 - 2 * xt)))
 
 
-# ---- 7. Model eutectic diagram ----------------------------------------------
+# ---- 6. Model eutectic diagram ----------------------------------------------
 TmA, TmB, dS = 900.0, 700.0, 10.0      # melting points (K), entropy of fusion J/(mol K)
 OmS, OmL = 13000.0, 0.0                # solid and liquid interaction parameters (J/mol)
 xs = np.linspace(1e-4, 1 - 1e-4, 1201)
@@ -316,7 +276,7 @@ fig.tight_layout()
 save(fig, "eutectic-model.svg")
 
 
-# ---- 8. Kelvin equation and nucleation barrier ------------------------------
+# ---- 7. Kelvin equation and nucleation barrier ------------------------------
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
 gam_w, Vw = 0.07197, 18.015e-3 / 997.05
 r = np.geomspace(1e-9, 1e-6, 300)

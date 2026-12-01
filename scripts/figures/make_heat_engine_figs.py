@@ -1,7 +1,7 @@
-"""Module 3 figures: heat engine schematic, Carnot cycle on P-V and T-S,
+"""Module 3 figures: Carnot cycle on P-V and T-S,
 Carnot stacking proof, G(T) of water, water and CO2 phase diagrams, van der
 Waals isotherms, CO2 compressibility and storage density, vapor-compression
-heat pump loop and cycle, endoreversible power, geothermal plant schematics,
+heat pump cycle, endoreversible power, geothermal plant schematics,
 the finite-source limit, the single-flash plant, and the binary heat exchanger.
 Fluid data come from nist_data.py (NIST WebBook tables in scripts/figures/nist).
 
@@ -56,25 +56,7 @@ def mid_arrow(ax, x, y, color, n=None, frac=0.5, ms=14):
     arrow(ax, (x[i], y[i]), (x[j], y[j]), color, lw=0, ms=ms)
 
 
-# ---- 1. Heat engine schematic ----------------------------------------------
-fig, ax = plt.subplots(figsize=(5.6, 4.6))
-ax.axis("off")
-ax.set_xlim(0, 10)
-ax.set_ylim(0, 8.4)
-box(ax, 1.0, 6.6, 8.0, 1.4, st.ACCENT, r"hot reservoir at $T_H$")
-box(ax, 1.0, 0.4, 8.0, 1.4, st.BLUE, r"cold reservoir at $T_C$")
-ax.add_patch(Circle((4.0, 4.2), 1.05, fc=st.GRAY, alpha=0.18, ec=st.GRAY, lw=1.4))
-ax.text(4.0, 4.2, "engine", ha="center", va="center", fontsize=11)
-arrow(ax, (4.0, 6.55), (4.0, 5.3), st.ACCENT, lw=3, ms=20)
-ax.text(4.3, 5.9, r"$Q_H$", fontsize=13, color=st.ACCENT, va="center")
-arrow(ax, (4.0, 3.1), (4.0, 1.85), st.BLUE, lw=3, ms=20)
-ax.text(4.3, 2.5, r"$Q_C$", fontsize=13, color=st.BLUE, va="center")
-arrow(ax, (5.1, 4.2), (7.6, 4.2), st.GOLD, lw=3, ms=20)
-ax.text(6.35, 4.55, r"$W = Q_H - Q_C$", fontsize=13, color=st.GOLD, ha="center")
-save(fig, "heat-engine-schematic.svg")
-
-
-# ---- 2. Carnot cycle on P-V and T-S ----------------------------------------
+# ---- 1. Carnot cycle on P-V and T-S ----------------------------------------
 TH, TC, Cv = 500.0, 300.0, 2.5 * R
 V1 = R * TH / 1e6
 V2 = 2 * V1
@@ -136,7 +118,7 @@ fig.tight_layout()
 save(fig, "carnot-pv-ts.svg")
 
 
-# ---- 3. Carnot stacking proof ----------------------------------------------
+# ---- 2. Carnot stacking proof ----------------------------------------------
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.6), gridspec_kw={"width_ratios": [1.45, 1]})
 for ax in (a1, a2):
     ax.axis("off")
@@ -173,7 +155,7 @@ fig.tight_layout()
 save(fig, "carnot-stacking.svg")
 
 
-# ---- 4. G(T) of ice, liquid water, and steam at 1 bar ----------------------
+# ---- 3. G(T) of ice, liquid water, and steam at 1 bar ----------------------
 # Constant heat capacities per phase, anchored to standard data at 298.15 K
 # (liquid, ideal-gas steam) and to the enthalpy and entropy of fusion at 273.15 K.
 Hl0, Sl0, Cl = -285.83e3, 69.95, 75.3
@@ -224,7 +206,7 @@ fig.tight_layout()
 save(fig, "water-g-of-t.svg")
 
 
-# ---- 5. Water and CO2 phase diagrams ---------------------------------------
+# ---- 4. Water and CO2 phase diagrams ---------------------------------------
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.8))
 w = nd.sat("water")
 Tt, Pt = nd.WATER_TRIPLE
@@ -283,7 +265,7 @@ fig.tight_layout()
 save(fig, "phase-diagrams.svg")
 
 
-# ---- 6. van der Waals isotherms of CO2 -------------------------------------
+# ---- 5. van der Waals isotherms of CO2 -------------------------------------
 Tcc, Pcc = nd.CO2_CRIT
 Pcc *= 1e6
 a_w = 27 * R ** 2 * Tcc ** 2 / (64 * Pcc)
@@ -335,7 +317,7 @@ save(fig, "vdw-isotherms.svg")
 print("vdW 280 K coexistence: %.3f MPa" % (P0 / 1e6))
 
 
-# ---- 7. CO2 compressibility and storage density -----------------------------
+# ---- 6. CO2 compressibility and storage density -----------------------------
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.5))
 for T, col_ in [(310, st.ACCENT), (350, st.BLUE)]:
     d = nd.single_phase(nd.load("co2_isotherm_%dK.tsv" % T))
@@ -369,39 +351,7 @@ fig.tight_layout()
 save(fig, "co2-compressibility.svg")
 
 
-# ---- 8. Vapor-compression loop ---------------------------------------------
-fig, ax = plt.subplots(figsize=(7.6, 5.0))
-ax.axis("off")
-ax.set_xlim(0, 12)
-ax.set_ylim(0, 8.6)
-box(ax, 3.0, 6.0, 6.0, 1.1, st.ACCENT, "condenser")
-box(ax, 3.0, 1.4, 6.0, 1.1, st.BLUE, "evaporator")
-box(ax, 9.6, 3.4, 1.8, 1.6, st.GOLD, "com-\npressor", fs=10)
-box(ax, 0.6, 3.6, 1.8, 1.2, st.GRAY, "expansion\nvalve", fs=9.5)
-lc = st.TEXT
-for p0, p1 in [((9.0, 1.95), (10.5, 1.95)), ((10.5, 1.95), (10.5, 3.35)),
-               ((10.5, 5.05), (10.5, 6.55)), ((10.5, 6.55), (9.05, 6.55)),
-               ((3.0, 6.55), (1.5, 6.55)), ((1.5, 6.55), (1.5, 4.85)),
-               ((1.5, 3.55), (1.5, 1.95)), ((1.5, 1.95), (2.95, 1.95))]:
-    ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=lc, lw=1.6)
-for p0, p1 in [((10.5, 2.4), (10.5, 2.9)), ((9.9, 6.55), (9.4, 6.55)),
-               ((1.5, 6.0), (1.5, 5.5)), ((2.2, 1.95), (2.7, 1.95))]:
-    arrow(ax, p0, p1, lc, lw=1.6, ms=14)
-for lab, x, y in [("1", 10.75, 2.3), ("2", 10.75, 5.6), ("3", 1.0, 5.6), ("4", 1.0, 2.3)]:
-    ax.text(x, y, lab, fontsize=13, fontweight="bold")
-arrow(ax, (6.0, 7.2), (6.0, 8.3), st.ACCENT, lw=3, ms=20)
-ax.text(6.3, 7.75, r"$Q_H$ to the house", fontsize=12, color=st.ACCENT, va="center")
-arrow(ax, (6.0, 0.2), (6.0, 1.3), st.BLUE, lw=3, ms=20)
-ax.text(6.3, 0.75, r"$Q_C$ from outdoor air or ground", fontsize=12, color=st.BLUE, va="center")
-arrow(ax, (11.95, 4.2), (11.45, 4.2), st.GOLD, lw=3, ms=18)
-ax.text(11.9, 4.75, r"$W_{\mathrm{in}}$", fontsize=12, color=st.GOLD, ha="center")
-ax.text(6.0, 4.85, "high pressure", fontsize=10.5, ha="center")
-ax.text(6.0, 3.55, "low pressure", fontsize=10.5, ha="center")
-ax.plot([3.0, 9.0], [4.2, 4.2], color=st.GRAY, lw=0.8, ls=":")
-save(fig, "vapor-compression-loop.svg")
-
-
-# ---- 9. Vapor-compression cycle of R-134a on T-s and P-h -------------------
+# ---- 7. Vapor-compression cycle of R-134a on T-s and P-h -------------------
 r = nd.sat("r134a")
 pts = nd.load("r134a_sat_points.tsv")
 ib = nd.load("r134a_isobar_1p15992MPa.tsv")
@@ -471,7 +421,7 @@ fig.tight_layout()
 save(fig, "vapor-compression-cycle.svg")
 
 
-# ---- 10. Endoreversible engine: T-S and power against efficiency -----------
+# ---- 8. Endoreversible engine: T-S and power against efficiency ------------
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
 dS = R * math.log(2)
 a1.axhline(500, color=st.ACCENT, lw=1.4, ls=":")
@@ -514,7 +464,7 @@ fig.tight_layout()
 save(fig, "endoreversible-power.svg")
 
 
-# ---- 11. Geothermal plant schematics ---------------------------------------
+# ---- 9. Geothermal plant schematics ----------------------------------------
 fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.8))
 HOT, COLD, STEAM, ORC = st.ACCENT, st.BLUE, st.GOLD, st.GREEN
 
@@ -592,7 +542,7 @@ fig.tight_layout()
 save(fig, "geothermal-plants.svg")
 
 
-# ---- 12. Finite-source limit -----------------------------------------------
+# ---- 10. Finite-source limit -----------------------------------------------
 w = nd.sat("water")
 S_ = lambda T: nd.sat_at("water", T, w)
 d0 = S_(T0)
@@ -616,7 +566,7 @@ fig.tight_layout()
 save(fig, "finite-source.svg")
 
 
-# ---- 13. Single-flash plant on T-s and work against separator temperature --
+# ---- 11. Single-flash plant on T-s and work against separator temperature ---
 Tr = 523.15
 dr = S_(Tr)
 hr, sr = dr["h_l"], dr["s_l"]
@@ -675,7 +625,7 @@ fig.tight_layout()
 save(fig, "flash-plant.svg")
 
 
-# ---- 14. Binary plant heat exchanger ----------------------------------------
+# ---- 12. Binary plant heat exchanger ----------------------------------------
 bi, bo = S_(423.15), S_(343.15)
 qb = bi["h_l"] - bo["h_l"]
 qq = np.linspace(0, qb, 100)

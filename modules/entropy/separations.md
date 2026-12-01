@@ -61,7 +61,15 @@ This is the most work that heat $Q_H$ at $T_H$ can provide in surroundings at $T
 
 ### Amine scrubbing
 
-The most developed capture technology for flue gas is **amine scrubbing**. Flue gas flows up through an absorber column against a falling stream of an aqueous amine solution, such as monoethanolamine, at about 40 °C, and the amine binds CO2 chemically. The CO2-rich solution is pumped to a second column, the stripper, where it is heated to about 120 °C. The bound CO2 is released along with steam, the steam is condensed, and the regenerated amine is cooled and returned to the absorber [@doi.org/10.1126/science.1176731]. Aqueous monoethanolamine processes need roughly 3.5 GJ of heat per tonne of CO2 in the stripper [@doi.org/10.1126/science.1176731].
+The most developed capture technology for flue gas is **amine scrubbing**. Flue gas flows up through an absorber column ([](#fig-amine-capture-plant)) against a falling stream of an aqueous amine solution, such as monoethanolamine, at about 40 °C, and the amine binds CO2 chemically. The CO2-rich solution is pumped to a second column, the stripper, where it is heated to about 120 °C. The bound CO2 is released along with steam, the steam is condensed, and the regenerated amine is cooled and returned to the absorber [@doi.org/10.1126/science.1176731]. Aqueous monoethanolamine processes need roughly 3.5 GJ of heat per tonne of CO2 in the stripper [@doi.org/10.1126/science.1176731].
+
+:::{figure} ../../assets/schematics/amine-capture-plant.svg
+:label: fig-amine-capture-plant
+:alt: an amine capture plant with absorber, cooler, pump, cross heat exchanger, stripper, reboiler, condenser, and CO2 compressor
+:width: 100%
+
+**An amine capture plant.** Lean amine (green) takes up CO2 from flue gas in the absorber, and rich amine (brown) releases it in the stripper, heated by steam from the power plant (gold); CO2 is red and water and condensate are blue.
+:::
 
 Taking $T_H = 120$ °C $= 393.15$ K and $T_0 = 298.15$ K, Eq. [](#eq-heat-work-equivalent) gives the work equivalent of this heat as
 
@@ -84,17 +92,25 @@ Absorption dissolves or chemically binds CO2 in a liquid and releases it by heat
 
 ### Adsorption on a solid
 
-Adsorption holds CO2 on the surface of a porous solid, such as a zeolite, a metal-organic framework, or a polymer carrying amine groups. The CO2 is released by heating (temperature swing), by lowering the pressure (pressure or vacuum swing), or by both. Solids avoid heating a large mass of water, but the sorbent and its container must still be heated and cooled each cycle, and the gas must be pushed through a packed bed of the solid, which costs fan or compressor work. Solid sorbents are used for flue gas and for capture from air.
+Adsorption holds CO2 on the surface of a porous solid, such as a zeolite, a metal-organic framework, or a polymer carrying amine groups. The CO2 is released by heating (temperature swing), by lowering the pressure (pressure or vacuum swing), or by both. Solids avoid heating a large mass of water, but the sorbent and its container must still be heated and cooled each cycle, and the gas must be pushed through a packed bed of the solid, which costs fan or compressor work. Solid sorbents are used for flue gas and for capture from air, as in the contactor of [](#fig-dac-contactor).
 
 ### Membranes
 
-A membrane passes CO2 faster than N2, and the driving force for CO2 to cross it is the difference in CO2 partial pressure between the feed side, at total pressure $P_F$, and the permeate side, at total pressure $P_P$. Even a perfectly selective membrane, which passes CO2 and nothing else, can only produce a permeate of CO2 mole fraction $x_P$ if CO2 still flows from feed to permeate, which requires
+A membrane passes CO2 faster than N2 ([](#fig-membrane-capture)), and the driving force for CO2 to cross it is the difference in CO2 partial pressure between the feed side, at total pressure $P_F$, and the permeate side, at total pressure $P_P$. Even a perfectly selective membrane, which passes CO2 and nothing else, can only produce a permeate of CO2 mole fraction $x_P$ if CO2 still flows from feed to permeate, which requires
 
 $$
 x_F P_F > x_P P_P \qquad \Rightarrow \qquad x_P < x_F \frac{P_F}{P_P},
 $$
 
 where $x_F$ is the CO2 mole fraction of the feed. The **pressure ratio** $P_F/P_P$ therefore limits the purity of the product. Producing 95% CO2 from coal flue gas at 13% needs a pressure ratio of at least $0.95/0.13 = 7.3$, which is achievable by compressing the feed or pulling a vacuum on the permeate. Producing it from air at 420 ppm needs a ratio of at least $0.95/(420 \times 10^{-6}) = 2{,}260$, applied to the entire air stream, which is not practical. Membranes are therefore suited to concentrated streams, and the work of compressing the feed sets their energy cost.
+
+:::{figure} ../../assets/schematics/membrane-capture.svg
+:label: fig-membrane-capture
+:alt: a membrane module with a compressor on the feed, the membrane dividing feed and permeate sides, and a vacuum pump on the permeate
+:width: 100%
+
+**A membrane module.** CO2 (red and gray) crosses the membrane (green line) faster than N2 (blue) from the compressed feed (purple) to the permeate, held at low pressure by a vacuum pump; the permeate (red pipe) is CO2-rich and the retentate (blue pipe) is depleted.
+:::
 
 ### Electrochemical capture
 
@@ -127,7 +143,15 @@ $$
 \end{aligned}
 $$
 
-more than half the minimum work of the separation itself. The second cost is the sorbent. To take up CO2 at a partial pressure of only 42.6 Pa, a sorbent must bind CO2 strongly, which raises the temperature or the energy needed to release it.
+more than half the minimum work of the separation itself. The second cost is the sorbent ([](#fig-dac-contactor)). To take up CO2 at a partial pressure of only 42.6 Pa, a sorbent must bind CO2 strongly, which raises the temperature or the energy needed to release it.
+
+:::{figure} ../../assets/schematics/dac-contactor.svg
+:label: fig-dac-contactor
+:alt: a direct air capture contactor with fans pulling air through a sorbent bed, then the bed sealed, heated, and evacuated to release pure CO2, with an inset of CO2 bound in the pores
+:width: 100%
+
+**A direct air capture contactor.** Fans pull air through a solid sorbent that takes up CO2 (a), then the sealed bed is heated (red arrow $Q$) and evacuated to release pure CO2 (red pipe) (b); the inset shows CO2 (red and gray) bound to amine groups on the pore walls while N2 (blue) passes through.
+:::
 
 Published designs show how large the gap is in practice. Keith and coworkers reported an energy input of 8.81 GJ of natural gas per tonne of CO2 for a direct air capture plant design based on an aqueous potassium hydroxide solution and a calcium carbonate cycle [@doi.org/10.1016/j.joule.2018.05.006]. Compared with the small-capture minimum of 0.438 GJ per tonne, this corresponds to a second-law efficiency of about $0.438/8.81 = 5\%$. The comparison is approximate, because the heating value of natural gas is not identical to its work equivalent and the reported energy covers steps beyond the separation itself, but it shows that real capture from air uses more than an order of magnitude more energy than the thermodynamic minimum. House and coworkers discuss in detail why mature gas separations operate far from their thermodynamic limits, and what that implies for capture from air [@doi.org/10.1073/pnas.1012253108].
 

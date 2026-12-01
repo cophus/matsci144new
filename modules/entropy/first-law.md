@@ -4,7 +4,7 @@ The first law of thermodynamics is the conservation of energy, written for syste
 
 ## Systems and states
 
-A **system** is the part of the world we choose to analyze, such as the gas inside a cylinder, an electrode, or a whole power plant. Everything else is the **surroundings**, and the two are separated by a **boundary**. Systems are classified by what can cross their boundary:
+A **system** is the part of the world we choose to analyze, such as the gas inside a cylinder, an electrode, or a whole power plant. Everything else is the **surroundings**, and the two are separated by a **boundary**. Systems are classified by what can cross their boundary, as listed in the table and drawn in [](#fig-system-types):
 
 | System | Energy crosses the boundary | Matter crosses the boundary | Example |
 | --- | --- | --- | --- |
@@ -12,11 +12,19 @@ A **system** is the part of the world we choose to analyze, such as the gas insi
 | closed | yes | no | gas in a cylinder with a piston |
 | open | yes | yes | a power plant turbine, a CO2 absorber column |
 
+:::{figure} ../../assets/schematics/system-types.svg
+:label: fig-system-types
+:alt: an insulated sealed flask, gas in a cylinder with a piston taking in heat and doing work, and a steam turbine with steam flowing through, each with a dashed boundary
+:width: 100%
+
+**Isolated, closed, and open systems.** A sealed vacuum flask, gas under a piston, and a steam turbine, each with its boundary dashed in green; heat $Q$ is red, and work $W$ and steam are gold.
+:::
+
 A system at **equilibrium** has properties that do not change with time and are uniform throughout each of its phases. Its **state** is then fixed by a small number of variables. For a fixed amount of a pure gas, two variables such as $T$ and $V$ fix the state, and every other property, including $P$, follows from the equation of state. Properties that depend only on the state are called **state functions**: temperature, pressure, volume, internal energy, enthalpy, and entropy are examples. The change in a state function between two states does not depend on how the system got from one to the other.
 
 ## Work
 
-**Work** is energy transferred by a force acting through a distance, or by any process that could in principle be used to raise a weight. For a gas in a cylinder, the gas pushes on a piston of area $A$ with force $PA$. If the piston moves outward by a small distance $\dd x$ against an external pressure $P_{\mathrm{ext}}$, the gas does work
+**Work** is energy transferred by a force acting through a distance, or by any process that could in principle be used to raise a weight. For a gas in a cylinder, the gas pushes on a piston of area $A$ with force $PA$. If the piston moves outward by a small distance $\dd x$ against an external pressure $P_{\mathrm{ext}}$ ([](#fig-piston-work)), the gas does work
 
 $$
 \delta W = P_{\mathrm{ext}} A\, \dd x = P_{\mathrm{ext}}\, \dd V,
@@ -29,6 +37,14 @@ W = \int_{V_1}^{V_2} P\, \dd V ,
 $$ (eq-pv-work)
 
 the area under the curve $P(V)$ in a pressure-volume (P-V) diagram, from the initial volume $V_1$ to the final volume $V_2$. If instead the gas expands into a vacuum, $P_{\mathrm{ext}} = 0$ and the gas does no work at all, even though its volume grows.
+
+:::{figure} ../../assets/schematics/piston-work.svg
+:label: fig-piston-work
+:alt: gas in a cylinder pushing a piston of area A a distance dx against an external pressure
+:width: 100%
+
+**Expansion work.** Gas at pressure $P$ (blue molecules and arrows) pushes a piston of area $A$ a distance $\dd x$ against the external pressure $P_{\mathrm{ext}}$ (gray arrows), sweeping the volume $\dd V = A\,\dd x$ (shaded).
+:::
 
 ### Path dependence of work
 
@@ -105,7 +121,7 @@ The table lists the heat capacity at constant pressure, $\bar{C}_P$, which is th
 
 ## Enthalpy
 
-Most processes in this course, including chemical reactions in open vessels and gas flowing through capture equipment, occur at constant pressure rather than constant volume. At constant pressure the system does expansion work $P \Delta V$ as it heats, which diverts part of the heat away from the internal energy. If expansion work is the only work, the first law gives
+Most processes in this course, including chemical reactions in open vessels and gas flowing through capture equipment, occur at constant pressure rather than constant volume. At constant pressure the system does expansion work $P \Delta V$ as it heats, which diverts part of the heat away from the internal energy ([](#fig-heating-v-and-p)). If expansion work is the only work, the first law gives
 
 $$
 Q_P = \Delta U + P \Delta V = \Delta (U + PV),
@@ -130,6 +146,14 @@ $$
 $$ (eq-cp-cv)
 
 so $\bar{C}_P = \frac{5}{2}R$ for a monatomic gas and $\frac{7}{2}R$ for a rigid linear molecule, the values in the table. The difference $R$ is the expansion work done per mole per kelvin of heating at constant pressure.
+
+:::{figure} ../../assets/schematics/heating-v-and-p.svg
+:label: fig-heating-v-and-p
+:alt: the same gas heated in a rigid container and under a free piston carrying a weight, which rises by Delta V
+:width: 100%
+
+**Heating at constant volume and at constant pressure.** The same gas heated by the same $\Delta T$ in a rigid container (a) and under a weighted free piston (b); heat is red and the work of lifting the weight is gold.
+:::
 
 ### Worked example: heating nitrogen
 

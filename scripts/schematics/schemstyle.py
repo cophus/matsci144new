@@ -274,6 +274,177 @@ class Drawing:
     def molecule(self, x, y, r, color):
         self.circle(x, y, r, fill=self.sphere(color), stroke=darken(color, 0.35), sw=0.8)
 
+    def diatomic(self, x, y, r, color, angle=0.0):
+        """Two fused atoms (N2, O2, H2), centered at (x, y)."""
+        u = np.array([np.cos(angle), np.sin(angle)]) * 0.55 * r
+        for s in (-1, 1):
+            self.molecule(x + s * u[0], y + s * u[1], r, color)
+
+    def triatomic(self, x, y, r, color, center=None, angle=0.0):
+        """A linear three-atom molecule (CO2): outer atoms in color, center atom on top."""
+        u = np.array([np.cos(angle), np.sin(angle)]) * 1.05 * r
+        for s in (-1, 1):
+            self.molecule(x + s * u[0], y + s * u[1], r, color)
+        self.molecule(x, y, r * 0.95, center or darken(color, 0.35))
+
+    def water(self, x, y, r, color=BLUE, angle=0.0):
+        """Bent H2O: oxygen in color with two small gray hydrogens."""
+        for a in (angle - 0.92, angle + 0.92):
+            self.molecule(x + 0.85 * r * np.cos(a - np.pi / 2), y + 0.85 * r * np.sin(a - np.pi / 2),
+                          0.55 * r, "#c9ccd1")
+        self.molecule(x, y, r, color)
+
+    def ion(self, x, y, r, color, sign="+"):
+        """A charged sphere with a white sign; sign is '+', '-', or '2-'."""
+        self.circle(x, y, r, fill=self.sphere(color), stroke=darken(color, 0.4), sw=0.8)
+        if sign == "2-":
+            for dy in (-0.3 * r, 0.3 * r):
+                self.line(x - r * 0.5, y + dy, x + r * 0.5, y + dy, stroke="#ffffff", sw=1.4)
+            return
+        self.line(x - r * 0.5, y, x + r * 0.5, y, stroke="#ffffff", sw=1.5)
+        if sign == "+":
+            self.line(x, y - r * 0.5, x, y + r * 0.5, stroke="#ffffff", sw=1.5)
+
+    def electron(self, x, y, r=8):
+        self.ion(x, y, r, GOLD, "-")
+
+    def lamp(self, bx, base, glow=True, label="load"):
+        """A light bulb as the load; base is the bottom of its socket."""
+        y = base - 82
+        if glow:
+            g = self.radial([(0, "#fff3c4"), (0.55, lighten(GOLD, 0.45)), (1, GOLD, 0.0)], cx=0.5, cy=0.5, r=0.5)
+            self.circle(bx, y + 42, 44, fill=g)
+        self.path(f"M{_f(bx - 13)},{_f(y + 70)}C{_f(bx - 13)},{_f(y + 58)} {_f(bx - 27)},{_f(y + 52)} {_f(bx - 27)},{_f(y + 36)}"
+                  f"A27,27 0 1 1 {_f(bx + 27)},{_f(y + 36)}"
+                  f"C{_f(bx + 27)},{_f(y + 52)} {_f(bx + 13)},{_f(y + 58)} {_f(bx + 13)},{_f(y + 70)}Z",
+                  fill=self.sphere(lighten(GOLD, 0.55)) if glow else self.sphere("#cfd3d8"),
+                  stroke=darken(GOLD, 0.2) if glow else darken(STEEL, 0.3), sw=1.2)
+        self.polyline([(bx - 6, y + 66), (bx - 6, y + 40), (bx - 2, y + 32), (bx + 2, y + 40), (bx + 6, y + 32), (bx + 6, y + 66)],
+                      stroke=darken(GOLD, 0.35), sw=1.4)
+        self.rect(bx - 13, y + 68, 26, 14, fill=self.cyl_v("#9a9fa6"), stroke=darken("#9a9fa6", 0.4), sw=1, rx=2)
+        for yy in (y + 72, y + 76):
+            self.line(bx - 13, yy, bx + 13, yy + 2, stroke=darken("#9a9fa6", 0.35), sw=1)
+        if label:
+            self.text(label, bx + 42, y + 46, anchor="start")
+
+    def gauge(self, x, y, r, frac, needle=ACCENT, face="#ecebe8", label=None, label_size=None):
+        """Dial gauge or meter: steel rim, ticks over 270 degrees, needle at frac of full scale."""
+        self.circle(x, y, r + 3, fill=self.sphere(STEEL), stroke=darken(STEEL, 0.5), sw=1)
+        self.circle(x, y, r, fill=face, stroke=darken(STEEL, 0.35), sw=0.8)
+        a0, a1 = np.radians(135), np.radians(405)
+        for k, a in enumerate(np.linspace(a0, a1, 11)):
+            r_in = r * (0.70 if k % 5 == 0 else 0.80)
+            self.line(x + r_in * np.cos(a), y + r_in * np.sin(a), x + 0.9 * r * np.cos(a),
+                      y + 0.9 * r * np.sin(a), stroke="#55524e", sw=1.4 if k % 5 == 0 else 0.9)
+        a = a0 + frac * (a1 - a0)
+        self.line(x, y, x + 0.78 * r * np.cos(a), y + 0.78 * r * np.sin(a), stroke=needle, sw=2.2)
+        self.circle(x, y, 0.12 * r + 1, fill="#3c3a37")
+        if label:
+            self.text(label, x, y + 0.48 * r, size=label_size or 0.42 * r, color="#3c3a37")
+
+    def flame(self, x, base, w, h, seed=0, down=False):
+        """A burner flame: an outer red-gold tongue and a bright core. down=True
+        points it downward from base (a roof-mounted burner)."""
+        if down:
+            self.open_group(transform=f"translate(0,{_f(2 * base)}) scale(1,-1)")
+            self.flame(x, base, w, h, seed)
+            self.close_group()
+            return
+        rng = np.random.default_rng(seed)
+        for sc, c0, c1 in ((1.0, ACCENT, GOLD), (0.55, GOLD, "#fff2c4")):
+            ww, hh = w * sc, h * sc
+            tip = (x + rng.uniform(-0.12, 0.12) * w, base - hh)
+            d = (f"M{_f(x - ww / 2)},{_f(base)}"
+                 f"C{_f(x - ww * 0.75)},{_f(base - hh * 0.45)} {_f(tip[0] - ww * 0.15)},{_f(base - hh * 0.6)} {_f(tip[0])},{_f(tip[1])}"
+                 f"C{_f(tip[0] + ww * 0.2)},{_f(base - hh * 0.6)} {_f(x + ww * 0.75)},{_f(base - hh * 0.45)} {_f(x + ww / 2)},{_f(base)}Z")
+            fill = self.linear([(0, c1), (1, c0)], 0, 1, 0, 0)
+            self.path(d, fill=fill, opacity=0.95)
+
+    def box3d(self, x, y, w, h, d, color, stroke=None, top=True, side=True):
+        """A block with its front face at (x, y, w, h) and depth d drawn up and to the right."""
+        ox, oy = 0.75 * d, -0.5 * d
+        st = stroke or darken(color, 0.45)
+        if top:
+            self.polygon([(x, y), (x + ox, y + oy), (x + w + ox, y + oy), (x + w, y)],
+                         fill=lighten(color, 0.25), stroke=st, sw=1)
+        if side:
+            self.polygon([(x + w, y), (x + w + ox, y + oy), (x + w + ox, y + h + oy), (x + w, y + h)],
+                         fill=darken(color, 0.22), stroke=st, sw=1)
+        self.rect(x, y, w, h, fill=self.linear([(0, lighten(color, 0.08)), (1, darken(color, 0.08))], 0, 0, 0, 1),
+                  stroke=st, sw=1)
+
+    def fan(self, x, y, r, color=STEEL, blades=5, angle=0.3):
+        """A fan seen face on: shroud, blades, and hub."""
+        self.circle(x, y, r, fill=darken(color, 0.35), stroke=darken(color, 0.55), sw=1.2)
+        for k in range(blades):
+            a = angle + 2 * np.pi * k / blades
+            p = [(x + 0.18 * r * np.cos(a - 0.5), y + 0.18 * r * np.sin(a - 0.5)),
+                 (x + 0.9 * r * np.cos(a - 0.28), y + 0.9 * r * np.sin(a - 0.28)),
+                 (x + 0.9 * r * np.cos(a + 0.22), y + 0.9 * r * np.sin(a + 0.22)),
+                 (x + 0.18 * r * np.cos(a + 0.5), y + 0.18 * r * np.sin(a + 0.5))]
+            self.polygon(p, fill=lighten(color, 0.2), stroke=darken(color, 0.4), sw=0.8)
+        self.circle(x, y, 0.2 * r, fill=self.sphere(color), stroke=darken(color, 0.5), sw=0.8)
+
+    def compressor(self, x, y, w, h, color=STEEL, flip=False):
+        """Compressor (or turbine with flip=True): a trapezoid, wide at the inlet."""
+        if not flip:
+            pts = [(x, y - h / 2), (x + w, y - h / 4), (x + w, y + h / 4), (x, y + h / 2)]
+        else:
+            pts = [(x, y - h / 4), (x + w, y - h / 2), (x + w, y + h / 2), (x, y + h / 4)]
+        self.polygon(pts, fill=self.cyl_h(color), stroke=darken(color, 0.45), sw=1.2)
+
+    def pump(self, x, y, r, color=STEEL):
+        """Centrifugal pump: a shaded casing with its motor on top."""
+        self.rect(x - 0.6 * r, y - 2 * r, 1.2 * r, r, fill=self.cyl_v(GRAY), stroke=darken(GRAY, 0.4), sw=0.8, rx=2)
+        self.circle(x, y, r, fill=self.sphere(color), stroke=darken(color, 0.5), sw=1.1)
+
+    def valve(self, x, y, s, color=STEEL, vertical=False):
+        """Gate valve: a bow tie with a stem and handwheel."""
+        if not vertical:
+            pts = [(x - s, y - s * 0.6), (x + s, y + s * 0.6), (x + s, y - s * 0.6), (x - s, y + s * 0.6)]
+            self.polygon(pts, fill=self.cyl_h(color), stroke=darken(color, 0.5), sw=1)
+            self.line(x, y, x, y - 1.3 * s, stroke=darken(color, 0.4), sw=2)
+            self.line(x - 0.7 * s, y - 1.3 * s, x + 0.7 * s, y - 1.3 * s, stroke=darken(color, 0.4), sw=2.4)
+        else:
+            pts = [(x - s * 0.6, y - s), (x + s * 0.6, y + s), (x - s * 0.6, y + s), (x + s * 0.6, y - s)]
+            self.polygon(pts, fill=self.cyl_v(color), stroke=darken(color, 0.5), sw=1)
+            self.line(x, y, x + 1.3 * s, y, stroke=darken(color, 0.4), sw=2)
+            self.line(x + 1.3 * s, y - 0.7 * s, x + 1.3 * s, y + 0.7 * s, stroke=darken(color, 0.4), sw=2.4)
+
+    def vessel_v(self, x, y, w, h, color=STEEL, sw=1.1):
+        """Vertical vessel with domed heads, shaded as a cylinder."""
+        r = w / 2
+        d = (f"M{_f(x)},{_f(y + r * 0.55)}A{_f(r)},{_f(r * 0.55)} 0 0 1 {_f(x + w)},{_f(y + r * 0.55)}"
+             f"V{_f(y + h - r * 0.55)}A{_f(r)},{_f(r * 0.55)} 0 0 1 {_f(x)},{_f(y + h - r * 0.55)}Z")
+        self.path(d, fill=self.cyl_v(color), stroke=darken(color, 0.45), sw=sw)
+
+    def vessel_h(self, x, y, w, h, color=STEEL, sw=1.1):
+        """Horizontal drum with domed ends."""
+        r = h / 2
+        d = (f"M{_f(x + r * 0.55)},{_f(y)}H{_f(x + w - r * 0.55)}A{_f(r * 0.55)},{_f(r)} 0 0 1 {_f(x + w - r * 0.55)},{_f(y + h)}"
+             f"H{_f(x + r * 0.55)}A{_f(r * 0.55)},{_f(r)} 0 0 1 {_f(x + r * 0.55)},{_f(y)}Z")
+        self.path(d, fill=self.cyl_h(color), stroke=darken(color, 0.45), sw=sw)
+
+    def dim_h(self, x0, x1, y, label=None, color=GRAY, size=None, above=True, tick=5):
+        """Horizontal dimension bracket with an optional label above (or below)."""
+        self.line(x0, y, x1, y, stroke=color, sw=1.1)
+        for x in (x0, x1):
+            self.line(x, y - tick, x, y + tick, stroke=color, sw=1.1)
+        if label:
+            s = size or self.fs
+            self.text(label, (x0 + x1) / 2, y - 0.85 * s if above else y + 0.95 * s, size=s)
+
+    def dim_v(self, x, y0, y1, label=None, color=GRAY, size=None, side="right", tick=5):
+        """Vertical dimension bracket with an optional label to the right (or left)."""
+        self.line(x, y0, x, y1, stroke=color, sw=1.1)
+        for y in (y0, y1):
+            self.line(x - tick, y, x + tick, y, stroke=color, sw=1.1)
+        if label:
+            if side == "right":
+                self.text(label, x + 9, (y0 + y1) / 2, size=size, anchor="start")
+            else:
+                self.text(label, x - 9, (y0 + y1) / 2, size=size, anchor="end")
+
     def scatter_points(self, x0, y0, x1, y1, n, rmin, seed=0, avoid=()):
         """n random points in a box, at least 2*rmin apart (and from avoid)."""
         rng = np.random.default_rng(seed)
@@ -363,6 +534,37 @@ def _path_d(tp, dx, dy):
 
 
 # ------------------------------------------------------------------ shapes --
+def wavy(x0, x1, y, amp, seed, n=9):
+    """Points along a gently wavy line (a rock layer boundary)."""
+    rng = np.random.default_rng(seed)
+    xs = np.linspace(x0, x1, n)
+    ys = y + amp * rng.uniform(-1, 1, n)
+    return np.stack([xs, ys], axis=1)
+
+
+def band(dr, top, bot, fill, stroke=None, sw=1.0):
+    """Fill the region between two smooth wavy lines running left to right."""
+    rev = smooth_open_d(np.asarray(bot)[::-1])
+    d = (smooth_open_d(top) + f"L{_f(bot[-1][0])},{_f(bot[-1][1])}"
+         + rev[rev.index("C"):] + "Z")
+    dr.path(d, fill=fill, stroke=stroke, sw=sw)
+
+
+def pack(region, n, size_fn, seed, gap=3, tries=6000):
+    """Random non-overlapping discs (approximate particle packing): [(center, r)]."""
+    x0, y0, x1, y1 = region
+    rng = np.random.default_rng(seed)
+    out = []
+    for _ in range(tries):
+        if len(out) >= n:
+            break
+        r = size_fn(rng)
+        p = np.array([rng.uniform(x0 + r * 0.6, x1 - r * 0.6), rng.uniform(y0 + r * 0.6, y1 - r * 0.6)])
+        if all(np.hypot(*(p - q)) > r + rq + gap for q, rq in out):
+            out.append((p, r))
+    return out
+
+
 def blob_d(cx, cy, rx, ry, rough=0.12, n=11, seed=0, rot=0.0):
     """Closed smooth irregular outline (a particle), as an SVG path string."""
     rng = np.random.default_rng(seed)

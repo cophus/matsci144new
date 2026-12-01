@@ -4,7 +4,7 @@ The [previous page](carnot-cycle.md) found the efficiency of one engine, a rever
 
 ## Kelvin and Clausius statements
 
-The second law was first stated in terms of what engines and refrigerators cannot do [@kelvin1848; @doi.org/10.1002/andp.18501550306]:
+The second law was first stated in terms of what engines and refrigerators cannot do ([](#fig-kelvin-clausius)) [@kelvin1848; @doi.org/10.1002/andp.18501550306]:
 
 - **Kelvin-Planck statement.** No device operating in a cycle can absorb heat from a single reservoir and convert all of it into work.
 - **Clausius statement.** No device operating in a cycle can transfer heat from a colder body to a hotter one with no other effect.
@@ -14,6 +14,14 @@ Both follow from the entropy statement on the [second law page](../entropy/secon
 $$
 S_{\mathrm{gen}} = \frac{Q}{T_H} - \frac{Q}{T_C} < 0 \qquad \text{for } T_H > T_C .
 $$
+
+:::{figure} ../../assets/schematics/kelvin-clausius.svg
+:label: fig-kelvin-clausius
+:alt: two forbidden devices, crossed out: an engine turning all the heat from one reservoir into work, and a device moving heat from a cold to a hot reservoir with no work
+:width: 100%
+
+**The two forbidden devices.** An engine that turns all the heat $Q$ (red) from one reservoir into work $W$ (gold) (a), and a device that moves heat from the cold reservoir (blue) to the hot one (red) with no work input (b).
+:::
 
 Both devices would reduce the total entropy, which the second law forbids. Heat flowing the other way, from hot to cold, generates entropy and happens on its own. The two statements are equivalent to each other: a device that violated either one could be combined with a Carnot engine into a device that violated the other. Clausius later built the entropy function from these statements. The order in this reader, entropy first, reverses the history.
 

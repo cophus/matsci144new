@@ -226,6 +226,12 @@ html.dark .msc-search input {
 @media (min-width: 640px) {
   .msc-search { width: 16rem; }   /* the stock search button's sm:w-64 */
 }
+/* The group holding the search box and the theme button keeps its content
+   width by default, which pushes the top bar past a 375 px phone screen.
+   Let it shrink so the search box narrows instead. */
+.myst-top-nav-bar > .flex-grow {
+  min-width: 0;
+}
 .msc-search-results {
   position: absolute;
   top: calc(100% + 6px);
@@ -352,5 +358,22 @@ div.article.footer.myst-primary-sidebar-footer {
 @media (max-width: 639px) {
   article .katex-display > .katex {
     font-size: 1.05em;
+  }
+}
+/* KaTeX keeps a hidden MathML copy of each equation in an absolutely
+   positioned box. Inside a wide table or equation that scrolls in its own
+   box, that copy escapes the box and widens the whole page on a phone.
+   Positioning the scroll boxes keeps it inside them. */
+article .overflow-auto,
+article .overflow-x-auto {
+  position: relative;
+}
+/* The theme puts a hidden "¶" link 10 px past the end of every heading. On a
+   phone a heading that fills its line pushes the link past the screen edge,
+   and the page scrolls sideways. The link only appears on hover, which
+   phones lack, so drop it there. */
+@media (max-width: 639px) {
+  article a[aria-label="Link to this Section"] {
+    display: none;
   }
 }

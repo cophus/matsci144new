@@ -13,7 +13,15 @@ $$
 \end{aligned}
 $$ (eq-polarization)
 
-where $\mathsf{V}_{\mathrm{rev}}$ is the Nernst voltage from the [fuel cell voltage page](fuel-cell-voltage.md#the-nernst-equation). The three terms are the activation, ohmic, and concentration losses, each a positive voltage that grows with current. Electrochemists call these losses **overpotentials**. The plot of $\mathsf{V}$ against $i$ is the **polarization curve**. Every loss is a voltage and also a lost work per unit charge: a loss $\Delta\mathsf{V}$ at current density $i$ destroys exergy at a rate $i\Delta\mathsf{V}$ per unit area, which by the [Gouy-Stodola theorem](../entropy/separations.md#lost-work) corresponds to entropy generated at a rate $i\Delta\mathsf{V}/T$.
+where $\mathsf{V}_{\mathrm{rev}}$ is the Nernst voltage from the [fuel cell voltage page](fuel-cell-voltage.md#the-nernst-equation). The three terms are the activation, ohmic, and concentration losses, each a positive voltage that grows with current, and each arises in a different part of the cell ([](#fig-fuel-cell-loss-sites)). Electrochemists call these losses **overpotentials**. The plot of $\mathsf{V}$ against $i$ is the **polarization curve**. Every loss is a voltage and also a lost work per unit charge: a loss $\Delta\mathsf{V}$ at current density $i$ destroys exergy at a rate $i\Delta\mathsf{V}$ per unit area, which by the [Gouy-Stodola theorem](../entropy/separations.md#lost-work) corresponds to entropy generated at a rate $i\Delta\mathsf{V}/T$.
+
+:::{figure} ../../assets/schematics/fuel-cell-loss-sites.svg
+:label: fig-fuel-cell-loss-sites
+:alt: a PEM fuel cell cross-section with the catalyst layers, membrane, and gas diffusion layers marked as the sites of the activation, ohmic, and concentration losses
+:width: 100%
+
+**Where the losses arise in a PEM cell.** Activation loss in the catalyst layers (red boxes), ohmic loss in the membrane and the electronic contacts (orange), and concentration loss where reactants are depleted near the catalyst (blue).
+:::
 
 ## Activation loss
 

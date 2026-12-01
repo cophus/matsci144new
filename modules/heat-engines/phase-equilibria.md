@@ -37,7 +37,15 @@ $$
 \mu_\alpha(T, P) = \mu_\beta(T, P).
 $$
 
-This is one equation in two variables. Its solutions form a line in the P-T plane, the **coexistence line**, and two phases can coexist at any point on it but nowhere else.
+This is one equation in two variables. Its solutions form a line in the P-T plane, the **coexistence line**, and two phases can coexist at any point on it but nowhere else. Water heated under a weighted piston at a fixed pressure ([](#fig-boiling-cylinder)) warms until it reaches the boiling temperature at that pressure, stays at that temperature while liquid and vapor coexist, and warms again once it is all vapor.
+
+:::{figure} ../../assets/schematics/boiling-cylinder.svg
+:label: fig-boiling-cylinder
+:alt: water heated under the same weighted piston as compressed liquid, as boiling liquid and vapor, and as superheated vapor
+:width: 100%
+
+**Boiling at constant pressure.** Water under the same weighted piston, heated by $Q$ (red): compressed liquid (a), liquid and vapor at the boiling temperature $T_{\mathrm{sat}}$ (b), and superheated vapor (c); liquid is blue and vapor is cream with blue molecules.
+:::
 
 ### The Clapeyron equation
 
@@ -190,13 +198,21 @@ which equals one for an ideal gas. Attractions between molecules pull them close
 
 ### The van der Waals equation
 
-Johannes van der Waals proposed in 1873 the simplest equation of state that captures both effects [@vanderwaals1873]. Each mole of molecules excludes a volume $b$ from the others, and the volume available to move in is $\bar{V} - b$ rather than $\bar{V}$. Molecules near a wall are pulled back toward the bulk by their neighbors, which lowers the pressure they exert. The number of pairs of interacting molecules scales with the square of the density, and the reduction in pressure is written $a/\bar{V}^2$. The **van der Waals equation** is
+Johannes van der Waals proposed in 1873 the simplest equation of state that captures both effects, drawn in [](#fig-vdw-molecules) [@vanderwaals1873]. Each mole of molecules excludes a volume $b$ from the others, and the volume available to move in is $\bar{V} - b$ rather than $\bar{V}$. Molecules near a wall are pulled back toward the bulk by their neighbors, which lowers the pressure they exert. The number of pairs of interacting molecules scales with the square of the density, and the reduction in pressure is written $a/\bar{V}^2$. The **van der Waals equation** is
 
 $$
 P = \frac{RT}{\bar{V} - b} - \frac{a}{\bar{V}^2} ,
 $$ (eq-van-der-waals)
 
 where $a$ measures the strength of the attractions and $b$ the excluded volume per mole. For large $\bar{V}$, both corrections vanish and the ideal gas law returns.
+
+:::{figure} ../../assets/schematics/vdw-molecules.svg
+:label: fig-vdw-molecules
+:alt: molecules with excluded-volume halos, and a molecule near a wall pulled back by its neighbors
+:width: 100%
+
+**The two van der Waals corrections.** Each molecule (blue) excludes a volume set by its diameter $\sigma$ (gray halo) (a), and the pulls on a molecule about to hit the wall no longer cancel, so it is pulled back (red arrows) and pushes less on the wall (b).
+:::
 
 The constants can be fixed from the critical point. On the critical isotherm, the critical point is an inflection point with zero slope, $(\partial P/\partial \bar{V})_T = 0$ and $(\partial^2 P/\partial \bar{V}^2)_T = 0$. Differentiating Eq. [](#eq-van-der-waals),
 
@@ -260,7 +276,15 @@ The conditions underground depend on depth. Assume a surface temperature of 15 Â
 | 2000 | 65.0 | 197.2 | 687 | 309 | 0.450 | 1.46 |
 | 3000 | 90.0 | 295.3 | 698 | 430 | 0.617 | 1.43 |
 
-The density rises steeply between 700 and 900 m, where the geotherm passes close to the critical point, and changes little below 1.5 km. One tonne of CO2 that fills 534 m$^3$ at the surface fills 1.61 m$^3$ at 1 km, a reduction by a factor of 330. The [CO2 problem page](../entropy/co2-problem.md#air-volume-per-tonne-of-co2) found that the same tonne is spread through $1.32 \times 10^6$ m$^3$ of air. The ideal gas law underestimates the density at 1 km by a factor of 3.7. Even at 3 km the stored CO2 is about 30% less dense than the surrounding water, which means it is buoyant and must be held beneath an impermeable cap rock [@ipcc2005].
+The density rises steeply between 700 and 900 m, where the geotherm passes close to the critical point, and changes little below 1.5 km. One tonne of CO2 that fills 534 m$^3$ at the surface fills 1.61 m$^3$ at 1 km, a reduction by a factor of 330 ([](#fig-co2-storage-depth)). The [CO2 problem page](../entropy/co2-problem.md#air-volume-per-tonne-of-co2) found that the same tonne is spread through $1.32 \times 10^6$ m$^3$ of air. The ideal gas law underestimates the density at 1 km by a factor of 3.7. Even at 3 km the stored CO2 is about 30% less dense than the surrounding water, which means it is buoyant and must be held beneath an impermeable cap rock [@ipcc2005].
+
+:::{figure} ../../assets/schematics/co2-storage-depth.svg
+:label: fig-co2-storage-depth
+:alt: a cross-section to 3 km depth with an injection well, a cap rock, a saline aquifer holding supercritical CO2, and cubes showing the volume of one tonne of CO2 at each depth
+:width: 85%
+
+**Storing a tonne of CO2.** CO2 from capture (red) is injected beneath the cap rock into a saline aquifer, where it is supercritical; the red cubes give the volume of one tonne at each depth along the assumed geotherm.
+:::
 
 ## Vapor pressure and humidity
 

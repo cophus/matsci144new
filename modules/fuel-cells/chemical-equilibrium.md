@@ -89,13 +89,21 @@ If the reaction Gibbs energy did not depend on composition, $G(\xi)$ would be a 
 
 ## Steam methane reforming
 
-Most hydrogen today is made by reacting methane with steam over a nickel catalyst,
+Most hydrogen today is made by reacting methane with steam over a nickel catalyst, in tubes heated by a furnace ([](#fig-steam-reformer)),
 
 $$
 \mathrm{CH_4} + \mathrm{H_2O(g)} \rightleftharpoons \mathrm{CO} + 3\mathrm{H_2}.
 $$
 
 From the [data tables](../../appendix/data-tables.md), Eq. [](#eq-hess) gives $\Delta_r H^\circ = -110.53 + 3(0) - (-74.87) - (-241.83) = 206.17$ kJ/mol and $\Delta_r S^\circ = 197.66 + 3(130.68) - 186.25 - 188.84 = 214.62$ J/(mol K). At 298 K, $\Delta_r G^\circ = 142.18$ kJ/mol and $K = 1.2 \times 10^{-25}$: at room temperature the reaction does not proceed at all. It is strongly endothermic, and it is driven by its large entropy increase, since two gas molecules become four. Treating $\Delta_r H^\circ$ and $\Delta_r S^\circ$ as constant, $\Delta_r G^\circ$ crosses zero at $T = \Delta_r H^\circ/\Delta_r S^\circ = 961$ K.
+
+:::{figure} ../../assets/schematics/steam-reformer.svg
+:label: fig-steam-reformer
+:alt: a steam methane reformer with catalyst-filled tubes in a fired furnace, methane and steam in at the top and the product gas out at the bottom
+:width: 100%
+
+**A steam methane reformer.** Methane and steam (gold) flow down nickel-catalyst tubes in a furnace whose burners take fuel and air (brown) and supply heat $Q$ (red); the product gas (blue) leaves at the bottom and the flue gas (gray) at the side.
+:::
 
 At 900 K, $\Delta_r G^\circ = 206.17 - (900)(0.21462) = 13.01$ kJ/mol, and
 
@@ -143,7 +151,15 @@ so a plot of $\ln K$ against $1/T$ is a straight line with slope $-\Delta_r H^\c
 
 ### Ammonia synthesis
 
-Ammonia, made from nitrogen and hydrogen, is the basis of nitrogen fertilizer and a candidate carrier for hydrogen. Its synthesis shows how temperature and pressure compete. For $\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}$, the data tables give $\Delta_r H^\circ = -91.88$ kJ/mol and $\Delta_r S^\circ = -198.11$ J/(mol K), and $K = 5.6 \times 10^5$ at 298 K. The equilibrium strongly favors ammonia at room temperature, but no catalyst makes the reaction fast there. At 700 K, where iron catalysts work, $K$ has fallen to $3.2 \times 10^{-4}$, and a stoichiometric 1:3 mixture of N2 and H2 at 1 bar reaches only 0.6% ammonia at equilibrium. The reaction consumes gas, $\Delta\nu = -2$, so Eq. [](#eq-k-pressure) says pressure helps: at 200 bar the same calculation gives 41% ammonia. This estimate treats the gases as ideal, which is only approximate at 200 bar, but it shows why ammonia plants run at high pressure and moderate temperature, a compromise between equilibrium and rate.
+Ammonia, made from nitrogen and hydrogen, is the basis of nitrogen fertilizer and a candidate carrier for hydrogen. Its synthesis shows how temperature and pressure compete. For $\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}$, the data tables give $\Delta_r H^\circ = -91.88$ kJ/mol and $\Delta_r S^\circ = -198.11$ J/(mol K), and $K = 5.6 \times 10^5$ at 298 K. The equilibrium strongly favors ammonia at room temperature, but no catalyst makes the reaction fast there. At 700 K, where iron catalysts work, $K$ has fallen to $3.2 \times 10^{-4}$, and a stoichiometric 1:3 mixture of N2 and H2 at 1 bar reaches only 0.6% ammonia at equilibrium. The reaction consumes gas, $\Delta\nu = -2$, so Eq. [](#eq-k-pressure) says pressure helps: at 200 bar the same calculation gives 41% ammonia. This estimate treats the gases as ideal, which is only approximate at 200 bar, but it shows why ammonia plants run at high pressure and moderate temperature, a compromise between equilibrium and rate. Each pass through the converter turns only part of the gas into ammonia, so plants condense the ammonia out and recycle the unreacted N2 and H2 ([](#fig-ammonia-loop)).
+
+:::{figure} ../../assets/schematics/ammonia-loop.svg
+:label: fig-ammonia-loop
+:alt: the ammonia synthesis loop with compressor, catalytic converter, condenser, separator, and recycle compressor
+:width: 100%
+
+**The ammonia synthesis loop.** Compressed N2 and H2 (blue) react over an iron catalyst in the converter, the condenser and separator remove liquid NH3 (green) from the outlet gas (teal), and the unreacted gas returns through the recycle compressor.
+:::
 
 ## Equilibria with pure solids
 
@@ -156,7 +172,15 @@ K = \frac{p_{\mathrm{CO_2}}}{P^\circ},
 \end{gathered}
 $$
 
-so the equilibrium constant is the CO2 pressure in equilibrium with the two solids. With $\Delta_r H^\circ = 179.17$ kJ/mol and $\Delta_r S^\circ = 160.19$ J/(mol K) from the data tables, the equilibrium CO2 pressure reaches 1 bar at $T = 179{,}170/160.19 = 1119$ K, or 846 °C, in the constant-$\Delta_r H^\circ$ approximation. Below this temperature, CaO takes up CO2 from any gas whose CO2 partial pressure exceeds the equilibrium value, and above it, CaCO3 releases pure CO2. This reaction is the calcium loop in the direct air capture process described on the [separations page](../entropy/separations.md#capture-from-air), where the calcination step needs heat at high temperature. The same kind of equilibrium between a metal, its oxide, and oxygen gas is the subject of the [next page](ellingham.md).
+so the equilibrium constant is the CO2 pressure in equilibrium with the two solids. With $\Delta_r H^\circ = 179.17$ kJ/mol and $\Delta_r S^\circ = 160.19$ J/(mol K) from the data tables, the equilibrium CO2 pressure reaches 1 bar at $T = 179{,}170/160.19 = 1119$ K, or 846 °C, in the constant-$\Delta_r H^\circ$ approximation. Below this temperature, CaO takes up CO2 from any gas whose CO2 partial pressure exceeds the equilibrium value, and above it, CaCO3 releases pure CO2. Lime kilns run this reaction at industrial scale ([](#fig-lime-kiln)), and their CO2 leaves mixed with the combustion gas of the fuel that heats the stone. This reaction is the calcium loop in the direct air capture process described on the [separations page](../entropy/separations.md#capture-from-air), where the calcination step needs heat at high temperature. The same kind of equilibrium between a metal, its oxide, and oxygen gas is the subject of the [next page](ellingham.md).
+
+:::{figure} ../../assets/schematics/lime-kiln.svg
+:label: fig-lime-kiln
+:alt: a vertical lime kiln with limestone fed at the top, preheating, burning, and cooling zones, and CaO out at the bottom
+:width: 75%
+
+**A lime kiln.** Limestone fed at the top is preheated, calcined where fuel burns with air (blue arrows), and cooled before CaO leaves at the bottom; CO2 leaves with the combustion gas (red pipe).
+:::
 
 % TODO (Colin): the SMR, NH3, and CaCO3 numbers use constant dH and dS from
 % 298 K data; consider replacing with JANAF dG(T) values for the high-T cases.

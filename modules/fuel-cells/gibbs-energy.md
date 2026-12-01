@@ -79,7 +79,7 @@ The Gibbs free energy has the two variables that experiments control as its natu
 
 ## Equilibrium at constant temperature and pressure
 
-The [minimum work page](../entropy/minimum-work.md#minimum-work-and-the-gibbs-free-energy) showed that for a process at constant $T$ and $P$, in contact with surroundings at $T$, the work other than expansion work done by the system obeys $W_{\mathrm{other}} \leq -\Delta G$. If the system does no such work, as in a beaker of reacting chemicals, $W_{\mathrm{other}} = 0$ and the inequality becomes
+The [minimum work page](../entropy/minimum-work.md#minimum-work-and-the-gibbs-free-energy) showed that for a process at constant $T$ and $P$, in contact with surroundings at $T$ ([](#fig-constant-tp-system)), the work other than expansion work done by the system obeys $W_{\mathrm{other}} \leq -\Delta G$. If the system does no such work, as in a beaker of reacting chemicals, $W_{\mathrm{other}} = 0$ and the inequality becomes
 
 $$
 \begin{gathered}
@@ -89,6 +89,14 @@ $$
 $$
 
 Every spontaneous change at constant temperature and pressure lowers the Gibbs free energy, and the system reaches equilibrium when $G$ can fall no further: **at equilibrium, $G$ is a minimum**. This is the second law, rewritten for a system in contact with a reservoir. The entropy of the system plus reservoir is maximized, and the reservoir's share of it has been expressed through the heat the system exchanges with it. The same argument shows that $A$ is a minimum at equilibrium at constant $T$ and $V$.
+
+:::{figure} ../../assets/schematics/constant-tp-system.svg
+:label: fig-constant-tp-system
+:alt: a cylinder under a weighted piston in a large bath at temperature T, open to the atmosphere at pressure P
+:width: 100%
+
+**A system at constant temperature and pressure.** A cylinder of gas under a weighted piston sits in a bath at $T$ and exchanges heat $Q$ (red) with it in either direction, and $P\,\dd V$ work (gold) with the atmosphere.
+:::
 
 The name "free energy" refers to the part of the enthalpy change that is free to be converted to work. In $\Delta G = \Delta H - T\Delta S$, the term $T\Delta S$ is the heat that must be exchanged with the surroundings at temperature $T$ to keep the entropy balance, and it is not available as work.
 
@@ -102,7 +110,7 @@ $$ (eq-mu-definition)
 
 the increase in $G$ when one mole of species $i$ is added at constant temperature, pressure, and amounts of every other species. It is the same quantity as the derivative of $U$ in Eq. [](#eq-fundamental-u), because $\dd U$ and $\dd G$ contain the same $\sum_i \mu_i\,\dd n_i$ term.
 
-The chemical potential decides where matter moves. Suppose species $i$ can move between two phases $\alpha$ and $\beta$ at constant $T$ and $P$. Moving $\dd n$ moles from $\alpha$ to $\beta$ changes the Gibbs free energy by
+The chemical potential decides where matter moves. Suppose species $i$ can move between two phases $\alpha$ and $\beta$ at constant $T$ and $P$, through a membrane that passes only $i$ ([](#fig-chemical-potential-transfer)). Moving $\dd n$ moles from $\alpha$ to $\beta$ changes the Gibbs free energy by
 
 $$
 \dd G = \mu_i^\beta\, \dd n - \mu_i^\alpha\, \dd n = (\mu_i^\beta - \mu_i^\alpha)\,\dd n .
@@ -113,6 +121,14 @@ The second law requires $\dd G \leq 0$. Matter therefore moves spontaneously fro
 $$
 \mu_i^\alpha = \mu_i^\beta .
 $$ (eq-phase-equilibrium)
+
+:::{figure} ../../assets/schematics/chemical-potential-transfer.svg
+:label: fig-chemical-potential-transfer
+:alt: two compartments separated by a membrane that passes species i, before and after species i moves to the side of lower chemical potential
+:width: 100%
+
+**Transfer down a chemical potential difference.** Species $i$ (red) crosses the membrane (red dashed) from $\alpha$ to $\beta$ until $\mu_i^\alpha = \mu_i^\beta$, while the other species (blue) cannot cross.
+:::
 
 Temperature plays the same role for heat and pressure for volume: heat flows from high $T$ to low, a piston moves from high $P$ to low, and species $i$ moves from high $\mu_i$ to low. Equation [](#eq-phase-equilibrium) is used for every equilibrium in the rest of the course: liquid and vapor in module 3, two solid phases in a battery electrode in module 4, and, with the electrical potential included, ions across a fuel cell electrolyte on the [fuel cell voltage page](fuel-cell-voltage.md).
 

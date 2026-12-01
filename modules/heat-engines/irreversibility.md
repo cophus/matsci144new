@@ -16,7 +16,15 @@ $$
 \eta_{\mathrm{II}} = 1 - \frac{T_C S_{\mathrm{gen}}}{Q_H \eta_{\mathrm{Carnot}}} .
 $$
 
-The sections below treat the main sources of entropy generation in turn.
+The sections below treat the main sources of entropy generation in turn, and [](#fig-irreversibility-sources) draws four of them.
+
+:::{figure} ../../assets/schematics/irreversibility-sources.svg
+:label: fig-irreversibility-sources
+:alt: a block sliding with friction, heat flowing between a hot and a cold block, gas throttled through a valve, and two gases mixing
+:width: 100%
+
+**Four ways to generate entropy.** Friction turns work $W_f$ (gold) into heat (red), heat $Q$ (red) flows from a hot block (red) to a cold one (blue), gas is throttled through a valve from $P_1$ to $P_2$, and two gases (red and blue) mix when a partition is removed.
+:::
 
 ## Heat transfer across a temperature difference
 
@@ -86,7 +94,15 @@ Mixing two different fluids, or two streams of the same fluid at different tempe
 
 A reversible engine exchanges heat across zero temperature difference and delivers zero power. A real engine must deliver power, which requires finite temperature differences. It must trade efficiency for power. A simple model shows how [@doi.org/10.1119/1.10023; @callen1985, chap. 4].
 
-Consider an **endoreversible** engine, one whose working fluid runs a reversible cycle internally but exchanges heat with the reservoirs through heat exchangers. Heat enters at the rate $\dot{Q}_H = K_H(T_H - T_1)$ and leaves at the rate $\dot{Q}_C = K_C(T_2 - T_C)$, where $K_H$ and $K_C$ are the thermal conductances of the hot and cold heat exchangers, in W/K, and $T_1$ and $T_2$ are the temperatures of the working fluid while it absorbs and rejects heat. The cycle inside is reversible. Its entropy balance gives $\dot{Q}_H/T_1 = \dot{Q}_C/T_2$. Let $r = T_2/T_1$, which means $\dot{Q}_C = r\dot{Q}_H$ and the efficiency is $\eta = 1 - r$.
+Consider an **endoreversible** engine, one whose working fluid runs a reversible cycle internally but exchanges heat with the reservoirs through heat exchangers. Heat enters at the rate $\dot{Q}_H = K_H(T_H - T_1)$ and leaves at the rate $\dot{Q}_C = K_C(T_2 - T_C)$, where $K_H$ and $K_C$ are the thermal conductances of the hot and cold heat exchangers, in W/K, and $T_1$ and $T_2$ are the temperatures of the working fluid while it absorbs and rejects heat. [](#fig-endoreversible-engine) draws the engine and its two temperature drops. The cycle inside is reversible. Its entropy balance gives $\dot{Q}_H/T_1 = \dot{Q}_C/T_2$. Let $r = T_2/T_1$, which means $\dot{Q}_C = r\dot{Q}_H$ and the efficiency is $\eta = 1 - r$.
+
+:::{figure} ../../assets/schematics/endoreversible-engine.svg
+:label: fig-endoreversible-engine
+:alt: a reversible engine between T1 and T2 connected to the hot and cold reservoirs through heat exchangers of conductance K_H and K_C, beside a temperature ladder
+:width: 100%
+
+**An endoreversible engine.** Heat $\dot{Q}_H$ (red) enters through a heat exchanger of conductance $K_H$, a reversible cycle between $T_1$ and $T_2$ delivers power $\dot{W}$ (gold), and heat $\dot{Q}_C$ (blue) leaves through a heat exchanger of conductance $K_C$; the ladder shows the drops across the hot (red) and cold (blue) heat exchangers.
+:::
 
 The heat-exchanger equations give $T_1 = T_H - \dot{Q}_H/K_H$ and $T_2 = T_C + r\dot{Q}_H/K_C$. Substituting both into $T_2 = rT_1$,
 

@@ -10,7 +10,15 @@ $$
 Q_H = Q_C + W_{\mathrm{in}} .
 $$ (eq-heat-pump-first-law)
 
-The same device is called a **refrigerator** when the purpose is to remove $Q_C$ from the cold side and a **heat pump** when the purpose is to deliver $Q_H$ to the hot side.
+The same device is called a **refrigerator** when the purpose is to remove $Q_C$ from the cold side and a **heat pump** when the purpose is to deliver $Q_H$ to the hot side. [](#fig-heat-pump-house) shows an air-source heat pump heating a house, with $Q_C$ taken from the outdoor air and $W_{\mathrm{in}}$ from the electrical grid.
+
+:::{figure} ../../assets/schematics/heat-pump-house.svg
+:label: fig-heat-pump-house
+:alt: an air-source heat pump with an outdoor unit, refrigerant lines, and an indoor condenser heating a house
+:width: 100%
+
+**An air-source heat pump heating a house.** The outdoor unit takes heat $Q_C$ (blue) from the air and work $W$ (gold) from the grid, and the indoor condenser delivers $Q_H$ (red) to the rooms; the refrigerant lines are green.
+:::
 
 ## Coefficient of performance
 
@@ -73,7 +81,7 @@ The temperatures in the Carnot COP are those of the heat source and the heat sin
 
 ## Steady-flow devices
 
-The parts of a real heat pump are devices that a fluid flows through: a compressor, heat exchangers, and a valve. Each runs at steady state, with fluid entering in one state and leaving in another. The first law must be written for this open system [@cengel, chaps. 5 and 11].
+The parts of a real heat pump are devices that a fluid flows through: a compressor, heat exchangers, and a valve ([](#fig-steady-flow-devices)). Each runs at steady state, with fluid entering in one state and leaving in another. The first law must be written for this open system [@cengel, chaps. 5 and 11].
 
 Consider a device at steady state with fluid entering at state 1 and leaving at state 2. While a mass $m$ passes through, the device absorbs heat $Q$ and does shaft work $W_s$, for example through a rotating shaft. The fluid behind the mass $m$ pushes it in at pressure $P_1$, doing work $P_1 V_1 = m P_1 v_1$ on it, where $v$ is the specific volume, the volume per unit mass. The mass in turn pushes the fluid ahead of it out at pressure $P_2$, doing work $m P_2 v_2$. These terms are called **flow work**. The device itself does not change at steady state. The energy balance for the mass $m$, neglecting changes in kinetic and potential energy, is $m(u_2 - u_1) = Q - W_s + m P_1 v_1 - m P_2 v_2$, where $u$ is the specific internal energy. With the specific enthalpy $h = u + Pv$ and dividing by $m$,
 
@@ -95,16 +103,24 @@ $$ (eq-isentropic-efficiency)
 
 where $h_{2s}$ is the outlet enthalpy of an isentropic compressor, at the outlet pressure and the inlet entropy $s_1$, and $h_2$ is the actual outlet enthalpy. For a turbine, which produces work, the isentropic efficiency is defined the other way up, as the actual work over the isentropic work.
 
+:::{figure} ../../assets/schematics/steady-flow-devices.svg
+:label: fig-steady-flow-devices
+:alt: control volumes around a compressor, a turbine, a heat exchanger, and a throttling valve, with the inlet and outlet enthalpies
+:width: 100%
+
+**Four steady-flow devices.** A compressor, a turbine, a heat exchanger, and a throttling valve, each inside a dashed control volume with fluid (green) entering at state 1 and leaving at state 2; work is gold and heat red.
+:::
+
 ## The vapor-compression cycle
 
 [](#fig-vapor-compression-loop) shows the four parts of a vapor-compression heat pump. A refrigerant circulates through them in a closed loop.
 
-:::{figure} ../../assets/figures/vapor-compression-loop.svg
+:::{figure} ../../assets/schematics/vapor-compression-parts.svg
 :label: fig-vapor-compression-loop
-:alt: vapor-compression heat pump with evaporator, compressor, condenser, and expansion valve
-:width: 70%
+:alt: vapor-compression heat pump with evaporator, compressor, condenser, and expansion valve, with the refrigerant shaded by phase
+:width: 100%
 
-**The vapor-compression loop.** The refrigerant absorbs heat $Q_C$ (blue) in the evaporator, the compressor takes in work $W_{\mathrm{in}}$ (gold), the refrigerant rejects heat $Q_H$ (red) in the condenser, and it returns through the expansion valve; numbers mark the four states.
+**The vapor-compression loop.** The refrigerant, shaded by phase from liquid (dark green) through liquid and vapor to vapor (light green), absorbs heat $Q_C$ (blue) in the evaporator, takes in work $W_{\mathrm{in}}$ (gold) in the compressor, rejects heat $Q_H$ (red) in the condenser, and returns through the expansion valve; numbers mark the four states.
 :::
 
 1. **Evaporator, 4 to 1.** A cold mixture of liquid and vapor at low pressure boils as it absorbs heat from the outdoor air or the ground, and leaves as saturated vapor. Eq. [](#eq-steady-flow) with no work gives $q_C = h_1 - h_4$.
@@ -179,7 +195,15 @@ The same calculation with the evaporating temperature 10 K below other heat sour
 | outdoor air at 0 °C | −10 °C | 5.78 | 3.64 | 8.80 | 0.41 |
 | outdoor air at −10 °C | −20 °C | 8.74 | 3.03 | 6.85 | 0.44 |
 
-The COP falls as the outdoor air gets colder, because the compressor must lift the refrigerant through a larger pressure ratio. The heat pump delivers the least heat per unit of work on the coldest days, when the building needs the most heat. The ground a few meters down stays near the annual mean air temperature all year. A ground-source heat pump has the highest COP of the three. Its second-law efficiency is the lowest, because the fixed 10 K differences in the heat exchangers are a larger fraction of its smaller temperature lift.
+The COP falls as the outdoor air gets colder, because the compressor must lift the refrigerant through a larger pressure ratio. The heat pump delivers the least heat per unit of work on the coldest days, when the building needs the most heat. The ground a few meters down stays near the annual mean air temperature all year. A ground-source heat pump, which circulates a fluid through a closed loop in boreholes or trenches in this ground ([](#fig-ground-source-loop)), has the highest COP of the three. Its second-law efficiency is the lowest, because the fixed 10 K differences in the heat exchangers are a larger fraction of its smaller temperature lift.
+
+:::{figure} ../../assets/schematics/ground-source-loop.svg
+:label: fig-ground-source-loop
+:alt: a ground-source heat pump with a closed loop in two vertical boreholes beneath a house
+:width: 100%
+
+**A ground-source heat pump.** A fluid (blue) circulating in a closed loop through vertical boreholes takes heat $Q_C$ (blue arrows) from the ground, and the heat pump uses work $W$ (gold) to deliver $Q_H$ (red) to the house.
+:::
 
 The COP also sets the fuel saved. If the electricity comes from a natural gas power plant that converts 50% of the fuel's heat of combustion into electricity, a heat pump with a COP of 3.64 delivers $0.50 \times 3.64 = 1.8$ J of heat per joule of fuel, against at most 1 J for a gas furnace. Both numbers are assumed for the comparison.
 

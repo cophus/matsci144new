@@ -17,7 +17,7 @@ of gas, where $n_{\mathrm{atm}}$ is the total amount of dry air. One ppm of CO2 
 
 ## Sources of CO2
 
-The concentration of CO2 in a gas stream depends on where the stream comes from. The table lists the streams used as examples throughout this module.
+The concentration of CO2 in a gas stream depends on where the stream comes from. The table lists the streams used as examples throughout this module, and [](#fig-co2-sources) draws each one at its source.
 
 | Gas stream | CO2 mole fraction |
 | --- | --- |
@@ -27,6 +27,14 @@ The concentration of CO2 in a gas stream depends on where the stream comes from.
 | CO2 ready for pipeline transport and storage | above 95% |
 
 The flue gas values come from the IPCC special report on carbon capture [@ipcc2005]. The [math review](../review/math-review.md#moles-mass-and-composition) shows where numbers like these come from: burning methane with exactly enough air gives 11.7% CO2 once the water is condensed, and a gas turbine runs with several times more air than that, which dilutes the CO2 to a few percent. Coal contains more carbon per unit of energy than natural gas and is burned with less excess air, which makes its flue gas more concentrated.
+
+:::{figure} ../../assets/schematics/co2-sources.svg
+:label: fig-co2-sources
+:alt: ambient air, a natural gas combined cycle plant, a coal-fired power plant, and a CO2 pipeline, each with a magnified circle of its gas and its CO2 mole fraction
+:width: 100%
+
+**Sources of CO2.** Four gas streams with their CO2 mole fractions; each circle magnifies the gas, with N2 and other gases in blue and CO2 in red and gray.
+:::
 
 ## Mole fraction and partial pressure
 
@@ -42,7 +50,7 @@ $$
 p_i = x_i P,
 $$ (eq-partial-pressure)
 
-and the partial pressures sum to the total pressure, $\sum_i p_i = P$ (Dalton's law). Equation [](#eq-partial-pressure) is derived from kinetic theory below. For CO2 in air at a total pressure of 1 atm = 101,325 Pa, the partial pressure is
+and the partial pressures sum to the total pressure, $\sum_i p_i = P$ (Dalton's law), as drawn in [](#fig-partial-pressure-box). Equation [](#eq-partial-pressure) is derived from kinetic theory below. For CO2 in air at a total pressure of 1 atm = 101,325 Pa, the partial pressure is
 
 $$
 \begin{aligned}
@@ -52,6 +60,14 @@ p_{\mathrm{CO_2}} &= (420 \times 10^{-6})(101{,}325\ \text{Pa}) \\
 $$
 
 while in coal flue gas at 13% and the same total pressure it is 13,200 Pa, about 300 times higher. The partial pressure measures how strongly a species pushes against a boundary that only it can cross, such as a membrane permeable to CO2 alone, and it sets the minimum work of separation on the [minimum work page](minimum-work.md).
+
+:::{figure} ../../assets/schematics/partial-pressure-box.svg
+:label: fig-partial-pressure-box
+:alt: a box of mixed N2 and CO2 at total pressure P beside the N2 alone at 0.75 P and the CO2 alone at 0.25 P, in the same volume and at the same temperature
+:width: 100%
+
+**Partial pressures.** A mixture with $x_{\mathrm{CO_2}} = 0.25$ at total pressure $P$ (left), and its N2 (blue) and CO2 (red and gray) each alone in the same volume at the same temperature, where each exerts its partial pressure.
+:::
 
 ## The ideal gas law
 

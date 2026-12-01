@@ -76,7 +76,15 @@ The diagram has the features found in many real binary systems. The **liquidus**
 
 Three phases in a binary system at fixed pressure leave $F = 2 - 3 + 1 = 0$ degrees of freedom. The eutectic is an invariant point, fixed in temperature and in the compositions of all three phases, like the triple point of a pure substance. A liquid of the eutectic composition freezes at a single temperature, directly into a fine mixture of $\alpha$ and $\beta$. It is the lowest-melting composition of the system. At 760 K and $x_B = 0.10$, the tie line runs from $\alpha$ at 0.029 to liquid at 0.221, and the lever rule gives a liquid fraction of $(0.10 - 0.029)/(0.221 - 0.029) = 0.37$.
 
-Lead and tin form a real eutectic system of this kind, with a eutectic at 183 °C and 61.9 wt% Sn, far below the melting points of pure lead, 327.5 °C, and pure tin, 231.9 °C, which made the eutectic composition the standard solder for electronics [@callister]. Batteries use eutectics too. Mixtures of salts melt at lower temperatures than the pure salts, and the molten-salt electrolytes of thermal batteries and liquid metal batteries are eutectic mixtures, such as LiCl and KCl.
+Lead and tin form a real eutectic system of this kind, with a eutectic at 183 °C and 61.9 wt% Sn, far below the melting points of pure lead, 327.5 °C, and pure tin, 231.9 °C, which made the eutectic composition the standard solder for electronics [@callister]. An alloy of the eutectic composition freezes into colonies of thin alternating layers, or lamellae, of the two solids, and an alloy richer in lead first grows grains of the lead-rich solid, which end up embedded in the lamellar eutectic ([](#fig-eutectic-microstructure)) [@callister]. Batteries use eutectics too. Mixtures of salts melt at lower temperatures than the pure salts, and the molten-salt electrolytes of thermal batteries and liquid metal batteries are eutectic mixtures, such as LiCl and KCl.
+
+:::{figure} ../../assets/schematics/eutectic-microstructure.svg
+:label: fig-eutectic-microstructure
+:alt: two circular micrographs of Pb-Sn alloys, one fully lamellar and one with primary lead-rich grains in a lamellar matrix
+:width: 85%
+
+**Microstructures of Pb-Sn alloys cooled through the eutectic.** Colonies of alternating lamellae at the eutectic composition (a), and primary Pb-rich grains in a lamellar eutectic matrix away from it (b); the Pb-rich solid is dark gray and the Sn-rich solid light gray.
+:::
 
 % TODO: S2 widget common-tangent.js also shows the T-X diagram with its
 % binodal, spinodal, and T_c; if Colin wants it on this page as well as on

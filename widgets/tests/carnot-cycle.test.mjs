@@ -12,9 +12,10 @@ for (const gamma of [5 / 3, 7 / 5]) {
   for (const [TH, TC, r] of [[600, 300, 2.5], [900, 250, 4], [400, 350, 1.2]]) {
     const c = cycle({ TH, TC, r, gamma });
     const tag = `TH=${TH} TC=${TC} r=${r} g=${gamma.toFixed(3)}`;
-    // 1. reversible cycle reaches the Carnot efficiency, and W = QH + QC
+    // 1. reversible cycle reaches the Carnot efficiency, and W = QH - QC
     close(c.eta, 1 - TC / TH, 1e-12, `Carnot efficiency ${tag}`);
-    close(c.W, c.QH + c.QC, 1e-9, `first law ${tag}`);
+    close(c.W, c.QH - c.QC, 1e-9, `first law ${tag}`);
+    assert.ok(c.QC > 0 && c.QC < c.QH, `QC is a positive magnitude below QH ${tag}`);
     close(c.QH, R * TH * Math.log(r), 1e-9, `QH ${tag}`);
     close(c.Sgen, 0, 1e-12, `no entropy generated ${tag}`);
     // 2. adiabats: P V^gamma constant on steps 2 and 4, and the cycle closes
@@ -37,7 +38,7 @@ for (const gamma of [5 / 3, 7 / 5]) {
       p0 = p1;
     }
     close(area, c.W, 2e-4 * c.W, `P-V area ${tag}`);
-    // and the enclosed T-S area equals the net heat QH + QC
+    // and the enclosed T-S area equals the net heat QH - QC
     let tsArea = 0;
     p0 = pathPoint(c, 0);
     for (let j = 1; j <= N; j++) {
@@ -45,7 +46,7 @@ for (const gamma of [5 / 3, 7 / 5]) {
       tsArea += 0.5 * (p0.T + p1.T) * (p1.S - p0.S);
       p0 = p1;
     }
-    close(tsArea, c.QH + c.QC, 2e-4 * c.W, `T-S area ${tag}`);
+    close(tsArea, c.QH - c.QC, 2e-4 * c.W, `T-S area ${tag}`);
   }
 }
 

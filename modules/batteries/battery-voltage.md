@@ -4,14 +4,14 @@ The voltage of a lithium-ion cell is set by how much more stable lithium is in o
 
 ## The lithium-ion cell
 
-[](#fig-li-ion-cell) shows a lithium-ion cell during discharge. The negative electrode is usually graphite, which holds lithium between its carbon layers. The positive electrode is a compound that can take up lithium into its crystal structure, here iron phosphate, which becomes LiFePO4. Between them is an electrolyte, a lithium salt dissolved in an organic solvent, soaked into a porous polymer separator. The electrolyte conducts Li$^+$ ions but not electrons.
+[](#fig-li-ion-cell) shows a lithium-ion cell during discharge. The negative electrode is usually graphite, which holds lithium between its carbon layers. The positive electrode is a compound that can take up lithium into its crystal structure, here iron phosphate, which becomes LiFePO4. Between them is an electrolyte, a lithium salt dissolved in an organic solvent, soaked into a porous polymer separator. The electrolyte conducts Li$^+$ ions but not electrons. Each electrode is a layer of particles on a metal foil current collector, copper for the graphite and aluminum for the positive electrode, and the LiFePO4 particles are mixed with carbon because LiFePO4 itself conducts electrons poorly.
 
-:::{figure} ../../assets/figures/li-ion-cell.svg
+:::{figure} ../../assets/schematics/li-ion-cell-particles.svg
 :label: fig-li-ion-cell
-:alt: lithium-ion cell with a graphite negative electrode, electrolyte, and a phosphate positive electrode during discharge
-:width: 75%
+:alt: lithium-ion cell during discharge with graphite particles on a copper collector, electrolyte, separator, and LiFePO4 particles with carbon additive on an aluminum collector, with insets of the two crystal structures
+:width: 100%
 
-**A lithium-ion cell during discharge.** Li$^+$ ions (red) leave the graphite negative electrode, where lithium (red dots) sits between carbon layers, cross the electrolyte, and enter the host framework of the positive electrode (blue); electrons (gold) take the external path through the load.
+**A lithium-ion cell during discharge.** Li$^+$ ions (red) leave the graphite particles (gray), cross the electrolyte (cream) and the separator, and enter the LiFePO4 particles (blue), while electrons (gold) pass through the load; the insets show lithium between the carbon layers and in the channels of the phosphate framework.
 :::
 
 During discharge, lithium leaves the graphite as Li$^+$ and an electron, and the electron reaches the positive electrode through the external circuit while the ion crosses the electrolyte:
@@ -48,7 +48,15 @@ $$
 \mathsf{V} = \frac{\mu_{\mathrm{Li}}^{-} - \mu_{\mathrm{Li}}^{+}}{F} .
 $$ (eq-battery-ocv)
 
-The cell voltage is the drop in the chemical potential of lithium from the negative electrode to the positive electrode, per unit of charge. It is Eq. [](#eq-ocv) for the reaction $\mathrm{Li}(-) \rightarrow \mathrm{Li}(+)$, with $\Delta_r G = \mu_{\mathrm{Li}}^{+} - \mu_{\mathrm{Li}}^{-}$ and $n_e = 1$. A positive voltage requires lithium to be more stable in the positive electrode than in the negative one. On discharge, lithium moves down this drop in chemical potential, and the external circuit collects the difference as work.
+The cell voltage is the drop in the chemical potential of lithium from the negative electrode to the positive electrode, per unit of charge ([](#fig-li-potential-levels)). It is Eq. [](#eq-ocv) for the reaction $\mathrm{Li}(-) \rightarrow \mathrm{Li}(+)$, with $\Delta_r G = \mu_{\mathrm{Li}}^{+} - \mu_{\mathrm{Li}}^{-}$ and $n_e = 1$. A positive voltage requires lithium to be more stable in the positive electrode than in the negative one. On discharge, lithium moves down this drop in chemical potential, and the external circuit collects the difference as work.
+
+:::{figure} ../../assets/schematics/li-potential-levels.svg
+:label: fig-li-potential-levels
+:alt: chemical potential levels of lithium in lithium metal, LiC6, and LiFePO4, with lithium falling from LiC6 to LiFePO4 on discharge
+:width: 85%
+
+**Chemical potential of lithium in three electrodes.** Lithium is less stable in LiC6 than in LiFePO4, and on discharge it falls (red arrow) from the negative to the positive electrode; the right axis gives each electrode's potential against lithium metal.
+:::
 
 ## Potentials against lithium metal
 
@@ -98,9 +106,17 @@ The [fuel cell voltage page](../fuel-cells/fuel-cell-voltage.md#temperature-depe
 
 ## Negative electrodes
 
-The chemical potential of lithium is highest in lithium metal, which makes it the negative electrode with the highest cell voltage and, at 3861 mAh/g, the highest capacity. Lithium metal is difficult to recharge: it tends to plate back as needle-like dendrites that can short the cell, and its fresh surface reacts with the electrolyte. Graphite holds lithium between its carbon layers up to LiC6, at a potential only about 0.1 V above lithium metal, and it changes volume by only about 10% as it fills [@doi.org/10.1007/978-0-387-76424-5]. Its voltage falls in a series of steps as lithium fills the layers in stages, each step a two-phase region of the kind treated on the [two-phase electrodes page](two-phase.md).
+The chemical potential of lithium is highest in lithium metal, which makes it the negative electrode with the highest cell voltage and, at 3861 mAh/g, the highest capacity. Lithium metal is difficult to recharge: it tends to plate back as needle-like dendrites that can short the cell, and its fresh surface reacts with the electrolyte. Graphite holds lithium between its carbon layers up to LiC6, at a potential only about 0.1 V above lithium metal, and it changes volume by only about 10% as it fills [@doi.org/10.1007/978-0-387-76424-5]. Its voltage falls in a series of steps as lithium fills the layers in stages ([](#fig-graphite-staging)), each step a two-phase region of the kind treated on the [two-phase electrodes page](two-phase.md).
 
 At potentials this close to lithium metal, the organic electrolyte is not stable. On the first charge it is reduced at the graphite surface and forms a thin layer called the **solid electrolyte interphase** (SEI), which conducts lithium ions but blocks electrons and stops further reaction. Forming the SEI consumes some of the lithium in the cell. Silicon holds almost ten times more lithium per gram than graphite, but it expands to several times its original volume as it alloys with lithium [@doi.org/10.1007/978-0-387-76424-5], which cracks the particles and their SEI. Lithium titanate sits at 1.55 V, where the electrolyte is stable and no SEI forms, at the cost of a cell voltage about 1.45 V lower than with graphite.
+
+:::{figure} ../../assets/schematics/graphite-staging.svg
+:label: fig-graphite-staging
+:alt: graphite layers filling with lithium from stage 4 to stage 1, LiC6, beside a graphite particle coated with the SEI
+:width: 100%
+
+**Staging of lithium in graphite.** Lithium (red) fills the gaps between carbon layers (gray) in stages on charging, from every fourth gap (stage 4) to every gap (stage 1, LiC6), and the SEI (tan) coats the particle surface from the first charge.
+:::
 
 % TODO (Colin): check the electrode potential table, the LiI and Li2O formation
 % free energies, the graphite volume change, and the history in the first section.

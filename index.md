@@ -31,8 +31,8 @@ Department of Materials Science and Engineering
 Every energy technology operates within limits set by thermodynamics. Separating CO2 from air requires a minimum amount of work, a fuel cell cannot deliver more electrical work than the Gibbs free energy of its reaction, a geothermal power plant cannot exceed the Carnot efficiency of its reservoir temperatures, and the voltage of a battery is set by the chemical potential of lithium in its two electrodes. This course develops the thermodynamics needed to calculate these limits, and uses them to evaluate green energy technologies.
 :::
 
-% TODO: hero widget from S2 (widgets/hero.js, animated tiles linking to the
-% four modules). Embed as :::{anywidget} ./widgets/hero.js once it ships.
+:::{anywidget} ./widgets/hero.js
+:::
 
 ## Course content
 

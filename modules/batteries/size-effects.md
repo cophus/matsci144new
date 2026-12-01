@@ -12,7 +12,7 @@ $$ (eq-surface-energy)
 
 where $\mathcal{A}$ is the surface area, following the notation of the [conventions page](../../conventions.md). Its units are J/m$^2$, equivalent to N/m. For a liquid it equals the surface tension. The same definition applies to the interface between two solid phases, with an interfacial energy that is usually smaller than the surface energy of either solid.
 
-A count of broken bonds estimates $\gamma$ for a solid. In copper, a face-centered cubic metal, each atom has $z = 12$ nearest neighbors. Subliming one mole of copper breaks all of its bonds. Each bond is shared by two atoms, which makes the energy per bond $2\Delta H_{\mathrm{sub}}/(zN_A)$, where $\Delta H_{\mathrm{sub}} = 337.4$ kJ/mol is the enthalpy of sublimation [@doi.org/10.18434/T4D303]. An atom on a close-packed (111) surface has lost 3 of its 12 neighbors. Cleaving the crystal breaks these bonds and creates two surfaces, and each surface atom carries half of each broken bond, an energy of
+A count of broken bonds estimates $\gamma$ for a solid. In copper, a face-centered cubic metal, each atom has $z = 12$ nearest neighbors. Subliming one mole of copper breaks all of its bonds. Each bond is shared by two atoms, which makes the energy per bond $2\Delta H_{\mathrm{sub}}/(zN_A)$, where $\Delta H_{\mathrm{sub}} = 337.4$ kJ/mol is the enthalpy of sublimation [@doi.org/10.18434/T4D303]. An atom on a close-packed (111) surface has lost 3 of its 12 neighbors ([](#fig-surface-bonds)). Cleaving the crystal breaks these bonds and creates two surfaces, and each surface atom carries half of each broken bond, an energy of
 
 $$
 \begin{aligned}
@@ -23,15 +23,31 @@ $$
 
 The (111) surface of an fcc crystal with lattice parameter $a = 0.3615$ nm has $4/(\sqrt{3}a^2) = 1.77 \times 10^{19}$ atoms per m$^2$, and the estimate is $\gamma = (1.40 \times 10^{-19})(1.77 \times 10^{19}) = 2.5$ J/m$^2$. Measured surface energies of solid copper are about 1.8 J/m$^2$ [@tyson1977]: the estimate has the right size and overshoots, because the atoms that remain at a surface relax and strengthen their remaining bonds. Liquids have weaker cohesion and lower surface energies. Water at 25 °C has $\gamma = 0.0720$ J/m$^2$ [@lemmonfluid].
 
+:::{figure} ../../assets/schematics/surface-bonds.svg
+:label: fig-surface-bonds
+:alt: an atom in an fcc crystal with its 12 neighbors, and an atom on a (111) surface missing the 3 neighbors above it
+:width: 85%
+
+**Broken bonds at a surface.** An interior atom (gold) of an fcc crystal has 6 neighbors in its own (111) plane (copper), 3 in the plane below (dark brown), and 3 in the plane above (light brown) (a); an atom on a (111) surface has lost the 3 above (red dashed) (b).
+:::
+
 ## The Laplace pressure
 
-Surface energy makes the pressure inside a small droplet or particle higher than outside. Consider a spherical droplet of radius $r$. If it grows reversibly by $\dd r$, the pressure difference $\Delta P$ across its surface does work $\Delta P\,\dd V = \Delta P(4\pi r^2\,\dd r)$, which must equal the work needed to create the new surface, $\gamma\,\dd\mathcal{A} = \gamma(8\pi r\,\dd r)$. Setting the two equal gives the **Laplace pressure**,
+Surface energy makes the pressure inside a small droplet or particle higher than outside. Consider a spherical droplet of radius $r$ ([](#fig-laplace-droplet)a). If it grows reversibly by $\dd r$, the pressure difference $\Delta P$ across its surface does work $\Delta P\,\dd V = \Delta P(4\pi r^2\,\dd r)$, which must equal the work needed to create the new surface, $\gamma\,\dd\mathcal{A} = \gamma(8\pi r\,\dd r)$. Setting the two equal gives the **Laplace pressure**,
 
 $$
 \Delta P = \frac{2\gamma}{r} .
 $$ (eq-laplace)
 
 A water droplet 1 μm in radius has an internal pressure $2(0.0720)/(10^{-6}) = 1.44 \times 10^5$ Pa, or 1.44 bar, above its surroundings. At 10 nm the excess is 144 bar.
+
+:::{figure} ../../assets/schematics/laplace-droplet.svg
+:label: fig-laplace-droplet
+:alt: a droplet squeezed by its surface energy, and a small and a large droplet with their surrounding vapor
+:width: 100%
+
+**Pressure and vapor pressure of droplets.** Surface energy $\gamma$ squeezes a droplet (blue) of radius $r$ and raises its internal pressure by $2\gamma/r$ (a), and a small droplet holds a higher vapor pressure around it than a large one (b).
+:::
 
 ## The Kelvin equation
 
@@ -51,7 +67,7 @@ $$
 \end{aligned}
 $$
 
-The droplet needs air 11% above saturation to keep from evaporating. [](#fig-kelvin-nucleation)a shows the ratio against the radius. Small droplets evaporate in air that is exactly saturated over a flat surface, which is why clouds form on dust and salt particles rather than from droplets that grow out of pure vapor.
+The droplet needs air 11% above saturation to keep from evaporating ([](#fig-laplace-droplet)b). [](#fig-kelvin-nucleation)a shows the ratio against the radius. Small droplets evaporate in air that is exactly saturated over a flat surface, which is why clouds form on dust and salt particles rather than from droplets that grow out of pure vapor.
 
 :::{figure} ../../assets/figures/kelvin-nucleation.svg
 :label: fig-kelvin-nucleation
@@ -89,11 +105,19 @@ For LiFePO4, with a molar volume of 43.9 cm$^3$/mol, and an assumed $\gamma = 0.
 
 ## Nucleation
 
-A new phase must start somewhere. In a two-phase electrode at the start of a plateau, or in any material that is cooled into a two-phase region, the new phase begins as a small cluster, a **nucleus**, which carries the surface energy of its interface. Let the new phase lower the free energy by $\Delta g_v$ per unit volume, and let its interface with the parent phase have energy $\gamma$. The free energy of forming a spherical nucleus of radius $r$ is
+A new phase must start somewhere. In a two-phase electrode at the start of a plateau, or in any material that is cooled into a two-phase region, the new phase begins as a small cluster, a **nucleus**, which carries the surface energy of its interface. Let the new phase lower the free energy by $\Delta g_v$ per unit volume, and let its interface with the parent phase have energy $\gamma$. The free energy of forming a spherical nucleus of radius $r$ ([](#fig-nucleus)) is
 
 $$
 \Delta G(r) = -\frac{4}{3}\pi r^3\,\Delta g_v + 4\pi r^2\gamma .
 $$ (eq-nucleation)
+
+:::{figure} ../../assets/schematics/nucleus.svg
+:label: fig-nucleus
+:alt: a spherical cluster of a new phase inside the parent phase, bounded by its interface
+:width: 75%
+
+**A nucleus of a new phase.** A spherical cluster of the new phase (gold) of radius $r$ inside the parent phase (blue), bounded by an interface of energy $\gamma$ (gold circle).
+:::
 
 The surface term dominates at small $r$, where the free energy first rises. It reaches a maximum where $\dd\Delta G/\dd r = -4\pi r^2\Delta g_v + 8\pi r\gamma = 0$, at the **critical radius**
 
@@ -128,7 +152,15 @@ and a barrier $\Delta G^* = 16\pi(0.1)^3/[3(2.20 \times 10^7)^2] = 3.47 \times 1
 
 ## Ostwald ripening
 
-The Gibbs-Thomson relation also drives particles to coarsen. In a collection of particles of different sizes that can exchange atoms through a surrounding medium, the small particles have a higher chemical potential than the large ones, by Eq. [](#eq-gibbs-thomson). Atoms therefore dissolve from the small particles, diffuse through the medium, and deposit on the large ones. The small particles shrink and vanish, the large ones grow, and the total interfacial area and its energy fall. This process is **Ostwald ripening**. The platinum nanoparticle catalysts of the PEM fuel cells in [module 2](../fuel-cells/fuel-cells.md#fuel-cell-structure) lose surface area this way over their lifetime: platinum dissolves from the smallest particles and redeposits on larger ones. The thermodynamics fixes the direction of ripening. Its rate depends on diffusion through the medium. For diffusion-limited ripening, the cube of the mean particle radius grows in proportion to time [@doi.org/10.1201/9781439883570, chaps. 4 and 5].
+The Gibbs-Thomson relation also drives particles to coarsen. In a collection of particles of different sizes that can exchange atoms through a surrounding medium, the small particles have a higher chemical potential than the large ones, by Eq. [](#eq-gibbs-thomson). Atoms therefore dissolve from the small particles, diffuse through the medium, and deposit on the large ones. The small particles shrink and vanish, the large ones grow, and the total interfacial area and its energy fall. This process is **Ostwald ripening** ([](#fig-ostwald-ripening)). The platinum nanoparticle catalysts of the PEM fuel cells in [module 2](../fuel-cells/fuel-cells.md#fuel-cell-structure) lose surface area this way over their lifetime: platinum dissolves from the smallest particles and redeposits on larger ones. The thermodynamics fixes the direction of ripening. Its rate depends on diffusion through the medium. For diffusion-limited ripening, the cube of the mean particle radius grows in proportion to time [@doi.org/10.1201/9781439883570, chaps. 4 and 5].
+
+:::{figure} ../../assets/schematics/ostwald-ripening.svg
+:label: fig-ostwald-ripening
+:alt: small particles dissolving and large particles growing, with atoms diffusing between them, and later fewer larger particles
+:width: 100%
+
+**Ostwald ripening.** Small particles (gold) dissolve and their atoms diffuse through the matrix (dashed arrows) to the large ones, which leaves fewer, larger particles with less total interface.
+:::
 
 % TODO (Colin): check Tyson and Miller 1977, Buffat and Borel 1976, and Meethong 2007 and the values taken from them,
 % the effective interfacial energies assumed for LiFePO4 (0.5 and 0.1 J/m2),

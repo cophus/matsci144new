@@ -3,8 +3,10 @@
 // mixing entropy of three streams (source, CO2 product, lean exhaust) at
 // constant temperature and total pressure. Sliders: CO2 fraction of the
 // source (log scale), capture fraction, product purity, and temperature.
-// Sign convention: W is work done BY the gas (Delta U = Q - W), so a
-// separation has W_min < 0 and the plot shows the work input -W_min.
+// Sign convention, as on the reader's conventions page: the minimum work
+// W_min = Delta G of a separation is quoted as a work input, W_in = -W with W
+// the work done by the gas, so W_min > 0. The real process takes
+// W_in = W_min / eta_II.
 // Static widget (redraws on input). Drag along the plot to move the source.
 //
 //   :::{anywidget} ../../widgets/min-work.js
@@ -24,10 +26,10 @@ function g(x) {
 
 // One mole of source gas with CO2 mole fraction xF is split into a product
 // holding a fraction f of the CO2 at purity yP, and a lean stream holding
-// the rest. Returns flows per mole of source, and the minimum work
-//   W_min = -T dS = R T [ g(xF) - nP g(yP) - nD g(xD) ]   (J per mol source)
-// which is negative (work done on the gas). perCO2 is W_min per mole of CO2
-// captured. Returns null when yP < xF (the product would be leaner than
+// the rest. Returns flows per mole of source, and the minimum work input
+//   W_min = Delta G = -T Delta S = R T [ nP g(yP) + nD g(xD) - g(xF) ]
+// in J per mole of source, which is positive. perCO2 is W_min per mole of
+// CO2 captured. Returns null when yP < xF (the product would be leaner than
 // the source).
 function separation(xF, f, yP, T) {
   if (!(xF > 0 && xF < 1) || !(f > 0 && f <= 1) || !(yP > 0 && yP <= 1)) return null;
@@ -36,8 +38,8 @@ function separation(xF, f, yP, T) {
   const nP = nCO2 / yP;              // mol product
   const nD = 1 - nP;                 // mol lean stream
   const xD = nD > 0 ? (1 - f) * xF / nD : 0;
-  const W = R * T * (g(xF) - nP * g(yP) - nD * g(xD));
-  return { nCO2, nP, nD, xD, W, perCO2: W / nCO2 };
+  const Wmin = R * T * (nP * g(yP) + nD * g(xD) - g(xF));
+  return { nCO2, nP, nD, xD, Wmin, perCO2: Wmin / nCO2 };
 }
 
 // CO2 mole fractions of each source, from the table on the reader's CO2
@@ -117,10 +119,10 @@ function render({ model, el }) {
     <div class="w-box">
       minimum work W<sub>min</sub> <b class="w-w w-big"></b><br>
       per tonne of CO₂ <b class="w-wk"></b><br>
-      actual work W<sub>min</sub>/η<sub>II</sub> <b class="w-wa"></b><br>
+      work input W<sub>in</sub> = W<sub>min</sub>/η<sub>II</sub> <b class="w-wa"></b><br>
       CO₂ left in the lean stream <b class="w-xd"></b>
     </div>
-    <div class="w-note">W is work done by the gas, so W<sub>min</sub> &lt; 0 means work done on the gas.</div>
+    <div class="w-note">W<sub>min</sub> = ΔG is quoted as a work input, so it is positive.</div>
   </div>
 </div>
 <canvas class="w-flow" height="112"></canvas>`;
@@ -203,7 +205,7 @@ function render({ model, el }) {
     let first = true;
     for (let lx = LX0; lx <= -0.0005; lx += 0.01) {
       const r = separation(Math.pow(10, lx), 1, 1, T);
-      const yy = Y(Math.min(YMAX, -r.perCO2 / 1000));
+      const yy = Y(Math.min(YMAX, r.perCO2 / 1000));
       first ? q.moveTo(X(lx), yy) : q.lineTo(X(lx), yy); first = false;
     }
     q.lineTo(X(0), Y(0));
@@ -215,7 +217,7 @@ function render({ model, el }) {
     for (let lx = LX0; lx < lyP; lx += 0.01) {
       const r = separation(Math.pow(10, lx), f, yP, T);
       if (!r) break;
-      const yy = Y(Math.min(YMAX, -r.perCO2 / 1000));
+      const yy = Y(Math.min(YMAX, r.perCO2 / 1000));
       first ? q.moveTo(X(lx), yy) : q.lineTo(X(lx), yy); first = false;
     }
     if (!first) q.lineTo(X(lyP), Y(0));
@@ -227,7 +229,7 @@ function render({ model, el }) {
       for (let lx = LX0; lx < lyP; lx += 0.01) {
         const r = separation(Math.pow(10, lx), f, yP, T);
         if (!r) break;
-        const yy = Y(Math.min(YMAX, -r.perCO2 / 1000 / eta));
+        const yy = Y(Math.min(YMAX, r.perCO2 / 1000 / eta));
         first ? q.moveTo(X(lx), yy) : q.lineTo(X(lx), yy); first = false;
       }
       if (!first) q.lineTo(X(lyP), Y(0));
@@ -257,11 +259,11 @@ function render({ model, el }) {
     q.fillText("CO₂ mole fraction in the source", mL + (w - mL - mR) / 2, h - 7);
     q.textAlign = "right";
     for (let v = 0; v <= YMAX; v += yStep) q.fillText(String(v), mL - 6, Y(v) + 4);
-    // rotated y label: "work input -W (kJ/mol CO2)"
+    // rotated y label
     q.save();
     q.translate(13, mT + (h - mT - mB) / 2); q.rotate(-Math.PI / 2);
     q.textAlign = "left";
-    const parts = [["work input −W (kJ/mol CO₂)", 12, 0]];
+    const parts = [["work input (kJ per mol CO₂)", 12, 0]];
     let tw = 0;
     for (const [s, fs] of parts) { q.font = fs + "px system-ui"; tw += q.measureText(s).width; }
     let tx = -tw / 2;
@@ -275,17 +277,16 @@ function render({ model, el }) {
     // marker and readouts
     const r = separation(xF, f, yP, T);
     if (r) {
-      const v = -r.perCO2 / 1000;
+      const v = r.perCO2 / 1000;
       q.fillStyle = acc;
       if (eta < 1) {
         q.strokeStyle = acc; q.lineWidth = 2;
         q.beginPath(); q.arc(X(st.lx), Y(Math.min(YMAX, v / eta)), 5, 0, 6.3); q.stroke();
       }
       q.beginPath(); q.arc(X(st.lx), Y(Math.min(YMAX, v)), 6, 0, 6.3); q.fill();
-      root.querySelector(".w-w").textContent = (r.perCO2 / 1000).toFixed(1).replace("-", "−") + " kJ/mol CO₂";
-      const neg = v => v.replace("-", "−");
-      root.querySelector(".w-wk").textContent = neg((r.perCO2 / M_CO2 / 1e6).toFixed(3)) + " GJ";
-      root.querySelector(".w-wa").textContent = neg((r.perCO2 / 1000 / eta).toFixed(1)) + " kJ/mol, " + neg((r.perCO2 / M_CO2 / 1e6 / eta).toFixed(2)) + " GJ/t";
+      root.querySelector(".w-w").textContent = (r.perCO2 / 1000).toFixed(1) + " kJ/mol CO₂";
+      root.querySelector(".w-wk").textContent = (r.perCO2 / M_CO2 / 1e6).toFixed(3) + " GJ";
+      root.querySelector(".w-wa").textContent = (r.perCO2 / 1000 / eta).toFixed(1) + " kJ/mol, " + (r.perCO2 / M_CO2 / 1e6 / eta).toFixed(2) + " GJ/t";
       root.querySelector(".w-xd").textContent = fmtFrac(r.xD);
     } else {
       root.querySelector(".w-w").textContent = "no separation";
@@ -356,7 +357,7 @@ function render({ model, el }) {
     p.fillStyle = fg; p.textAlign = "center";
     p.fillText("separator", sepX + sepW / 2, sepY + 21);
     p.fillStyle = acc;
-    p.fillText(r ? (-r.perCO2 / 1000 / eta).toFixed(1) + " kJ in" : "–", sepX + sepW / 2, sepY + 38);
+    p.fillText(r ? (r.perCO2 / 1000 / eta).toFixed(1) + " kJ in" : "–", sepX + sepW / 2, sepY + 38);
     p.textAlign = "left";
     arrow(sx + bw, sepY + sepH / 2, sepX - 2, sepY + sepH / 2);
     if (r) {

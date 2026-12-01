@@ -93,7 +93,7 @@ At 1000 K the hydrogen line sits at $-394.8$ kJ/mol and the NiO line at $-290.5$
 
 ## Hydrogen reduction of iron ore
 
-A blast furnace reduces iron ore with carbon monoxide made by burning coke, through the overall reaction $\mathrm{Fe_2O_3} + 3\mathrm{CO} \rightarrow 2\mathrm{Fe} + 3\mathrm{CO_2}$, so every tonne of iron carries the CO2 from its reductant. **Direct reduction** with hydrogen instead produces water:
+A blast furnace ([](#fig-blast-furnace-vs-shaft), left) reduces iron ore with carbon monoxide made by burning coke, through the overall reaction $\mathrm{Fe_2O_3} + 3\mathrm{CO} \rightarrow 2\mathrm{Fe} + 3\mathrm{CO_2}$, so every tonne of iron carries the CO2 from its reductant. **Direct reduction** with hydrogen instead produces water:
 
 $$
 \mathrm{Fe_2O_3} + 3\mathrm{H_2} \rightarrow 2\mathrm{Fe} + 3\mathrm{H_2O(g)} .
@@ -101,7 +101,15 @@ $$
 
 From the data tables, this reaction has $\Delta_r H^\circ = 3(-241.83) - (-824.2) = +98.7$ kJ/mol and $\Delta_r S^\circ = 2(27.28) + 3(188.84) - 87.40 - 3(130.68) = +141.6$ J/(mol K). It is endothermic, unlike the CO route, for which the same sums give $\Delta_r H^\circ = -24.7$ kJ/mol. Hydrogen reduction therefore has to be supplied with heat. It is driven by its entropy: $\Delta_r G^\circ$ falls below zero above $98{,}700/141.6 = 697$ K.
 
-The overall reaction hides the hardest step. Iron ore is reduced in stages, from hematite (Fe2O3) to magnetite (Fe3O4) to wüstite (FeO) to iron. The last stage, $\mathrm{FeO} + \mathrm{H_2} \rightleftharpoons \mathrm{Fe} + \mathrm{H_2O}$, has the smallest driving force. Its equilibrium constant is $K = p_{\mathrm{H_2O}}/p_{\mathrm{H_2}}$, and the minimum hydrogen fraction of the gas is $1/(1 + K)$. [](#fig-iron-reduction) shows this fraction against temperature for hydrogen and for carbon monoxide. With $\Delta_r H^\circ = +30.2$ kJ/mol and $\Delta_r S^\circ = +24.7$ J/(mol K), the hydrogen step needs at least 77% H2 at 873 K, 60% at 1073 K, and 47% at 1273 K. The CO step, $\mathrm{FeO} + \mathrm{CO} \rightleftharpoons \mathrm{Fe} + \mathrm{CO_2}$, is mildly exothermic, and its requirement grows with temperature instead, from 64% CO at 873 K to 74% at 1273 K. In this approximation the two curves cross at 979 K, the temperature at which the H2O and CO2 lines from CO meet on the Ellingham diagram. Above it, hydrogen is the more effective reducing gas.
+:::{figure} ../../assets/schematics/blast-furnace-vs-shaft.svg
+:label: fig-blast-furnace-vs-shaft
+:alt: a blast furnace charged with iron ore and coke beside a hydrogen direct reduction shaft fed by an electrolyzer, with a condenser and recycle compressor on its top gas
+:width: 100%
+
+**A blast furnace and a hydrogen direct reduction shaft.** Hot air (red) burns coke at the tuyeres to make the CO that reduces the ore (left); in the shaft, hot H2 (red) from an electrolyzer driven by work $W$ (gold) reduces the pellets, and water (blue) is condensed from the top gas before the unused H2 is recycled (right).
+:::
+
+The overall reaction hides the hardest step. Iron ore is reduced in stages, from hematite (Fe2O3) to magnetite (Fe3O4) to wüstite (FeO) to iron, and in a pellet the stages form shells that move inward ([](#fig-pellet-reduction)). The last stage, $\mathrm{FeO} + \mathrm{H_2} \rightleftharpoons \mathrm{Fe} + \mathrm{H_2O}$, has the smallest driving force. Its equilibrium constant is $K = p_{\mathrm{H_2O}}/p_{\mathrm{H_2}}$, and the minimum hydrogen fraction of the gas is $1/(1 + K)$. [](#fig-iron-reduction) shows this fraction against temperature for hydrogen and for carbon monoxide. With $\Delta_r H^\circ = +30.2$ kJ/mol and $\Delta_r S^\circ = +24.7$ J/(mol K), the hydrogen step needs at least 77% H2 at 873 K, 60% at 1073 K, and 47% at 1273 K. The CO step, $\mathrm{FeO} + \mathrm{CO} \rightleftharpoons \mathrm{Fe} + \mathrm{CO_2}$, is mildly exothermic, and its requirement grows with temperature instead, from 64% CO at 873 K to 74% at 1273 K. In this approximation the two curves cross at 979 K, the temperature at which the H2O and CO2 lines from CO meet on the Ellingham diagram. Above it, hydrogen is the more effective reducing gas.
 
 :::{figure} ../../assets/figures/iron-reduction.svg
 :label: fig-iron-reduction
@@ -111,7 +119,7 @@ The overall reaction hides the hardest step. Iron ore is reduced in stages, from
 **Gas composition needed to reduce wüstite to iron**: the minimum H$_2$ fraction in an H$_2$-H$_2$O gas (blue) and the minimum CO fraction in a CO-CO$_2$ gas (red), from constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$; above each curve FeO is reduced, below it iron oxidizes.
 :::
 
-Because most of the hydrogen fed to the last stage leaves unreacted, a direct reduction furnace circulates far more hydrogen than the stoichiometry requires, condensing the water out of the exhaust gas and recycling the rest. The stoichiometric amount is 3 mol of H2 per 2 mol of Fe, or
+Because most of the hydrogen fed to the last stage leaves unreacted, a direct reduction furnace circulates far more hydrogen than the stoichiometry requires, condensing the water out of the exhaust gas and recycling the rest ([](#fig-blast-furnace-vs-shaft), right). The stoichiometric amount is 3 mol of H2 per 2 mol of Fe, or
 
 $$
 \begin{aligned}
@@ -123,6 +131,14 @@ $$
 which is 54.1 kg of hydrogen per tonne of iron. Making that hydrogen by electrolysis takes at least the Gibbs free energy of water splitting, 32.7 kWh per kg of hydrogen at 298 K, as shown on the [fuel cell voltage page](fuel-cell-voltage.md#electrolysis), and the minimum electrical work is therefore $54.1 \times 32.7 = 1770$ kWh, or 1.77 MWh, per tonne of iron, before counting the heat for the endothermic reduction and the losses of real electrolyzers.
 
 This analysis has three limits. Wüstite is nonstoichiometric, close to Fe$_{0.95}$O, and is stable only above about 570 °C; below that temperature magnetite reduces directly to iron. The constant-$\Delta_r H^\circ$ approximation shifts the crossing of nearly parallel lines, such as the H2O and CO2 lines, by tens of kelvin or more, and crossing temperatures should be taken from tabulated $\Delta_f G^\circ(T)$ data for design work. Finally, thermodynamics sets the gas composition at which reduction can occur. The rate of reduction is set by diffusion of gas through the porous iron product, which the [kinetics appendix](../../appendix/kinetics.md#diffusion-limited-growth) treats.
+
+:::{figure} ../../assets/schematics/pellet-reduction.svg
+:label: fig-pellet-reduction
+:alt: a cut iron ore pellet with shells of porous iron, wustite, and magnetite around a hematite core
+:width: 75%
+
+**A partly reduced iron ore pellet.** H2 (white) diffuses in through the porous iron shell and H2O (blue) diffuses out, while the FeO and Fe3O4 shells move inward around the Fe2O3 core.
+:::
 
 % TODO (Colin): verify Ellingham 1944, the 570 C wustite stability limit, and the
 % 1363 K boiling point of Mg.

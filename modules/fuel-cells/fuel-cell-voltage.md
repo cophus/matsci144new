@@ -4,7 +4,15 @@ The [fuel cells page](fuel-cells.md) used the bound $W_{\mathrm{other}} \leq -\D
 
 ## Open circuit as constrained equilibrium
 
-A fuel cell at open circuit, with no current flowing, is in a special kind of equilibrium [@bard2001, chap. 2; @doi.org/10.1201/9781315119038, chap. 15]. Each electrode reaction is at equilibrium, and the ions that the electrolyte conducts are in equilibrium across it, but the electrons are not, because the electrolyte blocks them and the external circuit is open. This **constrained equilibrium** is what produces a voltage.
+A fuel cell at open circuit, with no current flowing, is in a special kind of equilibrium [@bard2001, chap. 2; @doi.org/10.1201/9781315119038, chap. 15]. Each electrode reaction is at equilibrium, and the ions that the electrolyte conducts are in equilibrium across it, but the electrons are not, because the electrolyte blocks them and the external circuit is open ([](#fig-open-circuit-cell)). This **constrained equilibrium** is what produces a voltage.
+
+:::{figure} ../../assets/schematics/open-circuit-cell.svg
+:label: fig-open-circuit-cell
+:alt: a solid oxide fuel cell at open circuit with a voltmeter across it, hydrogen and water on the anode side and oxygen on the cathode side
+:width: 100%
+
+**A fuel cell at open circuit.** O$^{2-}$ ions (blue) cross the electrolyte but electrons (gold) cannot, so excess electrons collect in the anode, positive charge (red) is left in the cathode, and the voltmeter reads the reversible voltage with no current flowing.
+:::
 
 Charged species carry electrical as well as chemical energy. Moving one mole of a species with charge number $z_i$ (for example $z = -2$ for O$^{2-}$, $z = -1$ for an electron) into a phase at electric potential $\phi$ takes the chemical work $\mu_i$ plus the electrical work $z_i F\phi$, where $F$ is the Faraday constant. The quantity that must be equal between two phases at equilibrium is therefore the **electrochemical potential**
 
@@ -14,7 +22,7 @@ $$ (eq-electrochemical-potential)
 
 which reduces to the chemical potential for neutral species. With this replacement, the equilibrium conditions of the [Gibbs free energy page](gibbs-energy.md#chemical-potential) hold for charged species as well.
 
-Consider the solid oxide fuel cell of [](#fig-fuel-cell-schematic) on the fuel cells page, written for two moles of hydrogen so that the electrode reactions involve whole numbers of O2 molecules. The cathode reaction and the anode reaction are each at equilibrium:
+Consider the solid oxide fuel cell of [](#fig-sofc) on the fuel cells page, written for two moles of hydrogen so that the electrode reactions involve whole numbers of O2 molecules. The cathode reaction and the anode reaction are each at equilibrium:
 
 $$
 \begin{aligned}
@@ -151,7 +159,15 @@ The fuel cell is not bound by the Carnot limit because it never turns the chemic
 
 ## Electrolysis
 
-Running a hydrogen fuel cell backward, by applying a voltage larger than its open-circuit voltage, splits water into hydrogen and oxygen. This is **electrolysis**, the route to hydrogen without fossil carbon. The electrolyzer consumes work, and its minimum electrical work per mole of hydrogen is $\Delta_r G$ for the splitting reaction, and its minimum voltage is the same reversible voltage, 1.229 V for liquid water at 298 K.
+Running a hydrogen fuel cell backward, by applying a voltage larger than its open-circuit voltage, splits water into hydrogen and oxygen. This is **electrolysis** ([](#fig-electrolyzer)), the route to hydrogen without fossil carbon. The electrolyzer consumes work, and its minimum electrical work per mole of hydrogen is $\Delta_r G$ for the splitting reaction, and its minimum voltage is the same reversible voltage, 1.229 V for liquid water at 298 K.
+
+:::{figure} ../../assets/schematics/electrolyzer.svg
+:label: fig-electrolyzer
+:alt: a PEM electrolyzer cut open, with water fed to the anode, oxygen out, protons across the membrane, and hydrogen out at the cathode, driven by a power supply
+:width: 100%
+
+**A PEM electrolyzer.** A power supply does work $W$ (gold) to move electrons (gold) from the anode, where water (blue) is split and O2 leaves, to the cathode, where H$^+$ ions (red) that crossed the membrane form H2 (white).
+:::
 
 The electrolyzer also exchanges heat. At constant pressure, with the electrical work $W_{\mathrm{in}} = n_e F\mathsf{V}$ done on the cell, the first law gives the heat absorbed per mole of H2 as $Q = \Delta_r H - n_e F\mathsf{V}$, where $\Delta_r H = +285.83$ kJ/mol for splitting liquid water. The heat is zero at the **thermoneutral voltage**
 

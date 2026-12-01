@@ -6,12 +6,22 @@ A heat engine converts heat into work. A geothermal power plant takes its heat f
 
 A **heat engine** is a device that runs in a cycle. In each cycle it absorbs heat from a hot body, delivers work, and rejects heat to a cold body, and its **working substance**, such as the gas in a cylinder or the water in a steam plant, returns to its initial state at the end. The hot and cold bodies are modeled as heat reservoirs at fixed temperatures $T_H$ and $T_C$, as defined on the [second law page](../entropy/second-law.md#entropy). [](#fig-heat-engine) shows the energy flows.
 
-:::{figure} ../../assets/figures/heat-engine-schematic.svg
+:::{figure} ../../assets/schematics/heat-engine.svg
 :label: fig-heat-engine
 :alt: a heat engine between a hot and a cold reservoir, with heat in, heat out, and work out
 :width: 50%
 
 **Energy flows in a heat engine.** Heat $Q_H$ (red) flows from the hot reservoir into the engine, heat $Q_C$ (blue) flows from the engine into the cold reservoir, and the difference leaves as work $W$ (gold).
+:::
+
+A steam power plant is a heat engine of this kind ([](#fig-steam-power-plant)). Its boiler takes in $Q_H$ from burning fuel or from a hot fluid, its turbine drives a generator that delivers $W$, its condenser rejects $Q_C$ to cooling water, and a feed pump returns the condensed water to the boiler to begin the cycle again.
+
+:::{figure} ../../assets/schematics/steam-power-plant.svg
+:label: fig-steam-power-plant
+:alt: a steam power plant with boiler, turbine and generator, condenser, feed pump, and cooling tower
+:width: 100%
+
+**A steam power plant as a heat engine.** The boiler takes in heat $Q_H$ (red), steam (gold) drives the turbine and generator to deliver work $W$ (gold), and the condenser rejects $Q_C$ (blue) through cooling water (blue) to the cooling tower.
 :::
 
 In this module $Q_H$ and $Q_C$ denote the **magnitudes** of the heat absorbed from the hot reservoir and the heat rejected to the cold reservoir in one cycle. Both are positive numbers. The net heat added to the working substance is $Q_H - Q_C$. The work $W$ is the net work done by the engine per cycle, with the sign convention of the [conventions page](../../conventions.md#heat-and-work). Internal energy is a state function, and the working substance returns to its initial state, which means $\Delta U = 0$ over a cycle. The first law, $\Delta U = Q - W$, then gives
@@ -72,12 +82,20 @@ A reversible adiabatic step exchanges no heat, and Eq. [](#eq-clausius-entropy) 
 
 ## The Carnot cycle
 
-Sadi Carnot described this cycle in 1824 [@carnot1824]. Its four reversible steps, numbered by the states between them, are [@doi.org/10.1093/oso/9780192895547.001.0001, chap. 4; @cengel, chaps. 6 and 7]:
+Sadi Carnot described this cycle in 1824 [@carnot1824]. Its four reversible steps, numbered by the states between them and drawn in [](#fig-carnot-steps), are [@doi.org/10.1093/oso/9780192895547.001.0001, chap. 4; @cengel, chaps. 6 and 7]:
 
 1. **1 to 2, isothermal expansion at $T_H$.** The gas is in contact with the hot reservoir and absorbs heat $Q_H$ while it expands from $V_1$ to $V_2$.
 2. **2 to 3, adiabatic expansion.** The gas is insulated and keeps expanding, from $V_2$ to $V_3$, and cools from $T_H$ to $T_C$.
 3. **3 to 4, isothermal compression at $T_C$.** The gas is in contact with the cold reservoir and rejects heat $Q_C$ while it is compressed from $V_3$ to $V_4$.
 4. **4 to 1, adiabatic compression.** The gas is insulated and is compressed from $V_4$ back to $V_1$, which warms it from $T_C$ back to $T_H$.
+
+:::{figure} ../../assets/schematics/carnot-steps.svg
+:label: fig-carnot-steps
+:alt: the four steps of the Carnot cycle on a piston and cylinder, on the hot reservoir, an insulating stand, the cold reservoir, and the insulating stand again
+:width: 100%
+
+**The four steps of the Carnot cycle.** Isothermal expansion on the hot reservoir (red), adiabatic expansion on an insulating stand (tan), isothermal compression on the cold reservoir (blue), and adiabatic compression; heat arrows are red and blue and work arrows gold.
+:::
 
 Every heat exchange happens at a temperature equal to that of the reservoir, which is what makes the cycle reversible. From Eq. [](#eq-isothermal-work), the heat absorbed in step 1 to 2 and the magnitude of the heat rejected in step 3 to 4 are
 

@@ -90,7 +90,7 @@ The distance grows as the square root of time: diffusing ten times farther takes
 
 ### The Boltzmann factor
 
-Most steps in a solid or at an interface require an atom to pass through a configuration of higher energy: squeezing between its neighbors to jump to a vacant site, breaking bonds to leave a surface, or rearranging bonds in a reaction. The probability of reaching such a configuration follows from the entropy of the surroundings [@doi.org/10.1093/oso/9780192895547.001.0001, chap. 6]. Consider a small system in contact with a large reservoir at temperature $T$, with the total energy $U$ fixed. When the system is in one particular state of energy $E$, the reservoir has energy $U - E$. All microstates of the combined system are equally likely, and the probability of the state is proportional to the number of microstates of the reservoir, $\exp[S_R(U - E)/k_B]$ by Eq. [](#eq-boltzmann-entropy), where $S_R$ is the entropy of the reservoir and $k_B$ the Boltzmann constant. Because $E$ is small compared with $U$,
+Most steps in a solid or at an interface require an atom to pass through a configuration of higher energy: squeezing between its neighbors to jump to a vacant site ([](#fig-diffusion-hop)), breaking bonds to leave a surface, or rearranging bonds in a reaction. The probability of reaching such a configuration follows from the entropy of the surroundings [@doi.org/10.1093/oso/9780192895547.001.0001, chap. 6]. Consider a small system in contact with a large reservoir at temperature $T$, with the total energy $U$ fixed. When the system is in one particular state of energy $E$, the reservoir has energy $U - E$. All microstates of the combined system are equally likely, and the probability of the state is proportional to the number of microstates of the reservoir, $\exp[S_R(U - E)/k_B]$ by Eq. [](#eq-boltzmann-entropy), where $S_R$ is the entropy of the reservoir and $k_B$ the Boltzmann constant. Because $E$ is small compared with $U$,
 
 $$
 \begin{aligned}
@@ -120,6 +120,14 @@ k &= \nu\exp\!\left(-\frac{\Delta G^\ddagger}{RT}\right) \\
 $$ (eq-arrhenius)
 
 the **Arrhenius** form, with the activation energy $E_a = \Delta H^\ddagger$ and the prefactor $A = \nu e^{\Delta S^\ddagger/R}$. Diffusion coefficients in solids, the exchange current densities of electrodes, and the rate constants of reactions all follow this form over wide ranges of temperature.
+
+:::{figure} ../assets/schematics/diffusion-hop.svg
+:label: fig-diffusion-hop
+:alt: an atom jumping into a neighboring vacancy between two neighbors, with the free energy along the jump path rising over a barrier
+:width: 75%
+
+**An atom jumping into a vacancy.** The atom (red) squeezes between two neighbors (blue), pushed apart at the saddle point, to reach the vacant site (dashed circle), and its free energy along the jump rises over a barrier $\Delta G^\ddagger$.
+:::
 
 For an activation energy of 50 kJ/mol, an assumed value of a typical size, raising the temperature from 298.15 to 308.15 K multiplies the rate by
 
@@ -178,7 +186,15 @@ Because $\Delta G^*$ is proportional to $1/\Delta g_v^2$, where $\Delta g_v$ is 
 
 ### Heterogeneous nucleation
 
-Nuclei rarely form in the bulk of the parent phase. They form on surfaces, grain boundaries, and other particles, where part of the interface already exists. Consider a nucleus forming on a flat substrate from a parent phase as a spherical cap of radius $r$ that meets the substrate at a contact angle $\theta$, measured inside the nucleus. Let $\gamma$ be the energy of the interface between the nucleus and the parent phase, $\gamma_{ns}$ that between nucleus and substrate, and $\gamma_{ps}$ that between parent phase and substrate. A balance of these interfacial tensions along the substrate at the edge of the cap, **Young's equation**, gives $\gamma_{ps} = \gamma_{ns} + \gamma\cos\theta$.
+Nuclei rarely form in the bulk of the parent phase. They form on surfaces, grain boundaries, and other particles, where part of the interface already exists. Consider a nucleus forming on a flat substrate from a parent phase ([](#fig-nucleus-on-substrate)) as a spherical cap of radius $r$ that meets the substrate at a contact angle $\theta$, measured inside the nucleus. Let $\gamma$ be the energy of the interface between the nucleus and the parent phase, $\gamma_{ns}$ that between nucleus and substrate, and $\gamma_{ps}$ that between parent phase and substrate. A balance of these interfacial tensions along the substrate at the edge of the cap, **Young's equation**, gives $\gamma_{ps} = \gamma_{ns} + \gamma\cos\theta$.
+
+:::{figure} ../assets/schematics/nucleus-on-substrate.svg
+:label: fig-nucleus-on-substrate
+:alt: a spherical-cap nucleus on a flat substrate with its contact angle and the three interfacial tensions at its edge
+:width: 85%
+
+**A nucleus on a substrate.** A spherical-cap nucleus (gold) meets the substrate (gray) at the contact angle $\theta$, where the tensions $\gamma$ (gold), $\gamma_{ns}$ (red), and $\gamma_{ps}$ (blue) balance along the substrate.
+:::
 
 The cap has volume $\pi r^3(2 + \cos\theta)(1 - \cos\theta)^2/3$, curved area $2\pi r^2(1 - \cos\theta)$, and base area $\pi r^2\sin^2\theta$. Forming it creates the curved interface and replaces the parent-substrate interface over the base with a nucleus-substrate interface:
 
@@ -203,7 +219,15 @@ The critical radius is unchanged, and the barrier falls to $S(\theta)\,\Delta G^
 
 ## Growth
 
-Once a nucleus is larger than $r^*$, it grows. Atoms must reach the interface through the parent phase and then attach to the new phase. The two steps act in series, and the slower one sets the rate of growth [@doi.org/10.1201/9781439883570, chap. 5].
+Once a nucleus is larger than $r^*$, it grows. Atoms must reach the interface through the parent phase and then attach to the new phase. The two steps act in series, and the slower one sets the rate of growth ([](#fig-growth-regimes)) [@doi.org/10.1201/9781439883570, chap. 5].
+
+:::{figure} ../assets/schematics/growth-regimes.svg
+:label: fig-growth-regimes
+:alt: a growing particle with a depleted zone of solute around it, and a growing particle with uniform solute up to its interface, each with a plot of concentration against distance
+:width: 100%
+
+**Diffusion-limited and attachment-limited growth.** Solute (gold dots) around a growing particle: when diffusion limits growth, the concentration falls from $c_\infty$ far away to $c_r$ at the interface (a); when attachment limits it, the concentration is flat up to the interface, where the barrier (red dotted) sits (b).
+:::
 
 ### Attachment-limited growth
 

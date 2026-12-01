@@ -6,7 +6,15 @@ The first law allows any process that conserves energy, including many that neve
 
 A **reversible process** is one that can be run backward, returning both the system and its surroundings to their original states with no net change anywhere. Reversibility requires two things. The process must be quasistatic, so that the system passes through a sequence of equilibrium states, and it must involve no dissipation: no friction, no heat flow across a finite temperature difference, no unrestrained expansion, and no spontaneous mixing. Every real process violates these conditions to some degree and is **irreversible**. Reversible processes are therefore a limit that real processes approach as they are run more slowly and with smaller driving forces, and they are useful because they set the bounds on what real processes can achieve.
 
-Two ways of doubling the volume of 1 mol of ideal gas at 298 K show the difference. In a **free expansion**, a partition is removed and the gas rushes into an evacuated space of equal volume. No external pressure resists it, which gives $W = 0$, and the container is insulated, which gives $Q = 0$. The first law then requires $\Delta U = 0$, and the temperature of the ideal gas does not change. In a **reversible isothermal expansion**, the gas pushes a piston slowly outward while in contact with a large body at 298 K. It does work $W = RT\ln 2 = 1718$ J, as computed on the [first law page](first-law.md#path-dependence-of-work), and absorbs the same 1718 J as heat. Both processes end in the same state. The reversible one can be undone by pushing the piston back with the 1718 J of work it delivered, returning the heat to the same body. The free expansion cannot be undone without spending work from somewhere else, and that work is lost for good.
+Two ways of doubling the volume of 1 mol of ideal gas at 298 K show the difference ([](#fig-free-vs-reversible-expansion)). In a **free expansion**, a partition is removed and the gas rushes into an evacuated space of equal volume. No external pressure resists it, which gives $W = 0$, and the container is insulated, which gives $Q = 0$. The first law then requires $\Delta U = 0$, and the temperature of the ideal gas does not change. In a **reversible isothermal expansion**, the gas pushes a piston slowly outward while in contact with a large body at 298 K. It does work $W = RT\ln 2 = 1718$ J, as computed on the [first law page](first-law.md#path-dependence-of-work), and absorbs the same 1718 J as heat. Both processes end in the same state. The reversible one can be undone by pushing the piston back with the 1718 J of work it delivered, returning the heat to the same body. The free expansion cannot be undone without spending work from somewhere else, and that work is lost for good.
+
+:::{figure} ../../assets/schematics/free-vs-reversible-expansion.svg
+:label: fig-free-vs-reversible-expansion
+:alt: free expansion of a gas into vacuum in an insulated box, and reversible isothermal expansion under a piston loaded with sand on a reservoir at 298 K
+:width: 100%
+
+**Free and reversible expansion.** One mole of gas doubles its volume by free expansion into vacuum (a) and by reversible isothermal expansion as grains of sand are removed one at a time (b); heat $Q$ from the reservoir is red and work $W$ is gold.
+:::
 
 ## Entropy
 
@@ -61,7 +69,7 @@ Equation [](#eq-ideal-gas-entropy) gives only differences in entropy. The [third
 (third-law)=
 ## The third law and absolute entropies
 
-The **third law** of thermodynamics states that the entropy of a perfect crystal approaches zero as the temperature approaches 0 K. In Boltzmann's terms, a perfect crystal at absolute zero has exactly one microstate, $\Omega = 1$, and $S = k_B \ln 1 = 0$. The third law gives every substance an absolute entropy. Heating a substance reversibly at constant pressure from 0 K adds $\dd S = \delta Q_{\mathrm{rev}}/T = C_P\, \dd T / T$, and each phase transition at constant temperature $T_{\mathrm{tr}}$ adds the latent heat divided by that temperature. The molar entropy at temperature $T$ is therefore
+The **third law** of thermodynamics states that the entropy of a perfect crystal approaches zero as the temperature approaches 0 K. In Boltzmann's terms, a perfect crystal at absolute zero has exactly one microstate, $\Omega = 1$, and $S = k_B \ln 1 = 0$. At any higher temperature the atoms vibrate and some sites are vacant, which opens many arrangements ([](#fig-third-law-crystal)). The third law gives every substance an absolute entropy. Heating a substance reversibly at constant pressure from 0 K adds $\dd S = \delta Q_{\mathrm{rev}}/T = C_P\, \dd T / T$, and each phase transition at constant temperature $T_{\mathrm{tr}}$ adds the latent heat divided by that temperature. The molar entropy at temperature $T$ is therefore
 
 $$
 \bar{S}(T) = \int_0^{T} \frac{\bar{C}_P(T')}{T'}\, \dd T' + \sum_{\mathrm{transitions}} \frac{\Delta \bar{H}_{\mathrm{tr}}}{T_{\mathrm{tr}}},
@@ -71,23 +79,39 @@ where $\bar{C}_P(T')$ is the molar heat capacity of whichever phase is stable at
 
 Measuring $\bar{C}_P$ from near 0 K and the latent heats gives the **standard molar entropies** $\bar{S}^\circ$ tabulated at 298.15 K and 1 bar, such as 130.68 J/(mol K) for H2 gas, 69.95 for liquid water, and 5.74 for graphite [@doi.org/10.18434/T4D303]. Some solids keep a **residual entropy** at 0 K because they freeze into one of many equivalent disordered arrangements; ice, with its disordered hydrogen positions, keeps about $R\ln(3/2) = 3.4$ J/(mol K), as Pauling showed [@doi.org/10.1021/ja01315a102]. Module 2 combines tabulated absolute entropies into reaction entropies, $\Delta_r S^\circ = \sum_i \nu_i \bar{S}_i^\circ$.
 
+:::{figure} ../../assets/schematics/third-law-crystal.svg
+:label: fig-third-law-crystal
+:alt: a perfect crystal at 0 K with every atom on its site, beside the same crystal at 298 K with vibrating atoms and a vacancy
+:width: 100%
+
+**A crystal at 0 K and at 298 K.** The perfect crystal at 0 K has one arrangement (left); at 298 K the atoms vibrate about their sites (blurred halos) and a vacancy (dashed circle) appears (right).
+:::
+
 ## Entropy generation
 
 Equation [](#eq-second-law) can be applied to the irreversible processes of the previous sections to find how much entropy each one generates.
 
 ### Free expansion
 
-The free expansion and the reversible isothermal expansion of 1 mol of gas to twice its volume share their end states, so the gas gains the same entropy in both, $\Delta S_{\mathrm{sys}} = R \ln 2 = 5.76$ J/K from Eq. [](#eq-ideal-gas-entropy). In the reversible expansion the reservoir supplies 1718 J of heat at 298.15 K and loses $1718/298.15 = 5.76$ J/K, giving $S_{\mathrm{gen}} = 0$. In the free expansion nothing happens to the surroundings, and $S_{\mathrm{gen}} = 5.76$ J/K. The work the reversible process delivered and the free expansion did not, 1718 J, equals $T S_{\mathrm{gen}} = (298.15\ \text{K})(5.76\ \text{J/K})$. This connection between entropy generation and lost work is developed on the [separations page](separations.md#lost-work).
+The free expansion and the reversible isothermal expansion of 1 mol of gas to twice its volume ([](#fig-free-vs-reversible-expansion)) share their end states, so the gas gains the same entropy in both, $\Delta S_{\mathrm{sys}} = R \ln 2 = 5.76$ J/K from Eq. [](#eq-ideal-gas-entropy). In the reversible expansion the reservoir supplies 1718 J of heat at 298.15 K and loses $1718/298.15 = 5.76$ J/K, giving $S_{\mathrm{gen}} = 0$. In the free expansion nothing happens to the surroundings, and $S_{\mathrm{gen}} = 5.76$ J/K. The work the reversible process delivered and the free expansion did not, 1718 J, equals $T S_{\mathrm{gen}} = (298.15\ \text{K})(5.76\ \text{J/K})$. This connection between entropy generation and lost work is developed on the [separations page](separations.md#lost-work).
 
 ### Heat flow across a temperature difference
 
-When heat $Q$ flows from a reservoir at $T_H$ to a reservoir at $T_C$, the hot one loses entropy $Q/T_H$ and the cold one gains $Q/T_C$, so
+When heat $Q$ flows from a reservoir at $T_H$ to a reservoir at $T_C$ ([](#fig-heat-flow-sgen)), the hot one loses entropy $Q/T_H$ and the cold one gains $Q/T_C$, so
 
 $$
 S_{\mathrm{gen}} = Q\left(\frac{1}{T_C} - \frac{1}{T_H}\right).
 $$ (eq-heat-flow-sgen)
 
 This is positive only if $T_H > T_C$, which is the second law's explanation of why heat flows from hot to cold and never the reverse. For $Q = 1$ kJ flowing from 400 K to 300 K, $S_{\mathrm{gen}} = 1000\,(1/300 - 1/400) = 0.833$ J/K. The entropy generated goes to zero as $T_H - T_C$ goes to zero. Heat transfer is therefore reversible only in the limit of an infinitesimal temperature difference, which also makes it infinitely slow.
+
+:::{figure} ../../assets/schematics/heat-flow-sgen.svg
+:label: fig-heat-flow-sgen
+:alt: heat Q flowing through an insulated copper bar from a hot block at T_H to a cold block at T_C
+:width: 100%
+
+**Heat flow across a temperature difference.** Heat $Q$ (red arrow) flows through an insulated copper bar from a hot block at $T_H$ (red) to a cold block at $T_C$ (blue).
+:::
 
 ### Heating water
 

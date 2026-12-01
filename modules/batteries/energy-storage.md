@@ -4,7 +4,15 @@ Wind and solar power arrive when the wind blows and the sun shines, not when the
 
 ## Storing work
 
-Work can be stored in many forms. Pumping water uphill stores gravitational potential energy, compressing air stores the free energy of a compressed gas, a spinning flywheel stores kinetic energy, and a battery or a tank of hydrogen stores chemical free energy. The amount stored per kilogram differs by orders of magnitude. Water raised by 300 m, the height difference of a large pumped hydroelectric plant, stores $gh = (9.81\ \text{m/s}^2)(300\ \text{m}) = 2.94$ kJ/kg, or 0.82 Wh/kg, where $g$ is the acceleration due to gravity and $h$ the height. Commercial lithium-ion cells store roughly 0.15 to 0.3 kWh/kg [@doi.org/10.1007/978-0-387-76424-5], two to three hundred times more. Hydrogen stores 39.4 kWh/kg as its enthalpy of combustion, from the [fuel cells page](../fuel-cells/fuel-cells.md#hydrogen-as-a-fuel), but it is a gas that must be compressed or liquefied and converted back to work in a fuel cell or an engine.
+Work can be stored in many forms. Pumping water uphill stores gravitational potential energy, compressing air stores the free energy of a compressed gas, a spinning flywheel stores kinetic energy, and a battery or a tank of hydrogen stores chemical free energy. The amount stored per kilogram differs by orders of magnitude. Water raised by 300 m, the height difference of a large pumped hydroelectric plant, stores $gh = (9.81\ \text{m/s}^2)(300\ \text{m}) = 2.94$ kJ/kg, or 0.82 Wh/kg, where $g$ is the acceleration due to gravity and $h$ the height. Commercial lithium-ion cells, built in the cylindrical, prismatic, and pouch formats of [](#fig-cell-formats), store roughly 0.15 to 0.3 kWh/kg [@doi.org/10.1007/978-0-387-76424-5], two to three hundred times more. Hydrogen stores 39.4 kWh/kg as its enthalpy of combustion, from the [fuel cells page](../fuel-cells/fuel-cells.md#hydrogen-as-a-fuel), but it is a gas that must be compressed or liquefied and converted back to work in a fuel cell or an engine.
+
+:::{figure} ../../assets/schematics/cell-formats.svg
+:label: fig-cell-formats
+:alt: cylindrical, prismatic, and pouch lithium-ion cells cut open to show wound or stacked electrode layers
+:width: 100%
+
+**Lithium-ion cell formats.** Cylindrical (a), prismatic (b), and pouch (c) cells cut open to show the negative electrode on copper foil (dark gray), the separator (cream), and the positive electrode on aluminum foil (blue), wound or stacked.
+:::
 
 Batteries hold their energy as Gibbs free energy, which is exergy: in principle all of it can be returned as work. Heat stored in a hot tank, by contrast, can be returned as work only up to the Carnot limit of [module 3](../heat-engines/carnot-cycle.md). The exergy limit of this module is therefore the free energy stored in a charged battery, and the second-law efficiencies below measure how much of it a real battery takes in and gives back.
 
@@ -42,7 +50,15 @@ The energy stored is the charge times the voltage at which it is delivered. A ce
 
 ## A battery as a closed fuel cell
 
-A fuel cell and a battery run on the same principle. Both split a reaction into two electrode reactions separated by an electrolyte, and both deliver the reaction's free energy as electrical work. The difference is that a fuel cell is an open system, fed continuously with fuel and oxygen, while a battery carries a fixed amount of its reactants inside.
+A fuel cell and a battery run on the same principle. Both split a reaction into two electrode reactions separated by an electrolyte, and both deliver the reaction's free energy as electrical work. The difference is that a fuel cell is an open system, fed continuously with fuel and oxygen, while a battery carries a fixed amount of its reactants inside ([](#fig-battery-closed-fuel-cell)).
+
+:::{figure} ../../assets/schematics/battery-closed-fuel-cell.svg
+:label: fig-battery-closed-fuel-cell
+:alt: a fuel cell fed with hydrogen and air beside the same cell sealed in a case with its reactants inside
+:width: 100%
+
+**A fuel cell and a battery.** The fuel cell (a) is fed H2 (white) and air (blue) and releases water, while the battery (b) holds the same reactants in a sealed case; in both, electrons (gold) do work on the load.
+:::
 
 Consider a hydrogen fuel cell sealed with a fixed amount of gas: 1 bar of H2 and 0.5 bar of O2 at 298 K, in the ratio of the reaction, with the water product condensed as liquid at unit activity. As a fraction $\xi$ of the hydrogen reacts, the partial pressures at constant volume and temperature fall in proportion to the amounts that remain, $p_{\mathrm{H_2}} = (1 - \xi)$ bar and $p_{\mathrm{O_2}} = 0.5(1 - \xi)$ bar. The Nernst equation for the hydrogen cell, Eq. [](#eq-nernst-h2), gives the open-circuit voltage
 

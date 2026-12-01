@@ -1,4 +1,4 @@
-"""Module 2 figures: fuel cell schematics, Legendre transform, tangent
+"""Module 2 figures: Legendre transform, tangent
 intercepts, G against extent of reaction, van 't Hoff plot, Ellingham diagram,
 iron ore reduction, fuel utilization, fuel cell against Carnot, and the
 polarization curve. Thermodynamic data come from thermo_data.py.
@@ -14,7 +14,6 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Rectangle
 from scipy.optimize import brentq
 import figstyle as st
 import thermo_data as td
@@ -32,10 +31,6 @@ def save(fig, name):
     plt.close(fig)
 
 
-def arrow(ax, p0, p1, color, lw=1.8, ms=13):
-    ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle="-|>", mutation_scale=ms,
-                                 color=color, lw=lw))
-
 
 def rxn_g(nu, T):
     """Reaction dG (kJ/mol) at T with constant dH and dS from 298 K data."""
@@ -43,60 +38,7 @@ def rxn_g(nu, T):
     return dH - T * dS / 1000.0
 
 
-# ---- 1. PEM and SOFC schematics --------------------------------------------
-fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.6))
-for ax, kind in zip(axes, ["PEM", "SOFC"]):
-    ax.axis("off")
-    ax.set_xlim(-0.5, 10.5)
-    ax.set_ylim(-2.0, 7.0)
-    ax.add_patch(Rectangle((2.2, 0), 1.6, 4.4, color=st.GRAY, alpha=0.35))
-    ax.add_patch(Rectangle((6.2, 0), 1.6, 4.4, color=st.GRAY, alpha=0.35))
-    elec_c = st.ACCENT if kind == "PEM" else st.BLUE
-    ax.add_patch(Rectangle((3.8, 0), 2.4, 4.4, color=elec_c, alpha=0.16))
-    ax.text(3.0, -0.45, "anode", ha="center", fontsize=11)
-    ax.text(7.0, -0.45, "cathode", ha="center", fontsize=11)
-    ax.text(5.0, -0.45, "membrane" if kind == "PEM" else "oxide electrolyte",
-            ha="center", fontsize=11)
-    # external circuit with load
-    ax.plot([3.0, 3.0, 4.2], [4.4, 6.2, 6.2], color=st.GRAY, lw=1.6)
-    ax.plot([5.8, 7.0, 7.0], [6.2, 6.2, 4.4], color=st.GRAY, lw=1.6)
-    ax.add_patch(Rectangle((4.2, 5.8), 1.6, 0.8, fill=False, ec=st.GRAY, lw=1.6))
-    ax.text(5.0, 6.2, "load", ha="center", va="center", fontsize=11)
-    arrow(ax, (3.0, 5.0), (3.0, 5.9), st.GOLD, lw=2.2)
-    arrow(ax, (7.0, 5.9), (7.0, 5.0), st.GOLD, lw=2.2)
-    ax.text(2.55, 5.4, "$e^-$", color=st.GOLD, fontsize=12, ha="right")
-    ax.text(7.45, 5.4, "$e^-$", color=st.GOLD, fontsize=12)
-    # gas feeds
-    arrow(ax, (0.0, 3.2), (2.1, 3.2), st.GRAY)
-    ax.text(0.0, 3.45, "H$_2$", fontsize=12)
-    arrow(ax, (10.0, 3.2), (7.9, 3.2), st.GRAY)
-    ax.text(9.6, 3.45, "O$_2$", fontsize=12)
-    if kind == "PEM":
-        for y in [1.0, 2.0, 3.0]:
-            arrow(ax, (3.9, y), (6.1, y), st.ACCENT)
-        ax.text(5.0, 3.55, "H$^+$", color=st.ACCENT, ha="center", fontsize=12)
-        arrow(ax, (7.9, 1.0), (10.0, 1.0), st.GRAY)
-        ax.text(9.3, 0.45, "H$_2$O", fontsize=12)
-        ax.text(3.0, -1.25, r"H$_2 \rightarrow$ 2H$^+$ + 2$e^-$", ha="center",
-                fontsize=10.5)
-        ax.text(7.6, -1.25, r"$\frac{1}{2}$O$_2$ + 2H$^+$ + 2$e^- \rightarrow$ H$_2$O",
-                ha="center", fontsize=10.5)
-        ax.set_title("PEM fuel cell, 60 to 80 °C", fontsize=12)
-    else:
-        for y in [1.0, 2.0, 3.0]:
-            arrow(ax, (6.1, y), (3.9, y), st.BLUE)
-        ax.text(5.0, 3.55, "O$^{2-}$", color=st.BLUE, ha="center", fontsize=12)
-        arrow(ax, (2.1, 1.0), (0.0, 1.0), st.GRAY)
-        ax.text(0.0, 0.45, "H$_2$O", fontsize=12)
-        ax.text(2.6, -1.25, r"H$_2$ + O$^{2-} \rightarrow$ H$_2$O + 2$e^-$",
-                ha="center", fontsize=10.5)
-        ax.text(7.4, -1.25, r"$\frac{1}{2}$O$_2$ + 2$e^- \rightarrow$ O$^{2-}$",
-                ha="center", fontsize=10.5)
-        ax.set_title("solid oxide fuel cell, 600 to 1000 °C", fontsize=12)
-fig.tight_layout()
-save(fig, "fuel-cell-schematic.svg")
-
-# ---- 2. Legendre transform of U(S) -----------------------------------------
+# ---- 1. Legendre transform of U(S) -----------------------------------------
 fig, ax = plt.subplots(figsize=(6.4, 4.4))
 S = np.linspace(0, 3, 200)
 U = 1 + 0.25 * S**2
@@ -125,7 +67,7 @@ ax.legend(fontsize=10.5, loc="upper left")
 fig.tight_layout()
 save(fig, "legendre-tangent.svg")
 
-# ---- 3. tangent-intercept construction --------------------------------------
+# ---- 2. tangent-intercept construction --------------------------------------
 fig, ax = plt.subplots(figsize=(6.6, 4.4))
 muA0, muB0 = 0.0, -0.6
 x = np.linspace(1e-4, 1 - 1e-4, 400)
@@ -153,7 +95,7 @@ ax.legend(fontsize=10.5, loc="lower left")
 fig.tight_layout()
 save(fig, "tangent-intercept.svg")
 
-# ---- 4. G against extent for steam methane reforming at 900 K --------------
+# ---- 3. G against extent for steam methane reforming at 900 K --------------
 T = 900.0
 species = {"CH4": -1, "H2O(g)": -1, "CO": 1, "H2": 3}
 mu0 = {k: (td.H(k) - T * td.dSf(k) / 1000.0) if k in td.COMPOSITION else 0.0
@@ -181,7 +123,7 @@ ax.legend(fontsize=10.5, loc="upper left")
 fig.tight_layout()
 save(fig, "gibbs-extent.svg")
 
-# ---- 5. van 't Hoff plot ------------------------------------------------------
+# ---- 4. van 't Hoff plot ------------------------------------------------------
 fig, ax = plt.subplots(figsize=(6.8, 4.4))
 Ts = np.linspace(500, 1300, 200)
 for nu, c, lab in [
@@ -204,7 +146,7 @@ ax.legend(fontsize=10.5, loc="lower left")
 fig.tight_layout()
 save(fig, "van-t-hoff.svg")
 
-# ---- 6. Ellingham diagram ----------------------------------------------------
+# ---- 5. Ellingham diagram ----------------------------------------------------
 
 
 def ox(metal, oxide, a, b):
@@ -267,7 +209,7 @@ ax.set_ylabel(r"$\Delta_r G^\circ$ (kJ per mol O$_2$)")
 fig.tight_layout()
 save(fig, "ellingham.svg")
 
-# ---- 7. gas composition needed to reduce FeO ---------------------------------
+# ---- 6. gas composition needed to reduce FeO ---------------------------------
 Ts = np.linspace(700, 1400, 200)
 fH2 = [1 / (1 + math.exp(-rxn_g({"FeO": -1, "H2": -1, "Fe": 1, "H2O(g)": 1},
                                  t) * 1000 / (R * t))) for t in Ts]
@@ -291,7 +233,7 @@ ax.legend(fontsize=10.5, loc="lower left")
 fig.tight_layout()
 save(fig, "iron-reduction.svg")
 
-# ---- 8. Nernst voltage against fuel utilization at 1073 K ---------------------
+# ---- 7. Nernst voltage against fuel utilization at 1073 K ---------------------
 T = 1073.15
 V0 = -rxn_g({"H2": -1, "O2": -0.5, "H2O(g)": 1}, T) * 1000 / (2 * F)
 f = R * T / (2 * F)
@@ -312,7 +254,7 @@ ax.set_ylabel(r"open-circuit voltage $\mathsf{V}$ (V)")
 fig.tight_layout()
 save(fig, "fuel-utilization.svg")
 
-# ---- 9. fuel cell efficiency limit against Carnot -----------------------------
+# ---- 8. fuel cell efficiency limit against Carnot -----------------------------
 dH, dS = td.reaction({"H2": -1, "O2": -0.5, "H2O(g)": 1})
 Ts = np.linspace(300, 1500, 300)
 eta_fc = (dH - Ts * dS / 1000) / dH
@@ -338,7 +280,7 @@ ax.legend(fontsize=10.5, loc="lower right")
 fig.tight_layout()
 save(fig, "fuel-cell-vs-carnot.svg")
 
-# ---- 10. polarization curve of a model PEM cell -------------------------------
+# ---- 9. polarization curve of a model PEM cell --------------------------------
 T = 353.15
 Vrev = (-rxn_g({"H2": -1, "O2": -0.5, "H2O(l)": 1}, T) * 1000 / (2 * F)
         + R * T / (2 * F) * math.log(0.21**0.5))

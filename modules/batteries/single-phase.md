@@ -25,7 +25,7 @@ Any model of $\bar{G}(X)$ therefore predicts a voltage curve.
 
 ## The ideal solution
 
-The free energy per mole of sites has three parts. A filled host and an empty host have free energies $\bar{G}_{\mathrm{full}}$ and $\bar{G}_{\mathrm{empty}}$ per mole of sites. A mixture of the two at composition $X$, without mixing at the atomic scale, would have $X\bar{G}_{\mathrm{full}} + (1 - X)\bar{G}_{\mathrm{empty}}$. Spreading the lithium randomly over the sites adds a free energy of mixing, $\Delta\bar{G}_{\mathrm{mix}}$:
+The free energy per mole of sites has three parts. A filled host and an empty host have free energies $\bar{G}_{\mathrm{full}}$ and $\bar{G}_{\mathrm{empty}}$ per mole of sites. A mixture of the two at composition $X$, without mixing at the atomic scale, would have $X\bar{G}_{\mathrm{full}} + (1 - X)\bar{G}_{\mathrm{empty}}$. Spreading the lithium randomly over the sites ([](#fig-lattice-filling)a) adds a free energy of mixing, $\Delta\bar{G}_{\mathrm{mix}}$:
 
 $$
 \begin{aligned}
@@ -58,7 +58,7 @@ At 298.15 K, $RT/F = 25.69$ mV. At $X = 0.1$ the potential lies $-(25.69)\ln(0.1
 
 ## The regular solution
 
-The **regular solution** adds interactions between neighboring atoms while keeping the random arrangement of the ideal solution [@doi.org/10.1201/9781439883570, chap. 1; @doi.org/10.1201/9781315119038]. Let each site have $z$ nearest-neighbor sites, and let the energy of a pair of neighbors be $\varepsilon_{\mathrm{LL}}$ for two lithium atoms, $\varepsilon_{\mathrm{VV}}$ for two vacancies, and $\varepsilon_{\mathrm{LV}}$ for a lithium atom next to a vacancy. One mole of sites has $zN_A/2$ neighbor pairs, where $N_A$ is the Avogadro constant. If the lithium is placed at random, a fraction $X^2$ of the pairs are lithium-lithium, $(1 - X)^2$ are vacancy-vacancy, and $2X(1 - X)$ are mixed. The energy per mole of sites is then
+The **regular solution** adds interactions between neighboring atoms while keeping the random arrangement of the ideal solution [@doi.org/10.1201/9781439883570, chap. 1; @doi.org/10.1201/9781315119038]. Let each site have $z$ nearest-neighbor sites, and let the energy of a pair of neighbors ([](#fig-pair-bonds)) be $\varepsilon_{\mathrm{LL}}$ for two lithium atoms, $\varepsilon_{\mathrm{VV}}$ for two vacancies, and $\varepsilon_{\mathrm{LV}}$ for a lithium atom next to a vacancy. One mole of sites has $zN_A/2$ neighbor pairs, where $N_A$ is the Avogadro constant. If the lithium is placed at random, a fraction $X^2$ of the pairs are lithium-lithium, $(1 - X)^2$ are vacancy-vacancy, and $2X(1 - X)$ are mixed. The energy per mole of sites is then
 
 $$
 \begin{aligned}
@@ -66,6 +66,14 @@ $$
 &\qquad + 2X(1 - X)\varepsilon_{\mathrm{LV}}\Big].
 \end{aligned}
 $$
+
+:::{figure} ../../assets/schematics/pair-bonds.svg
+:label: fig-pair-bonds
+:alt: lithium atoms and vacancies on a square lattice with a lithium-lithium, a lithium-vacancy, and a vacancy-vacancy pair marked
+:width: 85%
+
+**Neighbor pairs on a lattice.** Lithium-lithium (red), lithium-vacancy (purple), and vacancy-vacancy (gray) pairs with energies $\varepsilon_{\mathrm{LL}}$, $\varepsilon_{\mathrm{LV}}$, and $\varepsilon_{\mathrm{VV}}$; the gold cross marks the $z = 4$ neighbors of one site of this square lattice.
+:::
 
 Separate regions of filled and empty host have $\bar{U}_{\mathrm{sep}} = (zN_A/2)[X\varepsilon_{\mathrm{LL}} + (1 - X)\varepsilon_{\mathrm{VV}}]$. With $X^2 - X = -X(1 - X)$ and $(1 - X)^2 - (1 - X) = -X(1 - X)$, the difference is
 
@@ -76,7 +84,15 @@ $$
 \end{aligned}
 $$ (eq-regular-solution)
 
-where the enthalpy and internal energy of mixing are taken as equal, because volume changes in a solid are small. The **interaction parameter** $\Omega$, in J/mol, measures how much a mixed pair costs relative to the average of two like pairs. (This $\Omega$ is unrelated to the number of microstates of the second law page.) When $\Omega > 0$, like neighbors are favored and the atoms tend to cluster. When $\Omega < 0$, unlike neighbors are favored and the lithium atoms tend to spread apart, as charged ions in a host often do.
+where the enthalpy and internal energy of mixing are taken as equal, because volume changes in a solid are small. The **interaction parameter** $\Omega$, in J/mol, measures how much a mixed pair costs relative to the average of two like pairs. (This $\Omega$ is unrelated to the number of microstates of the second law page.) When $\Omega > 0$, like neighbors are favored and the atoms tend to cluster ([](#fig-lattice-filling)b). When $\Omega < 0$, unlike neighbors are favored and the lithium atoms tend to spread apart, as charged ions in a host often do ([](#fig-lattice-filling)c). The regular solution keeps the random arrangement and counts only the energy of these tendencies.
+
+:::{figure} ../../assets/schematics/lattice-filling.svg
+:label: fig-lattice-filling
+:alt: lithium on half the sites of a square lattice arranged at random, in clusters, and in an ordered pattern
+:width: 100%
+
+**Lithium on the sites of a host at $X = 0.5$.** Lithium (red) on half the sites (gray) at random, as in the ideal solution (a), clustered, as favored when $\Omega > 0$ (b), and ordered, as favored when $\Omega < 0$ (c).
+:::
 
 The free energy of mixing is
 

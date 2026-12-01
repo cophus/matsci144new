@@ -63,7 +63,15 @@ For $\Omega = 7.5$ kJ/mol at 298.15 K, $2RT/\Omega = 0.661$, and the spinodal po
 
 ## The voltage plateau
 
-At any overall composition between $X_\alpha$ and $X_\beta$, the electrode at equilibrium consists of the two phases, each with its own fixed composition, and the chemical potential of lithium in both equals the slope of the common tangent. As the electrode discharges, lithium enters, the amount of the lithium-rich phase grows at the expense of the lithium-poor one. Neither composition changes. The chemical potential of lithium stays the same, and by Eq. [](#eq-potential-vs-li) so does the potential. For the symmetric regular solution, the common tangent of $\Delta\bar{G}_{\mathrm{mix}}$ has zero slope, and the plateau lies at $\mathsf{V}^\circ$.
+At any overall composition between $X_\alpha$ and $X_\beta$, the electrode at equilibrium consists of the two phases, each with its own fixed composition, and the chemical potential of lithium in both equals the slope of the common tangent. As the electrode discharges, lithium enters, the amount of the lithium-rich phase grows at the expense of the lithium-poor one ([](#fig-two-phase-particle)). Neither composition changes. The chemical potential of lithium stays the same, and by Eq. [](#eq-potential-vs-li) so does the potential. For the symmetric regular solution, the common tangent of $\Delta\bar{G}_{\mathrm{mix}}$ has zero slope, and the plateau lies at $\mathsf{V}^\circ$.
+
+:::{figure} ../../assets/schematics/two-phase-particle.svg
+:label: fig-two-phase-particle
+:alt: a particle at three stages of discharge, with a lithium-rich region growing into a lithium-poor region as the interface between them moves
+:width: 100%
+
+**A two-phase particle during discharge.** The lithium-rich phase at $X_\beta$ (dark blue) grows into the lithium-poor phase at $X_\alpha$ (light blue) as the interface (gold dashed) sweeps across, at overall compositions $X$ = 0.25, 0.55, and 0.85; lithium is red.
+:::
 
 The phase rule of the [phase equilibria page](../heat-engines/phase-equilibria.md#the-phase-rule) gives the same conclusion. The electrode has two components, lithium and host, and $F = C - \Pi + 2 = 2 - 2 + 2 = 2$ with two phases present. Fixing the temperature and pressure uses both degrees of freedom. Nothing is left to vary: the compositions of the phases and the chemical potential of lithium are fixed. In a single-phase region, $F = 3$, and with $T$ and $P$ fixed the composition can vary, which is why a single-phase electrode has a sloping voltage.
 
@@ -92,12 +100,12 @@ $$
 f_\beta = \frac{X - X_\alpha}{X_\beta - X_\alpha}, \qquad f_\alpha = \frac{X_\beta - X}{X_\beta - X_\alpha} .
 $$ (eq-lever-rule)
 
-This is the **lever rule**. Its name comes from a lever balanced at $X$ with weights $f_\alpha$ and $f_\beta$ at $X_\alpha$ and $X_\beta$: each phase's fraction is proportional to the length of the lever arm on the far side. For the example above at $X = 0.60$, $f_\beta = (0.60 - 0.013)/(0.987 - 0.013) = 0.603$. Because $X_\alpha$ and $X_\beta$ lie close to 0 and 1, the fraction of the lithium-rich phase nearly equals the state of discharge. The two phases coexist as separate particles or as regions within a particle. On discharge the lithium-rich phase grows until the lithium-poor one is used up.
+This is the **lever rule**. Its name comes from a lever balanced at $X$ with weights $f_\alpha$ and $f_\beta$ at $X_\alpha$ and $X_\beta$: each phase's fraction is proportional to the length of the lever arm on the far side. For the example above at $X = 0.60$, $f_\beta = (0.60 - 0.013)/(0.987 - 0.013) = 0.603$. Because $X_\alpha$ and $X_\beta$ lie close to 0 and 1, the fraction of the lithium-rich phase nearly equals the state of discharge. The two phases coexist as separate particles or as regions within a particle, as in [](#fig-two-phase-particle). On discharge the lithium-rich phase grows until the lithium-poor one is used up.
 
 ## Two phases with different structures
 
 A regular solution describes two phases that share one crystal structure and differ only in composition. Often the two phases have different structures, each with its own free energy curve, $\bar{G}_\alpha(X)$ and $\bar{G}_\beta(X)$. The construction is the same: the common tangent touches one curve at $X_\alpha$ and the other at $X_\beta$. Its slope sets the plateau potential. When the two phases are close to their end compositions, as FePO4 and LiFePO4 nearly are, the plateau potential is the free energy of the reaction between them, $\mathrm{FePO_4} + \mathrm{Li} \rightarrow \mathrm{LiFePO_4}$, divided by $-F$, as in Eq. [](#eq-ocv).
 
-Graphite fills in **stages**: at low lithium content the lithium occupies every few layers, and at higher content it fills the layers in between. Each pair of neighboring stages coexists over a range of composition. The voltage curve of graphite is therefore a series of plateaus joined by short sloping steps [@doi.org/10.1007/978-0-387-76424-5]. The [next page](phase-diagrams.md) follows the two-phase region as the temperature changes.
+Graphite fills in **stages** ([](#fig-graphite-staging)): at low lithium content the lithium occupies every few layers, and at higher content it fills the layers in between. Each pair of neighboring stages coexists over a range of composition. The voltage curve of graphite is therefore a series of plateaus joined by short sloping steps [@doi.org/10.1007/978-0-387-76424-5]. The [next page](phase-diagrams.md) follows the two-phase region as the temperature changes.
 
 % TODO (Colin): check Padhi 1997 and the graphite staging description.

@@ -17,14 +17,14 @@ releasing 285.83 kJ of heat per mole of hydrogen burned at constant pressure whe
 
 ## Fuel cell structure
 
-A fuel cell has two electrodes separated by an **electrolyte**, a material that conducts ions but not electrons. Fuel is fed to one electrode and oxygen, usually from air, to the other. The electrode where the fuel is oxidized (gives up electrons) is the **anode**, and the electrode where oxygen is reduced (gains electrons) is the **cathode**. Electrons released at the anode cannot cross the electrolyte and instead flow through an external circuit to the cathode, while ions cross the electrolyte to complete the circuit. [](#fig-fuel-cell-schematic) shows the two most developed designs.
+A fuel cell has two electrodes separated by an **electrolyte**, a material that conducts ions but not electrons. Fuel is fed to one electrode and oxygen, usually from air, to the other. The electrode where the fuel is oxidized (gives up electrons) is the **anode**, and the electrode where oxygen is reduced (gains electrons) is the **cathode**. Electrons released at the anode cannot cross the electrolyte and instead flow through an external circuit to the cathode, while ions cross the electrolyte to complete the circuit. [](#fig-fuel-cell-schematic) and [](#fig-sofc) show the two most developed designs.
 
-:::{figure} ../../assets/figures/fuel-cell-schematic.svg
+:::{figure} ../../assets/schematics/pem-fuel-cell.svg
 :label: fig-fuel-cell-schematic
-:alt: schematics of a proton exchange membrane fuel cell and a solid oxide fuel cell
+:alt: a PEM fuel cell cut open, with bipolar plates and flow channels, gas diffusion layers, catalyst layers, and the membrane, and an inset of platinum on carbon particles
 :width: 100%
 
-**Two fuel cells running the same reaction.** Left: in a proton exchange membrane (PEM) cell, H$^+$ ions (red) cross the membrane from anode to cathode. Right: in a solid oxide fuel cell (SOFC), O$^{2-}$ ions (blue) cross the ceramic electrolyte from cathode to anode. In both, electrons (gold) flow from anode to cathode through the external load.
+**A PEM fuel cell.** H2 (white) feeds the anode and O2 (blue) the cathode; H$^+$ ions (red) cross the membrane (tan) while electrons (gold) pass through the load, and the inset magnifies the platinum-on-carbon catalyst layer.
 :::
 
 In a **proton exchange membrane (PEM) fuel cell**, the electrolyte is a polymer membrane that conducts protons when it is wet, and the cell runs at about 60 to 80 °C with platinum catalysts on both electrodes [@doi.org/10.1002/9781119191766, chaps. 1, 2, and 9]. The two electrode reactions are
@@ -45,7 +45,23 @@ $$
 \end{aligned}
 $$
 
-Adding the two electrode reactions of either cell cancels the ions and electrons and leaves the overall reaction $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O}$. Two electrons pass through the external circuit for every molecule of H2 consumed. In a flame the same electrons move directly from hydrogen to oxygen as the molecules collide, and the energy appears as heat. In a fuel cell the electrolyte blocks that direct path, and the electrons can only reach the oxygen by doing work on the external load.
+:::{figure} ../../assets/schematics/sofc.svg
+:label: fig-sofc
+:alt: a solid oxide fuel cell cut open, with interconnects, a porous nickel and YSZ anode, a dense YSZ electrolyte, and a porous LSM cathode
+:width: 100%
+
+**A solid oxide fuel cell.** H2 (white) feeds the porous nickel and YSZ anode and O2 (blue) the porous LSM cathode; O$^{2-}$ ions (blue) cross the dense YSZ electrolyte while electrons (gold) pass through the load.
+:::
+
+Adding the two electrode reactions of either cell cancels the ions and electrons and leaves the overall reaction $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O}$. Two electrons pass through the external circuit for every molecule of H2 consumed. In a flame the same electrons move directly from hydrogen to oxygen as the molecules collide, and the energy appears as heat. In a fuel cell the electrolyte blocks that direct path, and the electrons can only reach the oxygen by doing work on the external load ([](#fig-flame-vs-fuel-cell)).
+
+:::{figure} ../../assets/schematics/flame-vs-fuel-cell.svg
+:label: fig-flame-vs-fuel-cell
+:alt: hydrogen burning in a flame beside a fuel cell lighting a lamp
+:width: 100%
+
+**A flame and a fuel cell.** In a flame (a), electrons (gold) pass directly from H2 (white) to O2 (blue) and the energy leaves as heat $Q$ (red); in a fuel cell (b), the electrolyte blocks that path and the electrons do work $W$ (gold) on the load.
+:::
 
 The high operating temperature of an SOFC speeds up the electrode reactions enough that no platinum is needed, and it lets the cell run on fuels other than hydrogen, such as carbon monoxide or methane, which a PEM cell cannot use directly. The low temperature of a PEM cell lets it start quickly, which suits vehicles. The [fuel cell voltage page](fuel-cell-voltage.md) shows that the operating temperature also changes the maximum voltage.
 

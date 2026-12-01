@@ -6,7 +6,9 @@
 // compression. A "temperature drop" slider makes the gas exchange heat across
 // a finite temperature difference with each reservoir (an endoreversible
 // engine), which generates entropy and lowers the second-law efficiency.
-// Sign convention: Q is heat added to the gas, W is work done by the gas.
+// Sign convention, as on the reader's Carnot cycle page: Q_H and Q_C are the
+// magnitudes of the heat absorbed at T_H and rejected at T_C per cycle, both
+// positive, and W = Q_H - Q_C is the net work done by the gas.
 // Animated; pauses off-screen.
 //
 //   :::{anywidget} ../../widgets/carnot-cycle.js
@@ -29,13 +31,13 @@ function cycle({ TH, TC, r, gamma, dT = 0, V1 = 10 }) {
   const T = [Th, Th, Tc, Tc];
   const P = V.map((v, i) => R * T[i] / (v * 1e-3) / 1e5);
   const Cv = R / (gamma - 1);
-  const QH = R * Th * Math.log(r);           // heat added on the hot isotherm
-  const QC = -R * Tc * Math.log(r);          // heat added on the cold isotherm (< 0)
-  const W = QH + QC;                         // first law over a cycle, dU = 0
+  const QH = R * Th * Math.log(r);           // heat absorbed on the hot isotherm
+  const QC = R * Tc * Math.log(r);           // heat rejected on the cold isotherm
+  const W = QH - QC;                         // first law over a cycle, dU = 0
   const eta = W / QH;
   const etaC = 1 - TC / TH;                  // Carnot limit between the reservoirs
   // entropy generated in the two finite-dT heat transfers, per cycle
-  const Sgen = QH * (1 / Th - 1 / TH) + (-QC) * (1 / TC - 1 / Tc);
+  const Sgen = QH * (1 / Th - 1 / TH) + QC * (1 / TC - 1 / Tc);
   return { TH, TC, Th, Tc, V, T, P, Cv, gamma, QH, QC, W, eta, etaC,
     etaII: eta / etaC, Sgen, lost: TC * Sgen, dS: R * Math.log(r) };
 }
@@ -114,9 +116,9 @@ function render({ model, el }) {
   <div class="w-btns"><button class="w-play"></button><span class="w-step"></span></div>
 </div>
 <div class="w-box">
-  <span>Q<sub>H</sub>, heat added at T<sub>H</sub> <b class="w-qh"></b></span>
-  <span>Q<sub>C</sub>, heat added at T<sub>C</sub> <b class="w-qc"></b></span>
-  <span>W, work done by the gas <b class="w-w w-big"></b></span>
+  <span>Q<sub>H</sub>, heat absorbed at T<sub>H</sub> <b class="w-qh"></b></span>
+  <span>Q<sub>C</sub>, heat rejected at T<sub>C</sub> <b class="w-qc"></b></span>
+  <span>net work W = Q<sub>H</sub> − Q<sub>C</sub> <b class="w-w w-big"></b></span>
   <span>η = W/Q<sub>H</sub> <b class="w-eta w-big"></b></span>
   <span>η<sub>Carnot</sub> = 1 − T<sub>C</sub>/T<sub>H</sub> <b class="w-etac"></b></span>
   <span>η<sub>II</sub> = η/η<sub>Carnot</sub> <b class="w-eta2"></b></span>
@@ -265,7 +267,10 @@ function render({ model, el }) {
       for (let i = 0; i < 4; i++) {
         const p = pathPoint(c, i);
         const tx = X(xs(p)) + (i === 0 || i === 3 ? -12 : 5), ty = Y(ys(p)) + (i < 2 ? -5 : 13);
-        g.fillStyle = k.panel; g.fillRect(tx - 1, ty - 10, 9, 12);
+        // the pads of states 1 and 4 run back to the axis, so a dashed
+        // reservoir line behind them cannot read as a minus sign
+        const x0 = i === 0 || i === 3 ? Math.min(tx - 1, mL - 1) : tx - 1;
+        g.fillStyle = k.panel; g.fillRect(x0, ty - 10, tx + 8 - x0, 12);
         g.fillStyle = k.mut; g.fillText(String(i + 1), tx, ty);
       }
       const p = pathPoint(c, st.s);

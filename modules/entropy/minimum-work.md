@@ -72,12 +72,12 @@ Because $\Delta U = 0$, the work put in leaves the system as heat to the reservo
 
 Equation [](#eq-min-work-complete) is a lower bound, and a reversible process that reaches it shows that the bound can be achieved in principle. [](#fig-semipermeable-pistons) shows one, built from two idealized **semipermeable pistons**. One piston passes N2 freely but blocks CO2; it starts at the right end of the container and moves left. The other passes CO2 but blocks N2; it starts at the left end and moves right. The two meet at the position that divides the container into volumes $xV$ and $(1-x)V$.
 
-:::{figure} ../../assets/figures/semipermeable-pistons.svg
+:::{figure} ../../assets/schematics/reversible-separation.svg
 :label: fig-semipermeable-pistons
-:alt: two semipermeable pistons separating a mixture of CO2 and N2 into two pure gases
+:alt: a cylinder of mixed CO2 and N2 on a reservoir at T0, with a piston permeable only to CO2 and one permeable only to N2 pushed slowly together until the two gases are separated
 :width: 100%
 
-**Reversible separation with semipermeable pistons.** CO2 molecules (red) and N2 molecules (blue) start mixed at total pressure $P$; a piston that passes only N2 (blue dashed) pushes the CO2 to the left while a piston that passes only CO2 (red dashed) pushes the N2 to the right, until each gas is pure at pressure $P$.
+**Reversible separation with semipermeable pistons.** Pistons that pass only CO2 (red) and only N2 (blue) are pushed slowly together with work $W_B$ and $W_A$ (gold arrows) until CO2 (red and gray) and N2 (blue) are each pure at $P$; the heat $Q$ (red arrow) goes to the reservoir at $T_0$.
 :::
 
 The N2 passes freely through the piston that blocks CO2, and that piston therefore feels only the CO2 pressure, the partial pressure $p_A = n_A RT/V'$, where $V'$ is the volume the CO2 is confined to at that moment. Pushed slowly at constant temperature, it compresses the CO2 from $V$ to $xV$ with a work input
