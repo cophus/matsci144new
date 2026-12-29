@@ -38,11 +38,11 @@ Every energy technology operates within limits set by thermodynamics. Separating
 
 We build classical thermodynamics from the first and second laws up to free energies, chemical potentials, and phase equilibria, and we apply each new idea to a real technology as soon as it is developed. The course has four modules, preceded by a short math review.
 
-0. [Math review](modules/review/math-review.md). Units, logarithms, partial derivatives, exact differentials, and the counting and bookkeeping used throughout the course.
-1. [{chem}`CO2` and entropy](modules/entropy/co2-problem.md). The first and second laws, entropy, and the entropy of mixing, applied to the minimum work needed to capture {chem}`CO2` from flue gas and from air.
-2. [Fuel cells and chemical equilibria](modules/fuel-cells/fuel-cells.md). Gibbs free energy, chemical potential, and chemical equilibrium, applied to the voltage, efficiency, and losses of fuel cells and electrolyzers.
-3. [Geothermal energy and heat engines](modules/heat-engines/carnot-cycle.md). Heat engines, heat pumps, the Carnot limit, irreversibility, and the phase equilibrium of water, applied to geothermal power plants.
-4. [Batteries and solid phase transformations](modules/batteries/energy-storage.md). Open-circuit voltage, configurational entropy, two-phase equilibrium, and particle-size effects, applied to lithium-ion battery electrodes.
+- **Module 0.** [Math review](modules/review/math-review.md). Units, logarithms, partial derivatives, exact differentials, and the counting and bookkeeping used throughout the course.
+- **Module 1.** [{chem}`CO2` and entropy](modules/entropy/co2-problem.md). The first and second laws, entropy, and the entropy of mixing, applied to the minimum work needed to capture {chem}`CO2` from flue gas and from air.
+- **Module 2.** [Fuel cells and chemical equilibria](modules/fuel-cells/fuel-cells.md). Gibbs free energy, chemical potential, and chemical equilibrium, applied to the voltage, efficiency, and losses of fuel cells and electrolyzers.
+- **Module 3.** [Geothermal energy and heat engines](modules/heat-engines/carnot-cycle.md). Heat engines, heat pumps, the Carnot limit, irreversibility, and the phase equilibrium of water, applied to geothermal power plants.
+- **Module 4.** [Batteries and solid phase transformations](modules/batteries/energy-storage.md). Open-circuit voltage, configurational entropy, two-phase equilibrium, and particle-size effects, applied to lithium-ion battery electrodes.
 
 The [appendices](appendix/thermo-reference.md) collect a one-page thermodynamics reference, tables of physical constants and thermodynamic data, and a bridge from thermodynamics to kinetics.
 
