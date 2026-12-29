@@ -26,10 +26,10 @@ const D = {
 };
 // per mole of fuel; prod lists the gaseous products and their coefficients
 const FUELS = {
-  h2g: { name: "H₂ → H₂O(g)", rxn: "H₂ + ½O₂ → H₂O(g)", fuel: "H₂", ne: 2, nu: { H2: -1, O2: -0.5, "H2O(g)": 1 }, prod: { "H₂O": 1 }, nO2: 0.5 },
-  h2l: { name: "H₂ → H₂O(l)", rxn: "H₂ + ½O₂ → H₂O(l)", fuel: "H₂", ne: 2, nu: { H2: -1, O2: -0.5, "H2O(l)": 1 }, prod: {}, nO2: 0.5, tmax: 373.15 },
-  co: { name: "CO → CO₂", rxn: "CO + ½O₂ → CO₂", fuel: "CO", ne: 2, nu: { CO: -1, O2: -0.5, CO2: 1 }, prod: { "CO₂": 1 }, nO2: 0.5 },
-  ch4: { name: "CH₄ → CO₂ + 2H₂O(g)", rxn: "CH₄ + 2O₂ → CO₂ + 2H₂O(g)", fuel: "CH₄", ne: 8, nu: { CH4: -1, O2: -2, CO2: 1, "H2O(g)": 2 }, prod: { "CO₂": 1, "H₂O": 2 }, nO2: 2 },
+  h2g: { name: "H_2 → H_2O(g)", rxn: "H_2 + ½O_2 → H_2O(g)", fuel: "H_2", ne: 2, nu: { H2: -1, O2: -0.5, "H2O(g)": 1 }, prod: { "H_2O": 1 }, nO2: 0.5 },
+  h2l: { name: "H_2 → H_2O(l)", rxn: "H_2 + ½O_2 → H_2O(l)", fuel: "H_2", ne: 2, nu: { H2: -1, O2: -0.5, "H2O(l)": 1 }, prod: {}, nO2: 0.5, tmax: 373.15 },
+  co: { name: "CO → CO_2", rxn: "CO + ½O_2 → CO_2", fuel: "CO", ne: 2, nu: { CO: -1, O2: -0.5, CO2: 1 }, prod: { "CO_2": 1 }, nO2: 0.5 },
+  ch4: { name: "CH_4 → CO_2 + 2H_2O(g)", rxn: "CH_4 + 2O_2 → CO_2 + 2H_2O(g)", fuel: "CH_4", ne: 8, nu: { CH4: -1, O2: -2, CO2: 1, "H2O(g)": 2 }, prod: { "CO_2": 1, "H_2O": 2 }, nO2: 2 },
 };
 for (const f of Object.values(FUELS)) {
   f.dH = 0; f.dS = 0;
@@ -37,6 +37,40 @@ for (const f of Object.values(FUELS)) {
   f.np = Object.values(f.prod).reduce((a, b) => a + b, 0);   // gas moles of product per fuel
 }
 const TLO = 298.15, THI = 1300;
+
+// Formulas and powers are written with _ for a subscript and ^ for a
+// superscript, each taking a run of digits, one sign, or a {group}:
+// "Cr_2O_3", "10^{−20}". html() escapes the text and turns them into <sub>
+// and <sup>; rich() draws them on a canvas with a smaller, shifted glyph.
+const TOK = /([_^])(\{[^}]*\}|[0-9]+|[+\-−])/g;
+const html = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(TOK, (_, k, t) => {
+  const tag = k === "_" ? "sub" : "sup";
+  return `<${tag}>${t.replace(/^\{|\}$/g, "")}</${tag}>`;
+});
+function rich(g, s, x, y, measureOnly = false) {
+  s = String(s);
+  const font = g.font, fm = /([\d.]+)px/.exec(font), px = fm ? +fm[1] : 12;
+  const small = font.replace(/[\d.]+px/, (px * 0.74).toFixed(1) + "px");
+  const segs = [];
+  let i = 0;
+  s.replace(TOK, (all, k, t, at) => {
+    if (at > i) segs.push([s.slice(i, at), 0]);
+    segs.push([t.replace(/^\{|\}$/g, ""), k === "_" ? 0.3 * px : -0.4 * px]);
+    i = at + all.length;
+    return all;
+  });
+  if (i < s.length) segs.push([s.slice(i), 0]);
+  let tw = 0;
+  for (const [t, dy] of segs) { g.font = dy ? small : font; tw += g.measureText(t).width; }
+  g.font = font;
+  if (measureOnly) return tw;
+  const al = g.textAlign;
+  let tx = al === "center" ? x - tw / 2 : al === "right" || al === "end" ? x - tw : x;
+  g.textAlign = "left";
+  for (const [t, dy] of segs) { g.font = dy ? small : font; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
+  g.font = font; g.textAlign = al;
+  return tw;
+}
 
 // gas partial pressures (bar) at fuel mole fraction x on the anode
 function anode(f, x) {
@@ -132,12 +166,12 @@ function render({ model, el }) {
   const sync = () => { clampT(); inT.value = st.T; inX.value = st.x; inT.max = FUELS[st.fuel].tmax ? 373 : 1300; };
   sync();
   const mk = (box, label, on) => {
-    const b = document.createElement("button"); b.textContent = label;
+    const b = document.createElement("button"); b.innerHTML = html(label);
     b.onclick = () => { on(); sync(); draw(); };
     root.querySelector(box).appendChild(b); return b;
   };
   const fB = Object.entries(FUELS).map(([key, f]) => [key, mk(".w-bf", f.name, () => { st.fuel = key; })]);
-  const oB = [["air, p_O₂ = 0.21 bar", 0.21], ["pure O₂", 1]].map(([n, p]) => [p, mk(".w-bo", n.replace("p_O₂", "pO₂"), () => { st.pO2 = p; })]);
+  const oB = [["air, 0.21 bar O_2", 0.21], ["pure O_2", 1]].map(([n, p]) => [p, mk(".w-bo", n, () => { st.pO2 = p; })]);
 
   const dark = () => document.documentElement.classList.contains("dark");
   let isD = dark();
@@ -162,19 +196,6 @@ function render({ model, el }) {
     g.clearRect(0, 0, w, h);
     g.font = "12px system-ui";
     return [g, w];
-  }
-  function parts(g, txt, x, y, align) {
-    g.textAlign = "left";
-    const segs = [];
-    txt.split(/(_\{[^}]*\})/).forEach(t => {
-      if (!t) return;
-      if (t.startsWith("_{")) segs.push([t.slice(2, -1), 9, 3]); else segs.push([t, 12, 0]);
-    });
-    let tw = 0;
-    for (const [t, fs] of segs) { g.font = fs + "px system-ui"; tw += g.measureText(t).width; }
-    let tx = align === "center" ? x - tw / 2 : align === "right" ? x - tw : x;
-    for (const [t, fs, dy] of segs) { g.font = fs + "px system-ui"; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
-    g.font = "12px system-ui";
   }
   const geo = {};
 
@@ -213,7 +234,7 @@ function render({ model, el }) {
         g.fillText((100 * e).toFixed(0) + "%", w - m.r + 5, Y(vt * e) + 4);
       }
       g.save(); g.translate(w - 8, m.t + (h - m.t - m.b) / 2); g.rotate(Math.PI / 2);
-      g.textAlign = "center"; parts(g, "fraction of −ΔH°", 0, 0, "center"); g.restore();
+      g.textAlign = "center"; g.fillText("fraction of −ΔH°", 0, 0); g.restore();
       g.save(); g.beginPath(); g.rect(m.l, m.t, w - m.l - m.r, h - m.t - m.b); g.clip();
       const line = (fn, col, lw, dash, ta, tb) => {
         g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []);
@@ -278,13 +299,13 @@ function render({ model, el }) {
       bar(10, "reversible fuel cell", wFC, k.acc);
       bar(42, "Carnot engine", wC, k.blue);
       g.fillStyle = k.mut; g.textAlign = "left";
-      g.fillText("kJ per mol " + f.fuel + " at " + T.toFixed(0) + " K; the full bar is −ΔH° = " + dH.toFixed(1) + " kJ/mol", m.l, h - 12);
+      rich(g, "kJ per mol " + f.fuel + " at " + T.toFixed(0) + " K; the full bar is −ΔH° = " + dH.toFixed(1) + " kJ/mol", m.l, h - 12);
     }
 
     // ---------- readouts ----------
-    const set = (q, t) => { root.querySelector(q).textContent = t; };
+    const set = (q, t) => { root.querySelector(q).innerHTML = html(t); };
     set(".w-tv", T.toFixed(0) + " K");
-    root.querySelector(".w-xl").textContent = hasGas ? f.fuel + " fraction of the anode gas" : "H₂ pressure (bar)";
+    root.querySelector(".w-xl").innerHTML = html(hasGas ? f.fuel + " fraction of the anode gas" : "H_2 pressure (bar)");
     const pr = anode(f, x);
     set(".w-xv", hasGas ? (100 * x).toFixed(1) + "% " + f.fuel + ", " + Object.keys(f.prod).map(kk => (100 * pr[kk]).toFixed(1) + "% " + kk).join(", ") : x.toFixed(3) + " bar");
     set(".w-rx", f.rxn);

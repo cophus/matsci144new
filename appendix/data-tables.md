@@ -20,16 +20,16 @@ The tables are for 298.15 K. At other temperatures, the simplest approximation t
 
 The $\Delta_f G^\circ$ column is computed as $\Delta_f H^\circ - T\Delta_f S^\circ$ at 298.15 K, where $\Delta_f S^\circ$ is the entropy of the compound minus the entropies of its elements. It agrees with the tabulated $\Delta_f G^\circ$ to within 0.2 kJ/mol for every entry.
 
-The values for H$_2$, O$_2$, N$_2$, C, H$_2$O, CO, CO$_2$, and NH$_3$ are the CODATA key values [@cox1989]. The values for CH$_4$ come from the NIST-JANAF tables [@chase1998], and the remaining entries from the CRC Handbook [@rumblecrc]. The NIST Chemistry WebBook [@doi.org/10.18434/T4D303] collects most of the same data online.
+The values for {chem}`H2`, {chem}`O2`, {chem}`N2`, C, {chem}`H2O`, CO, {chem}`CO2`, and {chem}`NH3` are the CODATA key values [@cox1989]. The values for {chem}`CH4` come from the NIST-JANAF tables [@chase1998], and the remaining entries from the CRC Handbook [@rumblecrc]. The NIST Chemistry WebBook [@doi.org/10.18434/T4D303] collects most of the same data online.
 
 ## Elements
 
 % BEGIN TABLE elements
 | Species | Phase | $\Delta_f H^\circ$ (kJ/mol) | $\bar{S}^\circ$ (J/(mol K)) | $\Delta_f G^\circ$ (kJ/mol) | $\bar{C}_P^\circ$ (J/(mol K)) |
 | --- | --- | --- | --- | --- | --- |
-| H$_{2}$ | g | 0 | 130.68 | 0 | 28.84 |
-| O$_{2}$ | g | 0 | 205.15 | 0 | 29.38 |
-| N$_{2}$ | g | 0 | 191.61 | 0 | 29.12 |
+| {chem}`H2` | g | 0 | 130.68 | 0 | 28.84 |
+| {chem}`O2` | g | 0 | 205.15 | 0 | 29.38 |
+| {chem}`N2` | g | 0 | 191.61 | 0 | 29.12 |
 | C | graphite | 0 | 5.74 | 0 | 8.52 |
 | Li | s | 0 | 29.12 | 0 | 24.86 |
 | Mg | s | 0 | 32.67 | 0 | 24.87 |
@@ -50,13 +50,13 @@ The values for H$_2$, O$_2$, N$_2$, C, H$_2$O, CO, CO$_2$, and NH$_3$ are the CO
 % BEGIN TABLE fuels
 | Species | Phase | $\Delta_f H^\circ$ (kJ/mol) | $\bar{S}^\circ$ (J/(mol K)) | $\Delta_f G^\circ$ (kJ/mol) | $\bar{C}_P^\circ$ (J/(mol K)) |
 | --- | --- | --- | --- | --- | --- |
-| H$_{2}$O | l | −285.83 | 69.95 | −237.14 | 75.30 |
-| H$_{2}$O | g | −241.83 | 188.84 | −228.58 | 33.58 |
+| {chem}`H2O` | l | −285.83 | 69.95 | −237.14 | 75.30 |
+| {chem}`H2O` | g | −241.83 | 188.84 | −228.58 | 33.58 |
 | CO | g | −110.53 | 197.66 | −137.17 | 29.14 |
-| CO$_{2}$ | g | −393.51 | 213.78 | −394.37 | 37.12 |
-| CH$_{4}$ | g | −74.87 | 186.25 | −50.76 | 35.69 |
-| CH$_{3}$OH | l | −239.20 | 126.80 | −166.79 | 81.10 |
-| NH$_{3}$ | g | −45.94 | 192.77 | −16.41 | 35.06 |
+| {chem}`CO2` | g | −393.51 | 213.78 | −394.37 | 37.12 |
+| {chem}`CH4` | g | −74.87 | 186.25 | −50.76 | 35.69 |
+| {chem}`CH3OH` | l | −239.20 | 126.80 | −166.79 | 81.10 |
+| {chem}`NH3` | g | −45.94 | 192.77 | −16.41 | 35.06 |
 % END TABLE fuels
 
 ## Oxides and carbonates
@@ -66,21 +66,21 @@ The values for H$_2$, O$_2$, N$_2$, C, H$_2$O, CO, CO$_2$, and NH$_3$ are the CO
 | --- | --- | --- | --- | --- | --- |
 | MgO | s | −601.60 | 26.95 | −569.31 | 37.20 |
 | CaO | s | −634.92 | 38.10 | −603.30 | 42.00 |
-| CaCO$_{3}$ | s, calcite | −1207.60 | 91.70 | −1129.08 | 83.50 |
-| Al$_{2}$O$_{3}$ | s, corundum | −1675.70 | 50.92 | −1582.26 | 79.04 |
-| SiO$_{2}$ | s, quartz | −910.70 | 41.46 | −856.29 | 44.43 |
-| TiO$_{2}$ | s, rutile | −944.00 | 50.62 | −888.77 | 55.00 |
-| Cr$_{2}$O$_{3}$ | s | −1139.70 | 81.20 | −1057.99 | 118.70 |
+| {chem}`CaCO3` | s, calcite | −1207.60 | 91.70 | −1129.08 | 83.50 |
+| {chem}`Al2O3` | s, corundum | −1675.70 | 50.92 | −1582.26 | 79.04 |
+| {chem}`SiO2` | s, quartz | −910.70 | 41.46 | −856.29 | 44.43 |
+| {chem}`TiO2` | s, rutile | −944.00 | 50.62 | −888.77 | 55.00 |
+| {chem}`Cr2O3` | s | −1139.70 | 81.20 | −1057.99 | 118.70 |
 | FeO | s, wüstite | −272.00 | 60.75 | −251.40 |  |
-| Fe$_{3}$O$_{4}$ | s, magnetite | −1118.40 | 146.40 | −1015.32 | 143.40 |
-| Fe$_{2}$O$_{3}$ | s, hematite | −824.20 | 87.40 | −742.24 | 103.90 |
+| {chem}`Fe3O4` | s, magnetite | −1118.40 | 146.40 | −1015.32 | 143.40 |
+| {chem}`Fe2O3` | s, hematite | −824.20 | 87.40 | −742.24 | 103.90 |
 | NiO | s | −239.70 | 37.99 | −211.54 | 44.30 |
-| Cu$_{2}$O | s | −168.60 | 93.14 | −146.02 | 63.60 |
+| {chem}`Cu2O` | s | −168.60 | 93.14 | −146.02 | 63.60 |
 | ZnO | s | −350.46 | 43.65 | −320.48 | 40.30 |
-| Ag$_{2}$O | s | −31.10 | 121.30 | −11.31 | 65.90 |
+| {chem}`Ag2O` | s | −31.10 | 121.30 | −11.31 | 65.90 |
 % END TABLE oxides
 
-Wüstite is nonstoichiometric, close to Fe$_{0.95}$O, and it is stable only above about 570 °C; the FeO entry is an approximation for the stoichiometric compound.
+Wüstite is nonstoichiometric, close to $\mathrm{Fe_{0.95}O}$, and it is stable only above about 570 °C; the FeO entry is an approximation for the stoichiometric compound.
 
 ## Phase changes of water
 

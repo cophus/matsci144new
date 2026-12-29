@@ -24,7 +24,7 @@ A fuel cell has two electrodes separated by an **electrolyte**, a material that 
 :alt: a PEM fuel cell cut open, with bipolar plates and flow channels, gas diffusion layers, catalyst layers, and the membrane, and an inset of platinum on carbon particles
 :width: 100%
 
-**A PEM fuel cell.** H2 (white) feeds the anode and O2 (blue) the cathode; H$^+$ ions (red) cross the membrane (tan) while electrons (gold) pass through the load, and the inset magnifies the platinum-on-carbon catalyst layer.
+**A PEM fuel cell.** Hydrogen feeds the anode and oxygen from air feeds the cathode. At the anode, hydrogen splits into H{sup}`+` ions, which cross the membrane, and electrons, which pass through the external load; the two meet with oxygen at the cathode to form water. Hydrogen is light gray, oxygen is blue, H{sup}`+` ions are red, the membrane is tan, and electrons are gold. The magnified circle shows the catalyst layer, made of carbon particles that carry platinum and are coated with ionomer.
 :::
 
 In a **proton exchange membrane (PEM) fuel cell**, the electrolyte is a polymer membrane that conducts protons when it is wet, and the cell runs at about 60 to 80 °C with platinum catalysts on both electrodes [@doi.org/10.1002/9781119191766, chaps. 1, 2, and 9]. The two electrode reactions are
@@ -50,17 +50,17 @@ $$
 :alt: a solid oxide fuel cell cut open, with interconnects, a porous nickel and YSZ anode, a dense YSZ electrolyte, and a porous LSM cathode
 :width: 100%
 
-**A solid oxide fuel cell.** H2 (white) feeds the porous nickel and YSZ anode and O2 (blue) the porous LSM cathode; O$^{2-}$ ions (blue) cross the dense YSZ electrolyte while electrons (gold) pass through the load.
+**A solid oxide fuel cell.** Hydrogen feeds the porous anode of nickel and YSZ, and oxygen from air feeds the porous LSM cathode. O{sup}`2−` ions cross the dense YSZ electrolyte from the cathode to the anode, where they react with hydrogen to form water, while electrons pass through the load. YSZ is zirconia doped with yttria, and LSM is lanthanum strontium manganite. Hydrogen is light gray, oxygen and O{sup}`2−` ions are blue, and electrons are gold.
 :::
 
-Adding the two electrode reactions of either cell cancels the ions and electrons and leaves the overall reaction $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O}$. Two electrons pass through the external circuit for every molecule of H2 consumed. In a flame the same electrons move directly from hydrogen to oxygen as the molecules collide, and the energy appears as heat. In a fuel cell the electrolyte blocks that direct path, and the electrons can only reach the oxygen by doing work on the external load ([](#fig-flame-vs-fuel-cell)).
+Adding the two electrode reactions of either cell cancels the ions and electrons and leaves the overall reaction $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O}$. Two electrons pass through the external circuit for every molecule of {chem}`H2` consumed. In a flame the same electrons move directly from hydrogen to oxygen as the molecules collide, and the energy appears as heat. In a fuel cell the electrolyte blocks that direct path, and the electrons can only reach the oxygen by doing work on the external load ([](#fig-flame-vs-fuel-cell)).
 
 :::{figure} ../../assets/schematics/flame-vs-fuel-cell.svg
 :label: fig-flame-vs-fuel-cell
 :alt: hydrogen burning in a flame beside a fuel cell lighting a lamp
 :width: 100%
 
-**A flame and a fuel cell.** In a flame (a), electrons (gold) pass directly from H2 (white) to O2 (blue) and the energy leaves as heat $Q$ (red); in a fuel cell (b), the electrolyte blocks that path and the electrons do work $W$ (gold) on the load.
+**A flame and a fuel cell.** In a flame, shown in panel (a), electrons pass directly from {chem}`H2` to {chem}`O2`, and the energy leaves as heat $Q$. In a fuel cell, shown in panel (b), the electrolyte blocks that direct path, so the electrons travel through the external load and the energy leaves as work $W$. Hydrogen is light gray, oxygen is blue, heat is red, and electrons and work are gold.
 :::
 
 The high operating temperature of an SOFC speeds up the electrode reactions enough that no platinum is needed, and it lets the cell run on fuels other than hydrogen, such as carbon monoxide or methane, which a PEM cell cannot use directly. The low temperature of a PEM cell lets it start quickly, which suits vehicles. The [fuel cell voltage page](fuel-cell-voltage.md) shows that the operating temperature also changes the maximum voltage.
@@ -79,7 +79,7 @@ $$
 W_{\mathrm{elec}} = n_e F \mathsf{V} ,
 $$ (eq-electrical-work)
 
-positive in our sign convention because the cell does work on its surroundings. For the hydrogen cell, $n_e = 2$ per mole of H2.
+positive in our sign convention because the cell does work on its surroundings. For the hydrogen cell, $n_e = 2$ per mole of {chem}`H2`.
 
 The same bookkeeping relates the current to the rate of reaction. A current $I$ carries charge at a rate of $I$ coulombs per second, and the reaction therefore proceeds at $I/(n_e F)$ moles per second. A current of 1 A therefore consumes hydrogen at $1/(2 \times 96{,}485) = 5.18 \times 10^{-6}$ mol/s, or 0.0376 g per hour, and the electrical power delivered is $P_{\mathrm{elec}} = I\mathsf{V}$.
 
@@ -129,4 +129,4 @@ $$
 \Delta_r G = \sum_i \nu_i \mu_i = \mu_{\mathrm{H_2O}} - \mu_{\mathrm{H_2}} - \tfrac{1}{2}\mu_{\mathrm{O_2}},
 $$
 
-with the stoichiometric coefficients $\nu_i$ positive for products and negative for reactants. Capturing CO2 in module 1 required work equal to the rise in its chemical potential. A fuel cell runs the other way: hydrogen and oxygen at high chemical potential become water at low chemical potential, and the fall in chemical potential is delivered as work. The [Gibbs free energy page](gibbs-energy.md) defines the chemical potential formally and shows how $\Delta_r G$ is computed, and the [fuel cell voltage page](fuel-cell-voltage.md) shows how it changes with the partial pressures of the gases and with temperature.
+with the stoichiometric coefficients $\nu_i$ positive for products and negative for reactants. Capturing {chem}`CO2` in module 1 required work equal to the rise in its chemical potential. A fuel cell runs the other way: hydrogen and oxygen at high chemical potential become water at low chemical potential, and the fall in chemical potential is delivered as work. The [Gibbs free energy page](gibbs-energy.md) defines the chemical potential formally and shows how $\Delta_r G$ is computed, and the [fuel cell voltage page](fuel-cell-voltage.md) shows how it changes with the partial pressures of the gases and with temperature.

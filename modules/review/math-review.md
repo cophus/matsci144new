@@ -68,7 +68,7 @@ e^{\varepsilon} &\approx 1 + \varepsilon .
 \end{aligned}
 $$
 
-For example, with $\varepsilon = -420 \times 10^{-6}$ (the mole fraction of CO2 in air, with a minus sign), $\ln(1 + \varepsilon) = -4.2009 \times 10^{-4}$, equal to $\varepsilon$ to four significant figures. The second limit is
+For example, with $\varepsilon = -420 \times 10^{-6}$ (the mole fraction of {chem}`CO2` in air, with a minus sign), $\ln(1 + \varepsilon) = -4.2009 \times 10^{-4}$, equal to $\varepsilon$ to four significant figures. The second limit is
 
 $$
 \lim_{x \to 0} x \ln x = 0,
@@ -274,13 +274,13 @@ The table below compares the approximation with the exact value. The relative er
 
 ## Moles, mass, and composition
 
-Thermodynamic quantities are usually written per mole, while engineering quantities such as emissions are usually given per kilogram or per tonne, and we convert between the two often. The amount of substance is $n = m/M$, where $m$ is the mass and $M$ the molar mass. Air, for example, is 78.08% N2, 20.95% O2, 0.93% Ar, and about 0.04% CO2 by mole, with a mean molar mass of 28.96 g/mol for dry air. The mole fraction $x_i = n_i / n$ and the mass fraction $w_i = m_i / m$ of a species $i$ are related by
+Thermodynamic quantities are usually written per mole, while engineering quantities such as emissions are usually given per kilogram or per tonne, and we convert between the two often. The amount of substance is $n = m/M$, where $m$ is the mass and $M$ the molar mass. Air, for example, is 78.08% {chem}`N2`, 20.95% {chem}`O2`, 0.93% Ar, and about 0.04% {chem}`CO2` by mole, with a mean molar mass of 28.96 g/mol for dry air. The mole fraction $x_i = n_i / n$ and the mass fraction $w_i = m_i / m$ of a species $i$ are related by
 
 $$
 w_i = x_i \frac{M_i}{\bar{M}},
 $$
 
-with $M_i$ the molar mass of species $i$ and $\bar{M}$ the mean molar mass of the mixture. For CO2 at a mole fraction of 420 ppm in air, the mass fraction is $420 \times 44.01 / 28.96 = 638$ ppm.
+with $M_i$ the molar mass of species $i$ and $\bar{M}$ the mean molar mass of the mixture. For {chem}`CO2` at a mole fraction of 420 ppm in air, the mass fraction is $420 \times 44.01 / 28.96 = 638$ ppm.
 
 Stoichiometry converts amounts through a balanced reaction. Burning methane follows
 
@@ -288,7 +288,7 @@ $$
 \mathrm{CH_4} + 2\,\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\,\mathrm{H_2O},
 $$
 
-so each mole of CH4 (16.04 g/mol) produces one mole of CO2 (44.01 g/mol). Burning 1 kg of methane, which is $1000/16.04 = 62.34$ mol, produces 62.34 mol or 2.744 kg of CO2. If the oxygen comes from air, approximated as 21% O2 and 79% N2 by mole, each mole of O2 brings $79/21 = 3.76$ mol of N2, which passes through the flame unreacted. Burning one mole of CH4 with exactly enough air therefore produces 1 mol CO2, 2 mol H2O, and $2 \times 3.76 = 7.52$ mol N2. The CO2 mole fraction is $1/10.52 = 9.5\%$ in the hot gas, and $1/8.52 = 11.7\%$ after the water condenses. Real gas turbines burn with a large excess of air, which dilutes the CO2 further; module 1 shows why this dilution raises the minimum work of capturing it.
+so each mole of {chem}`CH4` (16.04 g/mol) produces one mole of {chem}`CO2` (44.01 g/mol). Burning 1 kg of methane, which is $1000/16.04 = 62.34$ mol, produces 62.34 mol or 2.744 kg of {chem}`CO2`. If the oxygen comes from air, approximated as 21% {chem}`O2` and 79% {chem}`N2` by mole, each mole of {chem}`O2` brings $79/21 = 3.76$ mol of {chem}`N2`, which passes through the flame unreacted. Burning one mole of {chem}`CH4` with exactly enough air therefore produces 1 mol {chem}`CO2`, 2 mol {chem}`H2O`, and $2 \times 3.76 = 7.52$ mol {chem}`N2`. The {chem}`CO2` mole fraction is $1/10.52 = 9.5\%$ in the hot gas, and $1/8.52 = 11.7\%$ after the water condenses. Real gas turbines burn with a large excess of air, which dilutes the {chem}`CO2` further; module 1 shows why this dilution raises the minimum work of capturing it.
 
 ## Numerical hygiene
 

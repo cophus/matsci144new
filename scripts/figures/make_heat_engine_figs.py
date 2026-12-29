@@ -1,7 +1,6 @@
 """Module 3 figures: Carnot cycle on P-V and T-S,
-Carnot stacking proof, G(T) of water, water and CO2 phase diagrams, van der
-Waals isotherms, CO2 compressibility and storage density, vapor-compression
-heat pump cycle, endoreversible power, geothermal plant schematics,
+Carnot stacking proof, G(T) of water, van der Waals isotherms, CO2
+compressibility and storage density, vapor-compression heat pump cycle, endoreversible power, geothermal plant schematics,
 the finite-source limit, the single-flash plant, and the binary heat exchanger.
 Fluid data come from nist_data.py (NIST WebBook tables in scripts/figures/nist).
 
@@ -206,66 +205,8 @@ fig.tight_layout()
 save(fig, "water-g-of-t.svg")
 
 
-# ---- 4. Water and CO2 phase diagrams ---------------------------------------
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.8))
-w = nd.sat("water")
-Tt, Pt = nd.WATER_TRIPLE
-Tcw, Pcw = nd.WATER_CRIT
-Tsub = np.linspace(200, Tt, 200)
-Tmel = np.linspace(251.165, Tt, 200)
-a1.semilogy(Tsub - 273.15, nd.water_sublimation_P(Tsub) * 10, color=st.BLUE, lw=2.2)
-a1.semilogy(Tmel - 273.15, nd.water_melting_P(Tmel) * 10, color=st.GREEN, lw=2.2)
-a1.semilogy(np.r_[Tt, w["T_K"]] - 273.15, np.r_[Pt, w["P_MPa"]] * 10, color=st.ACCENT, lw=2.2)
-a1.plot(Tt - 273.15, Pt * 10, "o", color=st.TEXT, ms=6)
-a1.plot(Tcw - 273.15, Pcw * 10, "o", color=st.TEXT, ms=6)
-a1.axhline(1.01325, color=st.GRAY, lw=0.9, ls="--")
-a1.text(-68, 1.4, "1 atm", fontsize=10)
-a1.text(12, 4e-4, "triple point\n0.01 °C, 0.0061 bar", fontsize=10)
-a1.text(Tcw - 273.15 - 5, 400, "critical point\n374 °C, 221 bar", fontsize=10, ha="right")
-a1.text(-45, 30, "ice", fontsize=13)
-a1.text(150, 300, "liquid", fontsize=13)
-a1.text(200, 0.05, "vapor", fontsize=13)
-a1.set_xlim(-75, 420)
-a1.set_ylim(1e-5, 1e4)
-a1.set_xlabel("temperature (°C)")
-a1.set_ylabel("pressure (bar)")
-a1.set_title(r"(a) water", fontsize=12, loc="left")
+# ---- 4. van der Waals isotherms of CO2 -------------------------------------
 c = nd.sat("co2")
-Tt, Pt = nd.CO2_TRIPLE
-Tcc, Pcc = nd.CO2_CRIT
-Tsub = np.linspace(150, Tt, 200)
-Tmel = np.linspace(Tt, 330, 200)
-a2.add_patch(Rectangle((Tcc - 273.15, Pcc * 10), 80, 1e4, color=st.GOLD, alpha=0.12, lw=0))
-a2.semilogy(Tsub - 273.15, nd.co2_sublimation_P(Tsub) * 10, color=st.BLUE, lw=2.2)
-a2.semilogy(Tmel - 273.15, nd.co2_melting_P(Tmel) * 10, color=st.GREEN, lw=2.2)
-a2.semilogy(c["T_K"] - 273.15, c["P_MPa"] * 10, color=st.ACCENT, lw=2.2)
-a2.plot(Tt - 273.15, Pt * 10, "o", color=st.TEXT, ms=6)
-a2.plot(Tcc - 273.15, Pcc * 10, "o", color=st.TEXT, ms=6)
-a2.axhline(1.01325, color=st.GRAY, lw=0.9, ls="--")
-a2.text(-118, 1.3, "1 atm", fontsize=10)
-# storage geotherm: 15 C + 25 C/km, hydrostatic pressure
-z = np.linspace(0, 3000, 200)
-a2.semilogy(15 + 0.025 * z, (0.101325 + 9.81e-3 * z) * 10, color=st.GOLD, lw=2.2, ls="--")
-for zz in (1000, 2000, 3000):
-    a2.plot(15 + 0.025 * zz, (0.101325 + 9.81e-3 * zz) * 10, "o", color=st.GOLD, ms=5)
-    a2.text(15 + 0.025 * zz + 2, (0.101325 + 9.81e-3 * zz) * 10 * 0.62, "%d km" % (zz // 1000),
-            fontsize=10, color=st.GOLD)
-a2.text(-50, 1.4, "triple point\n−56.6 °C, 5.18 bar", fontsize=10)
-a2.text(25, 150, "critical point\n31.0 °C, 73.8 bar", fontsize=10, ha="right")
-a2.text(37, 3000, "supercritical", fontsize=10.5, color=st.GOLD)
-a2.text(-110, 300, "solid", fontsize=13)
-a2.text(-30, 1000, "liquid", fontsize=13)
-a2.text(-20, 0.08, "vapor", fontsize=13)
-a2.set_xlim(-120, 95)
-a2.set_ylim(1e-2, 1e4)
-a2.set_xlabel("temperature (°C)")
-a2.set_ylabel("pressure (bar)")
-a2.set_title(r"(b) carbon dioxide", fontsize=12, loc="left")
-fig.tight_layout()
-save(fig, "phase-diagrams.svg")
-
-
-# ---- 5. van der Waals isotherms of CO2 -------------------------------------
 Tcc, Pcc = nd.CO2_CRIT
 Pcc *= 1e6
 a_w = 27 * R ** 2 * Tcc ** 2 / (64 * Pcc)
@@ -317,7 +258,7 @@ save(fig, "vdw-isotherms.svg")
 print("vdW 280 K coexistence: %.3f MPa" % (P0 / 1e6))
 
 
-# ---- 6. CO2 compressibility and storage density -----------------------------
+# ---- 5. CO2 compressibility and storage density -----------------------------
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.5))
 for T, col_ in [(310, st.ACCENT), (350, st.BLUE)]:
     d = nd.single_phase(nd.load("co2_isotherm_%dK.tsv" % T))
@@ -351,7 +292,7 @@ fig.tight_layout()
 save(fig, "co2-compressibility.svg")
 
 
-# ---- 7. Vapor-compression cycle of R-134a on T-s and P-h -------------------
+# ---- 6. Vapor-compression cycle of R-134a on T-s and P-h -------------------
 r = nd.sat("r134a")
 pts = nd.load("r134a_sat_points.tsv")
 ib = nd.load("r134a_isobar_1p15992MPa.tsv")
@@ -421,7 +362,7 @@ fig.tight_layout()
 save(fig, "vapor-compression-cycle.svg")
 
 
-# ---- 8. Endoreversible engine: T-S and power against efficiency ------------
+# ---- 7. Endoreversible engine: T-S and power against efficiency ------------
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
 dS = R * math.log(2)
 a1.axhline(500, color=st.ACCENT, lw=1.4, ls=":")
@@ -464,7 +405,7 @@ fig.tight_layout()
 save(fig, "endoreversible-power.svg")
 
 
-# ---- 9. Geothermal plant schematics ----------------------------------------
+# ---- 8. Geothermal plant schematics ----------------------------------------
 fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.8))
 HOT, COLD, STEAM, ORC = st.ACCENT, st.BLUE, st.GOLD, st.GREEN
 
@@ -542,7 +483,7 @@ fig.tight_layout()
 save(fig, "geothermal-plants.svg")
 
 
-# ---- 10. Finite-source limit -----------------------------------------------
+# ---- 9. Finite-source limit -----------------------------------------------
 w = nd.sat("water")
 S_ = lambda T: nd.sat_at("water", T, w)
 d0 = S_(T0)
@@ -566,7 +507,7 @@ fig.tight_layout()
 save(fig, "finite-source.svg")
 
 
-# ---- 11. Single-flash plant on T-s and work against separator temperature ---
+# ---- 10. Single-flash plant on T-s and work against separator temperature ---
 Tr = 523.15
 dr = S_(Tr)
 hr, sr = dr["h_l"], dr["s_l"]
@@ -625,7 +566,7 @@ fig.tight_layout()
 save(fig, "flash-plant.svg")
 
 
-# ---- 12. Binary plant heat exchanger ----------------------------------------
+# ---- 11. Binary plant heat exchanger ----------------------------------------
 bi, bo = S_(423.15), S_(343.15)
 qb = bi["h_l"] - bo["h_l"]
 qq = np.linspace(0, qb, 100)

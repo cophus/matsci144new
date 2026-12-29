@@ -13,7 +13,7 @@ Temperature rises with depth, typically by 25 to 30 °C per km in continental cr
 :alt: a geothermal field in cross-section with hot rock at depth, a permeable reservoir under an impermeable cap rock, recharge along faults, and production and injection wells
 :width: 100%
 
-**A hydrothermal reservoir.** Rain recharges the reservoir along faults (blue arrows), the water is heated by hot rock beneath the cap rock, and it is brought up a production well (red) and returned down an injection well (purple).
+**A hydrothermal reservoir.** Rain soaks into the ground and recharges the reservoir along faults, and the water is heated by hot rock beneath an impermeable cap rock. A production well brings the hot water up to the power plant, and an injection well returns it to the reservoir. The recharge is shown by blue arrows, the production well is red, and the injection well is purple.
 :::
 
 ## Types of geothermal plant
@@ -25,7 +25,7 @@ Temperature rises with depth, typically by 25 to 30 °C per km in continental cr
 :alt: schematics of dry steam, single flash, and binary geothermal power plants
 :width: 100%
 
-**Three types of geothermal power plant.** (a) Dry steam: steam (gold) from the well drives the turbine directly, and the condensate (blue) is reinjected. (b) Single flash: hot liquid brine (red) partly boils, a separator sends the steam to the turbine, and the separated brine and condensate are reinjected. (c) Binary: the brine heats a separate working fluid (green) in a heat exchanger, and the working fluid runs a closed cycle through a turbine, condenser, and pump.
+**Three types of geothermal power plant.** Panel (a) is a dry-steam plant, in which steam from the well drives the turbine directly and the condensate is reinjected. Panel (b) is a single-flash plant, in which hot liquid brine partly boils, a separator sends the steam to the turbine, and the separated brine and the condensate are reinjected. Panel (c) is a binary plant, in which the brine heats a separate working fluid in a heat exchanger, and the working fluid runs a closed cycle through a turbine, a condenser, and a pump. Steam is gold, condensate is blue, brine is red, and the working fluid is green.
 :::
 
 - **Dry steam plants** use reservoirs that produce steam with little liquid. The steam is piped from the wells to the turbine. Such reservoirs are rare. The Larderello field in Italy, where geothermal steam first generated electricity in 1904, and The Geysers in California are the main examples [@doi.org/10.1016/C2014-0-02885-7].
@@ -95,7 +95,7 @@ which is 16.6% of the heat released in cooling to 25 °C. A reversible engine th
 :alt: Carnot efficiency and the finite-source limit against brine temperature
 :width: 70%
 
-**The finite-source limit.** Maximum fraction of the heat released by brine cooling to 25 °C that can become work: the Carnot efficiency at the brine inlet temperature (red), the flow exergy over the heat from NIST water data (blue), and Eq. [](#eq-finite-source-ratio) with constant heat capacity (blue dashed).
+**The finite-source limit.** The plot shows the largest fraction of the heat released by brine, as it cools to 25 °C, that can be turned into work, against the brine inlet temperature. The red curve is the Carnot efficiency at the brine inlet temperature. The blue curve is the flow exergy of the brine divided by the heat it releases, from NIST water data, and the blue dashed curve is Eq. [](#eq-finite-source-ratio) with a constant heat capacity.
 :::
 
 ### Second-law efficiency of a geothermal plant
@@ -117,7 +117,7 @@ Eq. [](#eq-second-law-efficiency-produce) with $W_{\mathrm{max}} = e$. In the ge
 :alt: a single-flash geothermal plant with production well, separator, turbine and generator, condenser, cooling tower, and injection well above the reservoir
 :width: 100%
 
-**A single-flash plant.** Hot brine (red) flashes as it rises in the production well, the separator sends steam (gold) to the turbine and generator, the condenser rejects heat through cooling water (blue) to the cooling tower, and the separated brine and condensate return down the injection well (purple).
+**A single-flash plant.** Hot brine flashes, or partly boils, as it rises in the production well. The separator sends the steam to the turbine and generator, the condenser rejects heat to cooling water from the cooling tower, and the separated brine and the condensate return down the injection well. Brine is red, steam is gold, cooling water is blue, and the injection well is purple.
 :::
 
 Take a reservoir whose fluid reaches the surface as saturated liquid at 250 °C. The separator runs at 150 °C, the condenser at 50 °C, and the turbine has an isentropic efficiency of 0.85. These are assumed values for the example, and the states are numbered as in [](#fig-flash-plant)a. All properties are from the NIST water data [@lemmonfluid].
@@ -153,7 +153,7 @@ The flow exergy of the geofluid at state 1, with the dead state at 25 °C, is $e
 :alt: single-flash plant on a temperature-entropy diagram, and work against separator temperature
 :width: 100%
 
-**A single-flash plant from a 250 °C resource.** (a) States of the geofluid on the T-s diagram of water: flashing (red dashed) from the reservoir liquid 1 to the mixture 2, which separates into brine 3 and steam 4; expansion in the turbine (gold) to 5; condensation (blue) to 6; the gray curve is the saturation dome. (b) Work per kg of geofluid against the separator temperature for an isentropic turbine (gray dashed) and a turbine efficiency of 0.85 (red), with the maxima marked and the mean of the resource and condenser temperatures dotted.
+**A single-flash plant from a 250 °C resource.** Panel (a) follows the geofluid on the T-s diagram of water. It flashes from the reservoir liquid at state 1 to the liquid-vapor mixture at state 2, which separates into brine at state 3 and steam at state 4, and the steam expands in the turbine to state 5 and condenses to state 6. Flashing is the red dashed line, the turbine expansion is gold, condensation is blue, and the gray curve is the saturation dome. Panel (b) shows the work per kilogram of geofluid against the separator temperature. The gray dashed curve is for an isentropic turbine and the red curve is for a turbine efficiency of 0.85, with the maxima marked, and the dotted line is the mean of the resource and condenser temperatures.
 :::
 
 ### Choosing the separator temperature
@@ -184,7 +184,7 @@ The heat exchanger of a binary plant ([](#fig-geothermal-binary-plant)) raises a
 :alt: a binary geothermal plant with brine passing through a heat exchanger and a working fluid loop through turbine, air-cooled condenser, and pump
 :width: 100%
 
-**A binary plant.** Brine (red) from the production well heats a working fluid (green) in the heat exchanger and returns down the injection well (purple), while the working fluid runs a closed loop through the turbine, an air-cooled condenser, and a pump; work $W$ is gold.
+**A binary plant.** Brine from the production well heats a separate working fluid in the heat exchanger and returns down the injection well. The working fluid runs a closed loop through the turbine, an air-cooled condenser, and a pump, and the turbine drives a generator. Brine is red, the working fluid is green, the injection well is purple, and work $W$ is gold.
 :::
 
 Consider brine that enters a binary plant at 150 °C and is reinjected at 70 °C. From the NIST data, it gives up $q = 339.1$ kJ/kg and its flow exergy falls from 87.7 to 13.0 kJ/kg, a drop of 74.8 kJ/kg [@lemmonfluid]. [](#fig-binary-hx) compares two working fluids that each stay at least 5 K colder than the brine.
@@ -194,25 +194,25 @@ Consider brine that enters a binary plant at 150 °C and is reinjected at 70 °C
 :alt: temperature against heat transferred in the heat exchanger of a binary plant
 :width: 70%
 
-**Temperature profiles in a binary plant heat exchanger.** Brine cooling from 150 °C to 70 °C (red), a working fluid boiling at a single temperature of 65 °C (blue), and a working fluid heated from 65 °C to 145 °C with the same heat capacity as the brine (green); the shaded gaps are the temperature differences across which heat flows.
+**Temperature profiles in a binary plant heat exchanger.** The plot shows temperature against the heat transferred per kilogram of brine, for the brine and for two working fluids. The brine, in red, cools from 150 °C to 70 °C. One working fluid, in blue, boils at a single temperature of 65 °C, and the other, in green, is heated from 65 °C to 145 °C with the same heat capacity as the brine. The shaded gaps are the temperature differences across which heat flows.
 :::
 
 A working fluid that absorbs all of the heat while boiling at 65 °C receives exergy $q(1 - T_0/T) = (339.1)(1 - 298.15/338.15) = 40.1$ kJ/kg. The heat exchanger destroys the remaining 34.6 kJ/kg, almost half of the exergy the brine gives up. The entropy balance gives the same number: the brine loses 0.8867 kJ/(kg K) of entropy, the working fluid gains $339.1/338.15 = 1.0028$ kJ/(kg K), and $T_0 s_{\mathrm{gen}} = (298.15)(0.1162) = 34.6$ kJ/kg.
 
-A working fluid whose temperature rises as it absorbs heat, from 65 °C to 145 °C in step with the brine, keeps the temperature difference at 5 K everywhere. Its entropy rises by $c\ln(418.15/338.15) = (4.239)(0.2123) = 0.900$ kJ/(kg K), where $c = 339.1/80 = 4.239$ kJ/(kg K) is the mean heat capacity of the brine over the range, and $T_0 s_{\mathrm{gen}} = (298.15)(0.900 - 0.8867) = 4.0$ kJ/kg. The exchanger now passes on 70.7 of the 74.8 kJ/kg. Real binary cycles approach this by preheating the liquid working fluid before it boils, by running above the critical pressure of the working fluid so that it never boils at a fixed temperature, or by using a mixture whose boiling temperature rises as it evaporates, such as ammonia and water [@doi.org/10.1016/C2014-0-02885-7]. The same matching problem leads to the transcritical CO2 heat pumps of the [heat pumps page](heat-pumps.md#refrigerant-choice).
+A working fluid whose temperature rises as it absorbs heat, from 65 °C to 145 °C in step with the brine, keeps the temperature difference at 5 K everywhere. Its entropy rises by $c\ln(418.15/338.15) = (4.239)(0.2123) = 0.900$ kJ/(kg K), where $c = 339.1/80 = 4.239$ kJ/(kg K) is the mean heat capacity of the brine over the range, and $T_0 s_{\mathrm{gen}} = (298.15)(0.900 - 0.8867) = 4.0$ kJ/kg. The exchanger now passes on 70.7 of the 74.8 kJ/kg. Real binary cycles approach this by preheating the liquid working fluid before it boils, by running above the critical pressure of the working fluid so that it never boils at a fixed temperature, or by using a mixture whose boiling temperature rises as it evaporates, such as ammonia and water [@doi.org/10.1016/C2014-0-02885-7]. The same matching problem leads to the transcritical {chem}`CO2` heat pumps of the [heat pumps page](heat-pumps.md#refrigerant-choice).
 
 The 13.0 kJ/kg left in the reinjected brine is lost as well. The reinjection temperature is often set by the minerals dissolved in the brine, mainly silica, which precipitate and clog pipes and wells if the brine is cooled too far [@doi.org/10.1016/C2014-0-02885-7].
 
-## Geothermal fluids and CO2
+## Geothermal fluids and {chem}`CO2`
 
-Geothermal fluids carry dissolved gases, mainly CO2 and some H2S, which separate from the steam and leave a flash or dry steam plant through the condenser. A geothermal plant therefore emits some CO2, although far less per kilowatt-hour than a fossil-fuel plant. At the Hellisheiði plant in Iceland, the CarbFix project ([](#fig-carbfix)) dissolves the CO2 and H2S from the plant in water and injects them into basalt, where most of the CO2 reacted to form carbonate minerals within two years [@doi.org/10.1126/science.aad8132]. The project ties this module back to module 1: the same rock formations that store heat can store captured CO2.
+Geothermal fluids carry dissolved gases, mainly {chem}`CO2` and some {chem}`H2S`, which separate from the steam and leave a flash or dry steam plant through the condenser. A geothermal plant therefore emits some {chem}`CO2`, although far less per kilowatt-hour than a fossil-fuel plant. At the Hellisheiði plant in Iceland, the CarbFix project ([](#fig-carbfix)) dissolves the {chem}`CO2` and {chem}`H2S` from the plant in water and injects them into basalt, where most of the {chem}`CO2` reacted to form carbonate minerals within two years [@doi.org/10.1126/science.aad8132]. The project ties this module back to module 1: the same rock formations that store heat can store captured {chem}`CO2`.
 
 :::{figure} ../../assets/schematics/carbfix.svg
 :label: fig-carbfix
 :alt: CO2 and H2S from a geothermal plant dissolved in water and injected into basalt, with an inset of carbonate minerals growing in the pores
 :width: 100%
 
-**CO2 storage in basalt.** CO2 and H2S (orange) from a geothermal plant are dissolved in water (blue) and injected into basalt (purple plume), where carbonate minerals (white) grow in the pores.
+**{chem}`CO2` storage in basalt.** {chem}`CO2` and {chem}`H2S` from a geothermal plant are dissolved in water and injected into basalt, where they react with the rock and carbonate minerals grow in the pores. The magnified circle shows the minerals forming. The dissolved gases are orange, water is blue, the injected plume is purple, and the carbonate minerals are white.
 :::
 
 % TODO (Colin): check the references, the geothermal gradient and reservoir ranges attributed to DiPippo 2016, the 150 °C binary-plant threshold, and the CarbFix summary against Matter 2016.

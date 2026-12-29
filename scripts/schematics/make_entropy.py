@@ -18,6 +18,7 @@ COLD_RES = mix(BLUE, GRAY, 0.35)
 N2C = BLUE                       # N2 and other gases
 CO2C = ACCENT                    # CO2
 CORK = "#a07a52"
+RED_TEXT = "#d4473f"             # red for labels, readable on both themes
 
 
 def n2(dr, x, y, r=6.0, angle=0.0):
@@ -57,22 +58,21 @@ def sand_pile(dr, cx, base_y, half_w, rows, seed=0, r=3.4):
         n = max(1, int(2 * w / (2.05 * r)))
         xs = np.linspace(cx - w + r, cx + w - r, n) + rng.uniform(-0.6, 0.6, n)
         for x in xs:
-            c = mix(SAND, "#ffffff", rng.uniform(-0.05, 0.12)) if rng.random() > 0.5 else darken(SAND, rng.uniform(0, 0.12))
-            dr.circle(x, y + rng.uniform(-0.5, 0.5), r, fill=c, stroke=darken(SAND, 0.35), sw=0.6)
+            dr.circle(x, y + rng.uniform(-0.5, 0.5), r, fill=SAND, stroke=darken(SAND, 0.4), sw=0.6)
     return base_y - r - (rows - 1) * 1.75 * r - r
 
 
 def cylinder(dr, cx, top, base, bore=140, wall=11):
     """Vertical steel cylinder in cross-section: two walls and a conducting base."""
     for x in (cx - bore / 2 - wall, cx + bore / 2):
-        dr.rect(x, top, wall, base - top, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=1)
+        dr.rect(x, top, wall, base - top, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1)
     # conducting base plate
     dr.rect(cx - bore / 2 - wall, base, bore + 2 * wall, 10,
-            fill=dr.cyl_h("#b07850"), stroke=darken("#b07850", 0.4), sw=1)
+            fill="#b07850", stroke=darken("#b07850", 0.4), sw=1)
 
 
 def piston(dr, cx, y, bore=140, h=18):
-    dr.rect(cx - bore / 2 + 1, y, bore - 2, h, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.4), sw=1, rx=2)
+    dr.rect(cx - bore / 2 + 1, y, bore - 2, h, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1, rx=2)
 
 
 def dimension(dr, x, y_top, y_bot, label):
@@ -100,7 +100,7 @@ def free_vs_reversible_expansion():
         dr.path(d, fill=ins, stroke=darken(INSULATION, 0.45), sw=1.2, fill_rule="evenodd")
         cy0, cy1 = y0 + wall, y1 - wall
         if not after:
-            dr.rect(cx - 4, cy0, 8, cy1 - cy0, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=0.8)
+            dr.rect(cx - 4, cy0, 8, cy1 - cy0, fill=STEEL, stroke=darken(STEEL, 0.4), sw=0.8)
             gas(dr, x0 + wall, cy0, cx - 4, cy1, 13, seed=3)
             dr.text("vacuum", (cx + 4 + x1 - wall) / 2, (cy0 + cy1) / 2)
         else:
@@ -129,7 +129,7 @@ def free_vs_reversible_expansion():
     bore = 140
     h_V = 85
     res_top, res_bot = base + 10, base + 52
-    dr.rect(40, res_top, W - 80, res_bot - res_top, fill=dr.cyl_h(RESERVOIR),
+    dr.rect(40, res_top, W - 80, res_bot - res_top, fill=RESERVOIR,
             stroke=darken(RESERVOIR, 0.35), sw=1.2, rx=4)
     dr.text("reservoir at 298 K", W / 2, (res_top + res_bot) / 2, color="#ffffff")
 
@@ -146,7 +146,7 @@ def free_vs_reversible_expansion():
             dr.block_arrow((cx - 30, res_bot - 8), (cx - 30, base - 40), ACCENT, shaft=13, head=28, head_len=20)
             dr.text("$Q$", cx - 52, base - 30, color=ACCENT, size=19)
             dr.block_arrow((cx + 45, pile_top + 4), (cx + 45, top - 2), GOLD, shaft=13, head=28, head_len=18)
-            dr.text("$W$", cx + 66, top - 4, color=GOLD, size=19, anchor="start")
+            dr.text("$W$", cx + 92, top + 12, color=GOLD, size=19, anchor="start")
 
     # labels on the left of the first cylinder
     gtop = base - h_V
@@ -173,8 +173,7 @@ def gas_box(dr, x0, y0, w, h, wall=9):
     """Rigid steel box in cross-section; returns the interior rectangle."""
     d = (f"M{x0},{y0}H{x0 + w}V{y0 + h}H{x0}Z "
          f"M{x0 + wall},{y0 + wall}V{y0 + h - wall}H{x0 + w - wall}V{y0 + wall}Z")
-    dr.path(d, fill=dr.linear([(0, lighten(STEEL, 0.2)), (1, darken(STEEL, 0.2))], 0, 0, 1, 1),
-            stroke=darken(STEEL, 0.45), sw=1.1, fill_rule="evenodd")
+    dr.path(d, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1.2, fill_rule="evenodd")
     dr.rect(x0 + wall, y0 + wall, w - 2 * wall, h - 2 * wall, fill=BLUE, opacity=0.07)
     return x0 + wall, y0 + wall, x0 + w - wall, y0 + h - wall
 
@@ -198,7 +197,7 @@ def partial_pressure_box():
     for cx, s, rd, rt, t1, t2 in zip(centers, show, reading, rtext, title, sub):
         x0 = cx - bw / 2
         # gauge on a short stub
-        dr.rect(cx - 5, by - 26, 10, 26, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
+        dr.rect(cx - 5, by - 26, 10, 26, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
         dr.gauge(cx, by - 52, 27, rd)
         dr.text(rt, cx + 40, by - 52, anchor="start", size=18)
         ix, iy, _, _ = gas_box(dr, x0, by, bw, bh)
@@ -214,19 +213,16 @@ def partial_pressure_box():
 
 
 def tree(dr, x, ground, h, seed):
-    dr.rect(x - 4, ground - h * 0.45, 8, h * 0.45, fill=dr.cyl_v("#7a5a3c"), stroke=darken("#7a5a3c", 0.4), sw=0.8)
+    dr.rect(x - 4, ground - h * 0.45, 8, h * 0.45, fill="#7a5a3c", stroke=darken("#7a5a3c", 0.4), sw=0.8)
     from schemstyle import blob_d
     c = mix(GREEN, "#5c8a3a", 0.5)
     dr.path(blob_d(x, ground - h * 0.68, h * 0.32, h * 0.36, rough=0.14, seed=seed),
-            fill=dr.sphere(c), stroke=darken(c, 0.35), sw=0.8)
+            fill=c, stroke=darken(c, 0.35), sw=0.8)
 
 
 def stack(dr, x, top, ground, w):
     dr.polygon([(x - w / 2, ground), (x - w * 0.36, top), (x + w * 0.36, top), (x + w / 2, ground)],
-               fill=dr.cyl_v(CONCRETE), stroke=darken(CONCRETE, 0.45), sw=1)
-    for k in (0.2, 0.5):
-        y = top + k * (ground - top) * 0.3
-        dr.line(x - w * 0.38, y, x + w * 0.38, y, stroke=ACCENT, sw=3, cap="butt", opacity=0.8)
+               fill=CONCRETE, stroke=darken(CONCRETE, 0.4), sw=1.2)
 
 
 def plume(dr, x, y, seed, n=5, scale=1.0, drift=1.0):
@@ -263,15 +259,12 @@ def co2_sources():
     G = 276
     cxs = (112, 337, 562, 787)
     # ground strip
-    dr.rect(0, G, W, 16, fill=dr.linear([(0, SOIL), (1, darken(SOIL, 0.15))], 0, 0, 0, 1))
-    dr.line(0, G, W, G, stroke=mix(GREEN, SOIL, 0.35), sw=4, cap="butt")
+    dr.rect(0, G, W, 16, fill=SOIL, stroke=darken(SOIL, 0.4), sw=1.2)
     for x in (225, 450, 675):
         dr.line(x, 40, x, H - 30, stroke=GRAY, sw=1, dash="3 5", opacity=0.5)
 
-    # ---- ambient air: trees and moving air
+    # ---- ambient air
     cx = cxs[0]
-    tree(dr, cx - 58, G, 92, 1)
-    tree(dr, cx + 52, G, 70, 2)
     for k, y in enumerate((150, 178, 206)):
         xs = np.linspace(cx - 85, cx + 85, 20)
         pts = np.stack([xs, y + 5 * np.sin(xs / 18 + k)], axis=1)
@@ -283,20 +276,18 @@ def co2_sources():
     dr.box3d(cx - 90, G - 52, 92, 52, 26, mix(CONCRETE, BLUE, 0.15))     # gas turbine hall
     dr.box3d(cx + 2, G - 82, 50, 82, 26, mix(CONCRETE, GRAY, 0.2))       # heat recovery boiler
     stack(dr, cx + 62, G - 130, G - 70, 18)
-    plume(dr, cx + 68, G - 144, 3, n=4, scale=0.8)
     dr.text("gas turbine", cx - 48, G - 24, size=13, color="#ffffff")
-    src1 = (cx + 76, G - 152)
+    src1 = (cx + 62, G - 136)
 
     # ---- coal-fired plant
     cx = cxs[2]
-    dr.polygon([(cx - 96, G), (cx - 78, G - 22), (cx - 52, G - 28), (cx - 34, G)], fill=dr.linear(
-        [(0, "#4a4744"), (1, "#2e2c2a")], 0, 0, 0, 1), stroke="#252321", sw=1)
+    dr.polygon([(cx - 96, G), (cx - 78, G - 22), (cx - 52, G - 28), (cx - 34, G)], fill="#3c3a37",
+               stroke="#252321", sw=1.2)
     dr.line(cx - 60, G - 24, cx - 20, G - 112, stroke=darken(STEEL, 0.3), sw=5, cap="butt")
     dr.box3d(cx - 30, G - 122, 74, 122, 26, mix(CONCRETE, SOIL, 0.2))     # boiler house
     stack(dr, cx + 72, G - 170, G, 22)
-    plume(dr, cx + 78, G - 184, 5, n=4, scale=0.8)
     dr.text("coal", cx - 64, G + 26, size=14)
-    src2 = (cx + 86, G - 192)
+    src2 = (cx + 72, G - 176)
 
     # ---- CO2 pipeline with its compressor station
     cx = cxs[3]
@@ -331,7 +322,7 @@ def flask(dr, cx, top, bot, w):
     r = w / 2
     outer = (f"M{cx - r},{top + 30}V{bot - 24}Q{cx - r},{bot} {cx - r + 24},{bot}H{cx + r - 24}"
              f"Q{cx + r},{bot} {cx + r},{bot - 24}V{top + 30}Z")
-    dr.path(outer, fill=dr.cyl_v(mix(STEEL, BLUE, 0.15)), stroke=darken(STEEL, 0.45), sw=1.2)
+    dr.path(outer, fill=mix(STEEL, BLUE, 0.15), stroke=darken(STEEL, 0.45), sw=1.2)
     g = 9
     inner = (f"M{cx - r + g},{top + 30}V{bot - 24 - g}Q{cx - r + g},{bot - g} {cx - r + 24},{bot - g}H{cx + r - 24}"
              f"Q{cx + r - g},{bot - g} {cx + r - g},{bot - 24 - g}V{top + 30}Z")
@@ -339,12 +330,12 @@ def flask(dr, cx, top, bot, w):
     dr.path(inner, fill="none", stroke=darken(STEEL, 0.3), sw=1, stroke_dasharray="2 3")
     g2 = 15
     dr.rect(cx - r + g2, top + 30, w - 2 * g2, bot - top - 30 - g2, rx=12,
-            fill=dr.cyl_v(ALUMINUM), stroke=darken(ALUMINUM, 0.4), sw=1)
+            fill=ALUMINUM, stroke=darken(ALUMINUM, 0.4), sw=1)
     lx0, lx1 = cx - r + g2 + 4, cx + r - g2 - 4
     lvl = top + 98
-    dr.rect(lx0, lvl, lx1 - lx0, bot - g2 - 4 - lvl, rx=9, fill=dr.cyl_v(mix(BLUE, GRAY, 0.2)))
+    dr.rect(lx0, lvl, lx1 - lx0, bot - g2 - 4 - lvl, rx=9, fill=mix(BLUE, GRAY, 0.2))
     # neck and stopper
-    dr.rect(cx - r * 0.55, top, r * 1.1, 34, fill=dr.cyl_v(CORK), stroke=darken(CORK, 0.45), sw=1, rx=3)
+    dr.rect(cx - r * 0.55, top, r * 1.1, 34, fill=CORK, stroke=darken(CORK, 0.45), sw=1, rx=3)
     return lx0, top + 34, lx1, bot - g2
 
 
@@ -353,8 +344,8 @@ def cylinder_h_piston(dr, cx, top, base, bore, piston_y, gas_seed, n_gas=9, wall
     dr.rect(cx - bore / 2, gtop, bore, base - gtop, fill=BLUE, opacity=0.10)
     gas(dr, cx - bore / 2, gtop, cx + bore / 2, base, n_gas, seed=gas_seed, r=6)
     for x in (cx - bore / 2 - wall, cx + bore / 2):
-        dr.rect(x, top, wall, base - top, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=1)
-    dr.rect(cx - bore / 2 - wall, base, bore + 2 * wall, 10, fill=dr.cyl_h(base_color),
+        dr.rect(x, top, wall, base - top, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1)
+    dr.rect(cx - bore / 2 - wall, base, bore + 2 * wall, 10, fill=base_color,
             stroke=darken(base_color, 0.4), sw=1)
     piston(dr, cx, piston_y, bore=bore)
     return gtop
@@ -378,7 +369,7 @@ def system_types():
     cx = cxs[1]
     top, base, bore = 90, 300, 140
     gtop = cylinder_h_piston(dr, cx, top, base, bore, 172, 21)
-    dr.rect(cx - 6, 92, 12, 80, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=0.8)
+    dr.rect(cx - 6, 92, 12, 80, fill=STEEL, stroke=darken(STEEL, 0.4), sw=0.8)
     boundary(dr, cx - bore / 2 + 3, gtop + 3, cx + bore / 2 - 3, base - 3, rx=4)
     dr.block_arrow((cx, 360), (cx, base + 14), ACCENT, shaft=14, head=30, head_len=18)
     dr.text("$Q$", cx + 26, 350, color=ACCENT, size=19, anchor="start")
@@ -399,7 +390,7 @@ def system_types():
     for x in np.linspace(tx0 + 12, tx1 - 10, 6):
         hh = 16 + (x - tx0) / (tx1 - tx0) * 30
         dr.line(x, ty - hh, x, ty + hh, stroke=lighten(STEEL, 0.5), sw=3, cap="butt", opacity=0.85)
-    dr.rect(tx1, ty - 5, 52, 10, fill=dr.cyl_h(darken(STEEL, 0.1)), stroke=darken(STEEL, 0.5), sw=0.8)
+    dr.rect(tx1, ty - 5, 52, 10, fill=darken(STEEL, 0.1), stroke=darken(STEEL, 0.5), sw=0.8)
     boundary(dr, tx0 - 22, ty - 68, tx1 + 22, ty + 66)
     dr.block_arrow((tx1 + 30, ty - 30), (tx1 + 92, ty - 30), GOLD, shaft=14, head=30, head_len=18)
     dr.text("$W$", tx1 + 70, ty - 62, color=GOLD, size=19)
@@ -420,31 +411,25 @@ def system_types():
 def piston_work():
     W, H = 900, 400
     dr = Drawing(W, H, font_size=17)
-    cy, ry, ex = 180, 92, 24          # axis height, bore radius, end-ellipse half width
-    x0, x1 = 110, 690                 # cylinder ends
+    cy, ry = 180, 92                  # axis height and bore radius
+    x0, x1 = 110, 690                 # closed end and open end of the cylinder
     xp, dx = 430, 90                  # piston face and displacement
-    # back end cap and the bore
-    dr.ellipse(x0, cy, ex, ry, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1.2)
-    dr.rect(x0, cy - ry, x1 - x0, 2 * ry, fill=BLUE, opacity=0.06)
-    # gas
+    wall = 10
+    # gas in the bore
+    dr.rect(x0, cy - ry, xp - x0, 2 * ry, fill=BLUE, opacity=0.08)
     gas(dr, x0 + 10, cy - ry + 10, xp - 30, cy + ry - 10, 14, seed=31, r=6.5)
     # swept volume dV
-    dr.path(f"M{xp},{cy - ry}H{xp + dx}A{ex},{ry} 0 0 1 {xp + dx},{cy + ry}H{xp}A{ex},{ry} 0 0 0 {xp},{cy - ry}Z",
-            fill=GOLD, opacity=0.22)
-    # piston (thickness drawn to the left of its face)
+    dr.rect(xp, cy - ry, dx, 2 * ry, fill=GOLD, opacity=0.25)
+    # piston (thickness drawn to the left of its face) and rod
     th = 26
-    dr.path(f"M{xp - th},{cy - ry}H{xp}V{cy + ry}H{xp - th}A{ex},{ry} 0 0 1 {xp - th},{cy - ry}Z",
-            fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1.1)
-    dr.ellipse(xp, cy, ex, ry, fill=dr.linear([(0, lighten(STEEL, 0.35)), (1, darken(STEEL, 0.15))], 0, 0, 1, 1),
-               stroke=darken(STEEL, 0.45), sw=1.2)
-    # rod
-    dr.rect(xp, cy - 9, 360, 18, fill=dr.cyl_h(darken(STEEL, 0.05)), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(xp, cy - 9, 360, 18, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1.2)
+    dr.rect(xp - th, cy - ry, th, 2 * ry, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1.2)
     # moved position, dashed
-    dr.ellipse(xp + dx, cy, ex, ry, stroke=GRAY, sw=1.4, stroke_dasharray="6 4")
-    # bore walls drawn last so they sit in front
-    for y in (cy - ry, cy + ry):
-        dr.line(x0, y, x1, y, stroke=darken(STEEL, 0.2), sw=5, cap="butt")
-    dr.ellipse(x1, cy, ex, ry, stroke=darken(STEEL, 0.2), sw=4)
+    dr.rect(xp + dx - th, cy - ry, th, 2 * ry, stroke=GRAY, sw=1.4, stroke_dasharray="6 4")
+    # cylinder walls and closed end
+    for y in (cy - ry - wall, cy + ry):
+        dr.rect(x0 - wall, y, x1 - x0 + wall, wall, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1.2)
+    dr.rect(x0 - wall, cy - ry, wall, 2 * ry, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1.2)
     # external pressure on the face, gas pressure from inside
     for y in (cy - 62, cy - 34, cy + 34, cy + 62):
         dr.arrow([(xp + 70, y), (xp + 14, y)], color=GRAY, sw=2, head=10)
@@ -453,12 +438,12 @@ def piston_work():
         dr.arrow([(xp - 82, y), (xp - 34, y)], color=darken(BLUE, 0.15), sw=2, head=10)
     dr.text("$P$", xp - 98, cy - 2, size=19, color=darken(BLUE, 0.15))
     # dimensions and labels
-    dr.dim_h(xp, xp + dx, cy - ry - 22, "$\\mathrm{d}x$")
+    dr.dim_h(xp, xp + dx, cy - ry - 26, "$\\mathrm{d}x$")
     dr.text("piston of area $A$", xp + 6, cy + ry + 40, anchor="end")
     dr.leader([(xp - 30, cy + ry + 28), (xp - 8, cy + 60)])
     dr.text("$\\mathrm{d}V = A\\,\\mathrm{d}x$", xp + dx + 40, cy + ry + 40, anchor="start")
     dr.leader([(xp + dx + 36, cy + ry + 34), (xp + dx / 2 + 6, cy + 66)])
-    dr.text("gas", x0 + 60, cy - ry - 22)
+    dr.text("gas", x0 + 60, cy - ry - 28)
     dr.text("$\\delta W = P_{\\mathrm{ext}}A\\,\\mathrm{d}x = P_{\\mathrm{ext}}\\,\\mathrm{d}V$", W / 2, H - 28, size=20)
     dr.save("piston-work.svg")
 
@@ -470,10 +455,9 @@ def weight(dr, cx, y_bot, w, h, label="mass"):
 
 
 def burner(dr, cx, y, seed=0):
-    dr.rect(cx - 26, y + 34, 52, 10, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=0.8, rx=2)
-    dr.rect(cx - 8, y + 14, 16, 22, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
-    for k, dx in enumerate((-24, 0, 24)):
-        dr.flame(cx + dx, y + 16, 22, 40 if dx == 0 else 30, seed=seed + k)
+    dr.rect(cx - 26, y + 34, 52, 10, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8, rx=2)
+    dr.rect(cx - 8, y + 14, 16, 22, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
+    dr.flame(cx, y + 16, 30, 40, seed=seed)
 
 
 def heating_v_and_p():
@@ -489,11 +473,11 @@ def heating_v_and_p():
     dr.rect(L - bore / 2, gtop, bore, base - gtop, fill=BLUE, opacity=0.10)
     gas(dr, L - bore / 2, gtop, L + bore / 2, base, 11, seed=41, r=6)
     for x in (L - bore / 2 - 11, L + bore / 2):
-        dr.rect(x, gtop - 10, 11, base - gtop + 10, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=1)
-    dr.rect(L - bore / 2 - 22, gtop - 22, bore + 44, 14, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+        dr.rect(x, gtop - 10, 11, base - gtop + 10, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1)
+    dr.rect(L - bore / 2 - 22, gtop - 22, bore + 44, 14, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     for x in (L - bore / 2 - 14, L + bore / 2 + 14):
         dr.rect(x - 4, gtop - 30, 8, 8, fill=darken(STEEL, 0.3))
-    dr.rect(L - bore / 2 - 11, base, bore + 22, 10, fill=dr.cyl_h(COPPER), stroke=darken(COPPER, 0.4), sw=1)
+    dr.rect(L - bore / 2 - 11, base, bore + 22, 10, fill=COPPER, stroke=darken(COPPER, 0.4), sw=1)
     burner(dr, L, base + 18, seed=1)
     dr.block_arrow((L - 60, base + 62), (L - 60, base + 12), ACCENT, shaft=14, head=30, head_len=18)
     dr.text("$Q_V$", L - 84, base + 46, color=ACCENT, size=19, anchor="end")
@@ -538,9 +522,7 @@ def heat_flow_sgen():
     y0, y1 = 176, 214
     ins = dr.hatch(darken(INSULATION, 0.3), spacing=7, width=1.3, bg=INSULATION)
     dr.rect(240, y0 - 22, 390, y1 - y0 + 44, fill=ins, stroke=darken(INSULATION, 0.45), sw=1)
-    dr.rect(240, y0, 390, y1 - y0, fill=dr.linear([(0, mix(COPPER, ACCENT, 0.35)), (1, mix(COPPER, BLUE, 0.45))]),
-            stroke=darken(COPPER, 0.4), sw=1)
-    dr.rect(240, y0, 390, y1 - y0, fill=dr.linear([(0, "#ffffff", 0.25), (0.4, "#ffffff", 0), (1, "#000000", 0.2)], 0, 0, 0, 1))
+    dr.rect(240, y0, 390, y1 - y0, fill=COPPER, stroke=darken(COPPER, 0.4), sw=1.2)
     dr.block_arrow((300, 112), (570, 112), ACCENT, shaft=16, head=34, head_len=22)
     dr.text("$Q$", 435, 82, color=ACCENT, size=22)
     dr.text("copper bar in insulation", 435, 262, size=16)
@@ -571,11 +553,8 @@ def third_law_crystal():
                 if hot:
                     th = rng.uniform(0, 2 * np.pi)
                     u = np.array([np.cos(th), np.sin(th)])
-                    amp = rng.uniform(4, 7)
-                    for s in (-1, 1):
-                        dr.circle(x + s * amp * u[0], y + s * amp * u[1], r, fill=ATOM, opacity=0.22)
-                    dx, dy = rng.uniform(-3, 3, 2)
-                    dr.molecule(x + dx, y + dy, r, ATOM)
+                    amp = rng.uniform(5, 8)
+                    dr.molecule(x + amp * u[0], y + amp * u[1], r, ATOM)
                 else:
                     dr.molecule(x, y, r, ATOM)
         if hot:
@@ -610,7 +589,7 @@ def reversible_separation():
     for k, (top, (a, b), title) in enumerate(zip(rows, stages, titles)):
         bot = top + hgt
         # reservoir slab
-        dr.rect(X0 - 40, bot + 12, X1 - X0 + 80, 26, rx=4, fill=dr.cyl_h(RESERVOIR), stroke=darken(RESERVOIR, 0.35), sw=1)
+        dr.rect(X0 - 40, bot + 12, X1 - X0 + 80, 26, rx=4, fill=RESERVOIR, stroke=darken(RESERVOIR, 0.35), sw=1)
         dr.text("reservoir at $T_0$", X0 + 50, bot + 26, color="#ffffff", size=15)
         # gas
         dr.rect(X0, top, X1 - X0, hgt, fill=BLUE, opacity=0.07)
@@ -622,15 +601,15 @@ def reversible_separation():
         for p in n_pts:
             n2(dr, *p, angle=rng.uniform(0, np.pi))
         # walls: steel top, copper bottom, end caps
-        dr.rect(X0 - 12, top - 10, X1 - X0 + 24, 10, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.4), sw=1)
-        dr.rect(X0 - 12, bot, X1 - X0 + 24, 12, fill=dr.cyl_h(COPPER), stroke=darken(COPPER, 0.4), sw=1)
+        dr.rect(X0 - 12, top - 10, X1 - X0 + 24, 10, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1)
+        dr.rect(X0 - 12, bot, X1 - X0 + 24, 12, fill=COPPER, stroke=darken(COPPER, 0.4), sw=1)
         for xc in (X0 - 12, X1):
-            dr.rect(xc, top, 12, hgt, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=1)
+            dr.rect(xc, top, 12, hgt, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1)
         porous_piston(dr, a, top, bot, CO2C)
         porous_piston(dr, b, top, bot, N2C)
         dr.text(title, X0 - 30, top - 52, anchor="start", size=18)
         if k == 0:
-            dr.text("passes CO$_2$ only", X0 + 34, top - 22, anchor="start", size=15, color=darken(CO2C, 0.05))
+            dr.text("passes CO$_2$ only", X0 + 34, top - 22, anchor="start", size=15, color=RED_TEXT)
             dr.leader([(X0 + 30, top - 22), (a, top - 22), (a, top - 4)], color=CO2C, dot=False)
             dr.text("passes N$_2$ only", X1 - 34, top - 22, anchor="end", size=15, color=darken(N2C, 0.05))
             dr.leader([(X1 - 30, top - 22), (b, top - 22), (b, top - 4)], color=N2C, dot=False)
@@ -758,7 +737,7 @@ def amine_capture_plant():
     dr.text("CO$_2$ and steam", 770, 40, anchor="end", size=18, color=mix(ACCENT, STEAMC, 0.4))
     dr.text("water", 836, 212, size=18, color=WATER)
     dr.text("compressor", W - 4, 128, anchor="end", size=18)
-    dr.text("CO$_2$ to pipeline", W - 4, 46, anchor="end", size=19, color=ACCENT)
+    dr.text("CO$_2$ to pipeline", W - 4, 46, anchor="end", size=19, color=RED_TEXT)
     dr.text("reboiler", (RX0 + RX1) / 2, RY1 + 30, size=19)
     dr.text("steam from the\npower plant", W - 4, 384, anchor="end", size=18, color=darken(STEAMC, 0.05))
     dr.text("condensate", W - 4, 494, anchor="end", size=18, color=WATER)
@@ -811,7 +790,7 @@ def membrane_capture():
     dr.text("feed", 10, 136, anchor="start", size=16)
     dr.text("retentate,\nless CO$_2$", W - 4, 112, anchor="end", size=16, color=darken(N2C, 0.05))
     dr.text("vacuum pump", 760, 442, size=16)
-    dr.text("permeate,\nCO$_2$-rich", W - 4, 352, anchor="end", size=16, color=CO2C)
+    dr.text("permeate,\nCO$_2$-rich", W - 4, 352, anchor="end", size=16, color=RED_TEXT)
     dr.pump(760, 400, 16)
     dr.text("CO$_2$ crosses only while  $x_F P_F > x_P P_P$", 300, H - 14, size=18)
     legend_gases(dr, 24, 24, gap=96)
@@ -825,7 +804,7 @@ def contactor(dr, x0, y0, x1, y1, open_):
     """Side cut of a contactor: inlet louvers, sorbent bed, outlet fan or damper."""
     dr.rect(x0, y0, x1 - x0, y1 - y0, fill=BLUE if open_ else ACCENT, opacity=0.06)
     for y in (y0 - 12, y1):
-        dr.rect(x0 - 6, y, x1 - x0 + 12, 12, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+        dr.rect(x0 - 6, y, x1 - x0 + 12, 12, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     # inlet louvers
     for y in np.linspace(y0 + 10, y1 - 22, 8):
         if open_:
@@ -837,7 +816,7 @@ def contactor(dr, x0, y0, x1, y1, open_):
     dr.rect(bx0, y0, bx1 - bx0, y1 - y0, fill=lighten(SORB, 0.2), stroke=darken(SORB, 0.45), sw=1)
     for j, y in enumerate(np.arange(y0 + 8, y1 - 4, 11)):
         for x in np.arange(bx0 + 7 + (j % 2) * 5.5, bx1 - 4, 11):
-            dr.circle(x, y, 5, fill=dr.sphere(SORB), stroke=darken(SORB, 0.4), sw=0.6)
+            dr.circle(x, y, 5, fill=SORB, stroke=darken(SORB, 0.4), sw=0.6)
             if open_ and (x * 7 + y * 3) % 5 < 1.2:
                 dr.circle(x + 3, y - 3, 2.2, fill=CO2C)
     # outlet: fan in an open shroud, or a closed damper
@@ -845,12 +824,12 @@ def contactor(dr, x0, y0, x1, y1, open_):
     dr.rect(fx - 8, y0, 16, y1 - y0, fill=darken(STEEL, 0.2), opacity=0.25)
     if open_:
         cy = (y0 + y1) / 2
-        dr.rect(fx - 4, cy - 6, 30, 12, fill=dr.cyl_h(GRAY), stroke=darken(GRAY, 0.4), sw=0.8)
+        dr.rect(fx - 4, cy - 6, 30, 12, fill=GRAY, stroke=darken(GRAY, 0.4), sw=0.8)
         for s in (-1, 1):
-            dr.ellipse(fx, cy + s * 38, 9, 34, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
-        dr.circle(fx, cy, 8, fill=dr.sphere(STEEL), stroke=darken(STEEL, 0.5), sw=0.8)
+            dr.ellipse(fx, cy + s * 38, 9, 34, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
+        dr.circle(fx, cy, 8, fill=STEEL, stroke=darken(STEEL, 0.5), sw=0.8)
     else:
-        dr.rect(x1 - 6, y0, 12, y1 - y0, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+        dr.rect(x1 - 6, y0, 12, y1 - y0, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     return bx0, bx1
 
 
@@ -893,7 +872,7 @@ def dac_contactor():
     dr.text("$Q$", (ex0 + ex1) / 2 + 24, y1 + 48, color=ACCENT, size=19, anchor="start")
     dr.text("(b) sealed, heated, and evacuated", 665, 30, size=18)
     dr.text("vacuum pump", cx1 - 92, 74, anchor="end", size=16)
-    dr.text("pure CO$_2$", W - 4, 108, anchor="end", size=16, color=CO2C)
+    dr.text("pure CO$_2$", W - 4, 108, anchor="end", size=16, color=RED_TEXT)
     dr.text("louvers closed", cx0 + 6, y1 + 32, size=16)
 
     # inset: CO2 bound in a pore of the sorbent
@@ -911,11 +890,11 @@ def dac_contactor():
         wall = [(x, icy + side * (44 + 6 * np.sin(x / 23 + side))) for x in xs]
         far = [(icx + R + 10, icy + side * (R + 20)), (icx - R - 10, icy + side * (R + 20))]
         d = smooth_open_d(wall) + "".join(f"L{p[0]:.1f},{p[1]:.1f}" for p in far) + "Z"
-        dr.path(d, fill=dr.linear([(0, lighten(SORB, 0.1)), (1, darken(SORB, 0.15))], 0, 0, 0, 1), stroke=darken(SORB, 0.4), sw=1)
+        dr.path(d, fill=SORB, stroke=darken(SORB, 0.4), sw=1.2)
         for k, (x, y) in enumerate(wall[1:-1]):
             tip = (x, y - side * 18)
             dr.line(x, y, *tip, stroke=darken(GREEN, 0.1), sw=3)
-            dr.circle(*tip, 5, fill=dr.sphere(N2C), stroke=darken(N2C, 0.4), sw=0.6)
+            dr.circle(*tip, 5, fill=N2C, stroke=darken(N2C, 0.4), sw=0.6)
             if k % 2 == (0 if side < 0 else 1):
                 co2(dr, tip[0], tip[1] - side * 12, r=5.6, angle=0.3 * side)
     n2(dr, icx - 40, icy + 4, angle=0.4)

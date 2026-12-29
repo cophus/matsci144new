@@ -1,6 +1,6 @@
 # Two-Phase Electrodes
 
-A LiFePO4 electrode holds an almost constant potential, about 3.4 V against lithium, over most of its capacity [@doi.org/10.1149/1.1837571]. Graphite shows several flat steps. A flat voltage is the signature of two phases coexisting in the electrode, one poor in lithium and one rich in it. This page shows why a solution whose like neighbors attract each other strongly enough separates into two phases, derives the common tangent construction that fixes their compositions, and explains the voltage plateau and the lever rule.
+A {chem}`LiFePO4` electrode holds an almost constant potential, about 3.4 V against lithium, over most of its capacity [@doi.org/10.1149/1.1837571]. Graphite shows several flat steps. A flat voltage is the signature of two phases coexisting in the electrode, one poor in lithium and one rich in it. This page shows why a solution whose like neighbors attract each other strongly enough separates into two phases, derives the common tangent construction that fixes their compositions, and explains the voltage plateau and the lever rule.
 
 ## Instability of a single phase
 
@@ -45,7 +45,7 @@ which has the trivial solution $X = 1/2$ at the top of the hump and, for $\Omega
 :alt: free energy of mixing with its common tangent, and the voltage plateau with the equal-area construction
 :width: 100%
 
-**Phase separation in a regular solution with $\Omega = 7.5$ kJ/mol at 298 K.** (a) Free energy of mixing (blue), with the common tangent (red dashed) touching it at the coexisting compositions $X_\alpha$ and $X_\beta$ (red points); gold squares mark the spinodal points where the curvature changes sign. (b) Potential of a homogeneous solution (blue dashed) and the equilibrium potential with its two-phase plateau (red); the shaded areas above and below the plateau are equal.
+**Phase separation in a regular solution with $\Omega = 7.5$ kJ/mol at 298 K.** Panel (a) shows the free energy of mixing as the blue curve and the common tangent as the red dashed line, which touches the curve at the two coexisting compositions $X_\alpha$ and $X_\beta$, marked by red points. The gold squares mark the spinodal points, where the curvature of the free energy changes sign. Panel (b) shows the potential of a homogeneous solution as the blue dashed curve and the equilibrium potential as the red curve, which has a flat two-phase plateau. The shaded areas above and below the plateau are equal.
 :::
 
 ### The spinodal
@@ -70,7 +70,7 @@ At any overall composition between $X_\alpha$ and $X_\beta$, the electrode at eq
 :alt: a particle at three stages of discharge, with a lithium-rich region growing into a lithium-poor region as the interface between them moves
 :width: 100%
 
-**A two-phase particle during discharge.** The lithium-rich phase at $X_\beta$ (dark blue) grows into the lithium-poor phase at $X_\alpha$ (light blue) as the interface (gold dashed) sweeps across, at overall compositions $X$ = 0.25, 0.55, and 0.85; lithium is red.
+**A two-phase particle during discharge.** As lithium enters the particle, the lithium-rich phase at composition $X_\beta$ grows into the lithium-poor phase at $X_\alpha$, and the interface between them sweeps across. The three particles have overall compositions $X = 0.25$, 0.55, and 0.85, while $X_\alpha$ and $X_\beta$ stay fixed. The lithium-rich phase is dark blue, the lithium-poor phase is light blue, the interface is the gold dashed line, and lithium atoms are red.
 :::
 
 The phase rule of the [phase equilibria page](../heat-engines/phase-equilibria.md#the-phase-rule) gives the same conclusion. The electrode has two components, lithium and host, and $F = C - \Pi + 2 = 2 - 2 + 2 = 2$ with two phases present. Fixing the temperature and pressure uses both degrees of freedom. Nothing is left to vary: the compositions of the phases and the chemical potential of lithium are fixed. In a single-phase region, $F = 3$, and with $T$ and $P$ fixed the composition can vary, which is why a single-phase electrode has a sloping voltage.
@@ -87,7 +87,7 @@ $$
 
 because the common tangent, with slope $\mu_{\mathrm{plateau}}$, passes through both end points. This is the Maxwell construction that placed the vapor pressure on the van der Waals loop on the [phase equilibria page](../heat-engines/phase-equilibria.md#condensation-in-the-van-der-waals-model), applied here to the chemical potential of lithium instead of the pressure.
 
-As an example, take a regular solution with $\Omega = 11$ kJ/mol, a model value that gives a gap as wide as that of Li$_X$FePO4, and $\mathsf{V}^\circ = 3.43$ V. At 298.15 K, $\Omega/RT = 11{,}000/2479 = 4.44$. Solving Eq. [](#eq-binodal) numerically gives $X_\alpha = 0.013$ and $X_\beta = 0.987$. The electrode holds 3.43 V from 1.3% to 98.7% of its capacity. A homogeneous solution would follow a loop reaching 35.5 mV above and below the plateau at the spinodal points, $X = 0.129$ and $0.871$, from Eq. [](#eq-spinodal).
+As an example, take a regular solution with $\Omega = 11$ kJ/mol, a model value that gives a gap as wide as that of $\mathrm{Li}_X\mathrm{FePO_4}$, and $\mathsf{V}^\circ = 3.43$ V. At 298.15 K, $\Omega/RT = 11{,}000/2479 = 4.44$. Solving Eq. [](#eq-binodal) numerically gives $X_\alpha = 0.013$ and $X_\beta = 0.987$. The electrode holds 3.43 V from 1.3% to 98.7% of its capacity. A homogeneous solution would follow a loop reaching 35.5 mV above and below the plateau at the spinodal points, $X = 0.129$ and $0.871$, from Eq. [](#eq-spinodal).
 
 :::{anywidget} ../../widgets/common-tangent.js
 :::
@@ -104,7 +104,7 @@ This is the **lever rule**. Its name comes from a lever balanced at $X$ with wei
 
 ## Two phases with different structures
 
-A regular solution describes two phases that share one crystal structure and differ only in composition. Often the two phases have different structures, each with its own free energy curve, $\bar{G}_\alpha(X)$ and $\bar{G}_\beta(X)$. The construction is the same: the common tangent touches one curve at $X_\alpha$ and the other at $X_\beta$. Its slope sets the plateau potential. When the two phases are close to their end compositions, as FePO4 and LiFePO4 nearly are, the plateau potential is the free energy of the reaction between them, $\mathrm{FePO_4} + \mathrm{Li} \rightarrow \mathrm{LiFePO_4}$, divided by $-F$, as in Eq. [](#eq-ocv).
+A regular solution describes two phases that share one crystal structure and differ only in composition. Often the two phases have different structures, each with its own free energy curve, $\bar{G}_\alpha(X)$ and $\bar{G}_\beta(X)$. The construction is the same: the common tangent touches one curve at $X_\alpha$ and the other at $X_\beta$. Its slope sets the plateau potential. When the two phases are close to their end compositions, as {chem}`FePO4` and {chem}`LiFePO4` nearly are, the plateau potential is the free energy of the reaction between them, $\mathrm{FePO_4} + \mathrm{Li} \rightarrow \mathrm{LiFePO_4}$, divided by $-F$, as in Eq. [](#eq-ocv).
 
 Graphite fills in **stages** ([](#fig-graphite-staging)): at low lithium content the lithium occupies every few layers, and at higher content it fills the layers in between. Each pair of neighboring stages coexists over a range of composition. The voltage curve of graphite is therefore a series of plateaus joined by short sloping steps [@doi.org/10.1007/978-0-387-76424-5]. The [next page](phase-diagrams.md) follows the two-phase region as the temperature changes.
 

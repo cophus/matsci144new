@@ -21,7 +21,7 @@ where $\Delta U$ is the change in the internal energy of the system, $Q$ is the 
 
 @doi.org/10.1093/oso/9780192895547.001.0001, @atkins, and the IUPAC recommendations [@doi.org/10.1039/9781847557889] use the opposite sign for work. They write $\Delta U = Q + W_{\mathrm{on}}$, where $W_{\mathrm{on}}$ is the work done **on** the system, so that compressing a gas is positive work. The two conventions describe the same physics, with $W_{\mathrm{on}} = -W$, and any equation from those sources can be converted by replacing their $W$ with $-W$. Heat has the same sign in both conventions.
 
-When a process needs work from the outside, such as separating CO2 or charging a battery, we often quote the **work input**
+When a process needs work from the outside, such as separating {chem}`CO2` or charging a battery, we often quote the **work input**
 
 $$
 W_{\mathrm{in}} = -W,
@@ -89,7 +89,7 @@ The **activity** $a_i$ of species $i$ measures its chemical potential relative t
 
 ## Reactions
 
-A reaction is written as $\sum_i \nu_i A_i = 0$, where $A_i$ are the species and $\nu_i$ are the **stoichiometric coefficients**, positive for products and negative for reactants. For $2\mathrm{H}_2 + \mathrm{O}_2 \rightarrow 2\mathrm{H}_2\mathrm{O}$, the coefficients are $\nu_{\mathrm{H_2}} = -2$, $\nu_{\mathrm{O_2}} = -1$, and $\nu_{\mathrm{H_2O}} = +2$. The **extent of reaction** $\xi$ (in mol) tracks progress through $\dd n_i = \nu_i \, \dd \xi$.
+A reaction is written as $\sum_i \nu_i A_i = 0$, where $A_i$ are the species and $\nu_i$ are the **stoichiometric coefficients**, positive for products and negative for reactants. For $2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}$, the coefficients are $\nu_{\mathrm{H_2}} = -2$, $\nu_{\mathrm{O_2}} = -1$, and $\nu_{\mathrm{H_2O}} = +2$. The **extent of reaction** $\xi$ (in mol) tracks progress through $\dd n_i = \nu_i \, \dd \xi$.
 
 A reaction quantity is written $\Delta_r X = \sum_i \nu_i \bar{X}_i$ and is quoted per mole of reaction as written, and doubling every coefficient doubles $\Delta_r X$. Always state the reaction alongside the number. A formation quantity $\Delta_f X$ refers to forming one mole of a compound from its elements in their standard states.
 
@@ -102,7 +102,7 @@ A reaction quantity is written $\Delta_r X = \sum_i \nu_i \bar{X}_i$ and is quot
 | $\phi$ | electric potential of a phase, in volts |
 | $F$ | Faraday constant, the charge of one mole of electrons |
 | $n_e$ | number of electrons transferred per reaction as written |
-| $z_i$ | charge number of species $i$, for example $z = +1$ for Li$^+$ and $z = -2$ for O$^{2-}$ |
+| $z_i$ | charge number of species $i$, for example $z = +1$ for Li{sup}`+` and $z = -2$ for O{sup}`2−` |
 | $\tilde{\mu}_i = \mu_i + z_i F \phi$ | electrochemical potential of a charged species $i$ |
 
 A cell that delivers current to an external load at open-circuit voltage $\mathsf{V}$ does electrical work $W = n_e F \mathsf{V}$ per mole of reaction, positive in the sign convention above.
@@ -123,8 +123,8 @@ Temperatures in equations are always in kelvin. Celsius appears only in prose, w
 | 1 atm | 101,325 Pa = 1.01325 bar |
 | 1 eV per particle | 96.485 kJ/mol |
 | 1 kWh | 3.6 MJ |
-| 1 GJ per tonne of CO2 | 44.01 kJ per mole of CO2 |
+| 1 GJ per tonne of {chem}`CO2` | 44.01 kJ per mole of {chem}`CO2` |
 
-The last row uses the molar mass of CO2, 44.01 g/mol. The values of $N_A$, $k_B$, and $e$ are exact by the definition of the SI units, so $R$ and $F$ are exact as well, and the digits shown are truncated.
+The last row uses the molar mass of {chem}`CO2`, 44.01 g/mol. The values of $N_A$, $k_B$, and $e$ are exact by the definition of the SI units, so $R$ and $F$ are exact as well, and the digits shown are truncated.
 
 % TODO (Colin): confirm the editions of Cengel and Boles and of Atkins to cite.

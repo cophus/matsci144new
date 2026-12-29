@@ -4,17 +4,17 @@ The voltage of a lithium-ion cell is set by how much more stable lithium is in o
 
 ## The lithium-ion cell
 
-[](#fig-li-ion-cell) shows a lithium-ion cell during discharge. The negative electrode is usually graphite, which holds lithium between its carbon layers. The positive electrode is a compound that can take up lithium into its crystal structure, here iron phosphate, which becomes LiFePO4. Between them is an electrolyte, a lithium salt dissolved in an organic solvent, soaked into a porous polymer separator. The electrolyte conducts Li$^+$ ions but not electrons. Each electrode is a layer of particles on a metal foil current collector, copper for the graphite and aluminum for the positive electrode, and the LiFePO4 particles are mixed with carbon because LiFePO4 itself conducts electrons poorly.
+[](#fig-li-ion-cell) shows a lithium-ion cell during discharge. The negative electrode is usually graphite, which holds lithium between its carbon layers. The positive electrode is a compound that can take up lithium into its crystal structure, here iron phosphate, which becomes {chem}`LiFePO4`. Between them is an electrolyte, a lithium salt dissolved in an organic solvent, soaked into a porous polymer separator. The electrolyte conducts Li{sup}`+` ions but not electrons. Each electrode is a layer of particles on a metal foil current collector, copper for the graphite and aluminum for the positive electrode, and the {chem}`LiFePO4` particles are mixed with carbon because {chem}`LiFePO4` itself conducts electrons poorly.
 
 :::{figure} ../../assets/schematics/li-ion-cell-particles.svg
 :label: fig-li-ion-cell
 :alt: lithium-ion cell during discharge with graphite particles on a copper collector, electrolyte, separator, and LiFePO4 particles with carbon additive on an aluminum collector, with insets of the two crystal structures
 :width: 100%
 
-**A lithium-ion cell during discharge.** Li$^+$ ions (red) leave the graphite particles (gray), cross the electrolyte (cream) and the separator, and enter the LiFePO4 particles (blue), while electrons (gold) pass through the load; the insets show lithium between the carbon layers and in the channels of the phosphate framework.
+**A lithium-ion cell during discharge.** Lithium ions leave the graphite particles of the negative electrode, cross the electrolyte and the separator, and enter the {chem}`LiFePO4` particles of the positive electrode, while electrons travel through the external circuit and the load. Lithium ions are red, graphite particles are gray, {chem}`LiFePO4` particles are blue, the electrolyte is cream, and electrons are gold. The two magnified circles show lithium stored between the carbon layers of graphite and in the channels of the phosphate framework.
 :::
 
-During discharge, lithium leaves the graphite as Li$^+$ and an electron, and the electron reaches the positive electrode through the external circuit while the ion crosses the electrolyte:
+During discharge, lithium leaves the graphite as Li{sup}`+` and an electron, and the electron reaches the positive electrode through the external circuit while the ion crosses the electrolyte:
 
 $$
 \begin{aligned}
@@ -27,7 +27,7 @@ The overall reaction moves one mole of lithium from graphite to iron phosphate p
 
 ## Open-circuit voltage from chemical potentials
 
-The derivation follows the fuel cell argument on the [fuel cell voltage page](../fuel-cells/fuel-cell-voltage.md#open-circuit-as-constrained-equilibrium). At open circuit, the reaction in each electrode is at equilibrium. Lithium in an electrode is in equilibrium with Li$^+$ and an electron, and with the electrochemical potentials $\tilde{\mu}$ of Eq. [](#eq-electrochemical-potential),
+The derivation follows the fuel cell argument on the [fuel cell voltage page](../fuel-cells/fuel-cell-voltage.md#open-circuit-as-constrained-equilibrium). At open circuit, the reaction in each electrode is at equilibrium. Lithium in an electrode is in equilibrium with Li{sup}`+` and an electron, and with the electrochemical potentials $\tilde{\mu}$ of Eq. [](#eq-electrochemical-potential),
 
 $$
 \begin{aligned}
@@ -36,7 +36,7 @@ $$
 \end{aligned}
 $$
 
-where the superscripts $-$ and $+$ label the negative and positive electrodes and $\mu_{\mathrm{Li}}$ is the chemical potential of lithium in each electrode. The electrolyte conducts Li$^+$, which is therefore in equilibrium across it, $\tilde{\mu}_{\mathrm{Li^+}}^{-} = \tilde{\mu}_{\mathrm{Li^+}}^{+}$. Subtracting the two conditions,
+where the superscripts $-$ and $+$ label the negative and positive electrodes and $\mu_{\mathrm{Li}}$ is the chemical potential of lithium in each electrode. The electrolyte conducts Li{sup}`+`, which is therefore in equilibrium across it, $\tilde{\mu}_{\mathrm{Li^+}}^{-} = \tilde{\mu}_{\mathrm{Li^+}}^{+}$. Subtracting the two conditions,
 
 $$
 \mu_{\mathrm{Li}}^{-} - \mu_{\mathrm{Li}}^{+} = \tilde{\mu}_{e}^{-} - \tilde{\mu}_{e}^{+} .
@@ -55,7 +55,7 @@ The cell voltage is the drop in the chemical potential of lithium from the negat
 :alt: chemical potential levels of lithium in lithium metal, LiC6, and LiFePO4, with lithium falling from LiC6 to LiFePO4 on discharge
 :width: 85%
 
-**Chemical potential of lithium in three electrodes.** Lithium is less stable in LiC6 than in LiFePO4, and on discharge it falls (red arrow) from the negative to the positive electrode; the right axis gives each electrode's potential against lithium metal.
+**Chemical potential of lithium in three materials.** Each bar marks the chemical potential of lithium, $\mu_{\mathrm{Li}}$, in lithium metal, in {chem}`LiC6` in the negative electrode, and in {chem}`LiFePO4` in the positive electrode. Lithium is less stable in {chem}`LiC6` than in {chem}`LiFePO4`, so on discharge it moves to the positive electrode, as the red arrow shows. The right axis gives the potential of each electrode against lithium metal, and the gap between the two electrodes is the cell voltage of about 3.3 V.
 :::
 
 ## Potentials against lithium metal
@@ -66,7 +66,7 @@ $$
 \mathsf{V}_{\mathrm{vs\,Li}} = \frac{\mu^\circ_{\mathrm{Li}} - \mu_{\mathrm{Li}}}{F} ,
 $$ (eq-potential-vs-li)
 
-the potential of the electrode against Li/Li$^+$. Electrode potentials in the battery literature are almost always quoted this way, and the voltage of a cell is the difference between the potentials of its two electrodes against lithium, $\mathsf{V} = \mathsf{V}^{+}_{\mathrm{vs\,Li}} - \mathsf{V}^{-}_{\mathrm{vs\,Li}}$.
+the potential of the electrode against Li/Li{sup}`+`. Electrode potentials in the battery literature are almost always quoted this way, and the voltage of a cell is the difference between the potentials of its two electrodes against lithium, $\mathsf{V} = \mathsf{V}^{+}_{\mathrm{vs\,Li}} - \mathsf{V}^{-}_{\mathrm{vs\,Li}}$.
 
 Writing the chemical potential of lithium in an electrode as $\mu_{\mathrm{Li}} = \mu^\circ_{\mathrm{Li}} + RT\ln a_{\mathrm{Li}}$, with the activity $a_{\mathrm{Li}}$ measured relative to lithium metal as on the [chemical equilibrium page](../fuel-cells/chemical-equilibrium.md#activities-and-the-reaction-quotient), Eq. [](#eq-potential-vs-li) becomes
 
@@ -77,18 +77,18 @@ a_{\mathrm{Li}} &= \exp\!\left(-\frac{F\mathsf{V}_{\mathrm{vs\,Li}}}{RT}\right),
 \end{aligned}
 $$
 
-with $RT/F = 25.69$ mV at 298.15 K. Lithiated graphite sits at about 0.1 V against lithium [@doi.org/10.1007/978-0-387-76424-5], which gives $\mu_{\mathrm{Li}} - \mu^\circ_{\mathrm{Li}} = -F\mathsf{V} = -(96{,}485)(0.1) = -9.6$ kJ/mol and $a_{\mathrm{Li}} = e^{-0.1/0.02569} = e^{-3.89} = 0.020$. Lithium in graphite is nearly as reactive as lithium metal, which is why graphite makes a good negative electrode. LiFePO4 sits at about 3.43 V, which gives $\mu_{\mathrm{Li}} - \mu^\circ_{\mathrm{Li}} = -331$ kJ/mol and an activity of $10^{-58}$. A cell of the two runs at about $3.43 - 0.1 = 3.3$ V.
+with $RT/F = 25.69$ mV at 298.15 K. Lithiated graphite sits at about 0.1 V against lithium [@doi.org/10.1007/978-0-387-76424-5], which gives $\mu_{\mathrm{Li}} - \mu^\circ_{\mathrm{Li}} = -F\mathsf{V} = -(96{,}485)(0.1) = -9.6$ kJ/mol and $a_{\mathrm{Li}} = e^{-0.1/0.02569} = e^{-3.89} = 0.020$. Lithium in graphite is nearly as reactive as lithium metal, which is why graphite makes a good negative electrode. {chem}`LiFePO4` sits at about 3.43 V, which gives $\mu_{\mathrm{Li}} - \mu^\circ_{\mathrm{Li}} = -331$ kJ/mol and an activity of $10^{-58}$. A cell of the two runs at about $3.43 - 0.1 = 3.3$ V.
 
 The table lists common electrodes with their approximate average potentials against lithium and their theoretical capacities from Eq. [](#eq-specific-capacity).
 
-| Electrode | Approximate potential vs Li/Li$^+$ (V) | Theoretical capacity (mAh/g) |
+| Electrode | Approximate potential vs Li/Li{sup}`+` (V) | Theoretical capacity (mAh/g) |
 | --- | --- | --- |
-| graphite, LiC6 | 0.1 | 372 |
-| silicon, Li15Si4 | 0.4 | 3579 |
-| lithium titanate, Li4Ti5O12 → Li7Ti5O12 | 1.55 | 175 |
-| lithium iron phosphate, LiFePO4 | 3.4 | 170 |
-| lithium cobalt oxide, LiCoO2 | 3.9 | 274 |
-| lithium manganese oxide spinel, LiMn2O4 | 4.0 | 148 |
+| graphite, {chem}`LiC6` | 0.1 | 372 |
+| silicon, {chem}`Li15Si4` | 0.4 | 3579 |
+| lithium titanate, {chem}`Li4Ti5O12` → {chem}`Li7Ti5O12` | 1.55 | 175 |
+| lithium iron phosphate, {chem}`LiFePO4` | 3.4 | 170 |
+| lithium cobalt oxide, {chem}`LiCoO2` | 3.9 | 274 |
+| lithium manganese oxide spinel, {chem}`LiMn2O4` | 4.0 | 148 |
 
 ## Cell voltages from formation data
 
@@ -98,7 +98,7 @@ $$
 \mathsf{V}^\circ = \frac{270{,}300\ \text{J/mol}}{96{,}485\ \text{C/mol}} = 2.80\ \text{V},
 $$
 
-the voltage at which these cells operate. In the same way, the reaction of lithium with oxygen to form Li2O, $2\mathrm{Li} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{Li_2O}$ with $\Delta_f G^\circ = -561.2$ kJ/mol [@doi.org/10.1201/9781315380476] and $n_e = 2$, gives $561{,}200/[(2)(96{,}485)] = 2.91$ V, the thermodynamic voltage of a lithium-air cell that forms Li2O.
+the voltage at which these cells operate. In the same way, the reaction of lithium with oxygen to form {chem}`Li2O`, $2\mathrm{Li} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{Li_2O}$ with $\Delta_f G^\circ = -561.2$ kJ/mol [@doi.org/10.1201/9781315380476] and $n_e = 2$, gives $561{,}200/[(2)(96{,}485)] = 2.91$ V, the thermodynamic voltage of a lithium-air cell that forms {chem}`Li2O`.
 
 ## Temperature dependence of the voltage
 
@@ -106,7 +106,7 @@ The [fuel cell voltage page](../fuel-cells/fuel-cell-voltage.md#temperature-depe
 
 ## Negative electrodes
 
-The chemical potential of lithium is highest in lithium metal, which makes it the negative electrode with the highest cell voltage and, at 3861 mAh/g, the highest capacity. Lithium metal is difficult to recharge: it tends to plate back as needle-like dendrites that can short the cell, and its fresh surface reacts with the electrolyte. Graphite holds lithium between its carbon layers up to LiC6, at a potential only about 0.1 V above lithium metal, and it changes volume by only about 10% as it fills [@doi.org/10.1007/978-0-387-76424-5]. Its voltage falls in a series of steps as lithium fills the layers in stages ([](#fig-graphite-staging)), each step a two-phase region of the kind treated on the [two-phase electrodes page](two-phase.md).
+The chemical potential of lithium is highest in lithium metal, which makes it the negative electrode with the highest cell voltage and, at 3861 mAh/g, the highest capacity. Lithium metal is difficult to recharge: it tends to plate back as needle-like dendrites that can short the cell, and its fresh surface reacts with the electrolyte. Graphite holds lithium between its carbon layers up to {chem}`LiC6`, at a potential only about 0.1 V above lithium metal, and it changes volume by only about 10% as it fills [@doi.org/10.1007/978-0-387-76424-5]. Its voltage falls in a series of steps as lithium fills the layers in stages ([](#fig-graphite-staging)), each step a two-phase region of the kind treated on the [two-phase electrodes page](two-phase.md).
 
 At potentials this close to lithium metal, the organic electrolyte is not stable. On the first charge it is reduced at the graphite surface and forms a thin layer called the **solid electrolyte interphase** (SEI), which conducts lithium ions but blocks electrons and stops further reaction. Forming the SEI consumes some of the lithium in the cell. Silicon holds almost ten times more lithium per gram than graphite, but it expands to several times its original volume as it alloys with lithium [@doi.org/10.1007/978-0-387-76424-5], which cracks the particles and their SEI. Lithium titanate sits at 1.55 V, where the electrolyte is stable and no SEI forms, at the cost of a cell voltage about 1.45 V lower than with graphite.
 
@@ -115,7 +115,7 @@ At potentials this close to lithium metal, the organic electrolyte is not stable
 :alt: graphite layers filling with lithium from stage 4 to stage 1, LiC6, beside a graphite particle coated with the SEI
 :width: 100%
 
-**Staging of lithium in graphite.** Lithium (red) fills the gaps between carbon layers (gray) in stages on charging, from every fourth gap (stage 4) to every gap (stage 1, LiC6), and the SEI (tan) coats the particle surface from the first charge.
+**Staging of lithium in graphite.** As the cell charges, lithium fills the gaps between the carbon layers of graphite in stages: first every fourth gap (stage 4), then every third and every second gap, and finally every gap (stage 1, {chem}`LiC6`). The right side shows a graphite particle coated by the solid electrolyte interphase (SEI), which forms on the first charge. Carbon layers are gray, lithium is red, and the SEI is tan.
 :::
 
 % TODO (Colin): check the electrode potential table, the LiI and Li2O formation

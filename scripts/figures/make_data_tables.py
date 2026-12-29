@@ -35,7 +35,8 @@ def fmt(x):
 
 def row(key):
     formula, phase, h, s, cp = td.DATA[key]
-    name = re.sub(r"(\d+)", r"$_{\1}$", formula)
+    # MyST chemical formula role: the digits render as subscripts
+    name = "{chem}`" + formula + "`" if re.search(r"\d", formula) else formula
     g = fmt(td.dGf(key)) if key in td.COMPOSITION else "0"
     return f"| {name} | {phase} | {fmt(h)} | {fmt(s)} | {g} | {fmt(cp)} |"
 

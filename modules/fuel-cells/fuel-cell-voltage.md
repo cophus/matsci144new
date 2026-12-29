@@ -11,10 +11,10 @@ A fuel cell at open circuit, with no current flowing, is in a special kind of eq
 :alt: a solid oxide fuel cell at open circuit with a voltmeter across it, hydrogen and water on the anode side and oxygen on the cathode side
 :width: 100%
 
-**A fuel cell at open circuit.** O$^{2-}$ ions (blue) cross the electrolyte but electrons (gold) cannot, so excess electrons collect in the anode, positive charge (red) is left in the cathode, and the voltmeter reads the reversible voltage with no current flowing.
+**A fuel cell at open circuit.** With no current flowing, O{sup}`2−` ions can cross the electrolyte but electrons cannot. Excess electrons therefore collect in the anode and positive charge is left in the cathode, and the voltmeter between them reads the reversible voltage. The O{sup}`2−` ions are blue, electrons are gold, and the positive charge is red.
 :::
 
-Charged species carry electrical as well as chemical energy. Moving one mole of a species with charge number $z_i$ (for example $z = -2$ for O$^{2-}$, $z = -1$ for an electron) into a phase at electric potential $\phi$ takes the chemical work $\mu_i$ plus the electrical work $z_i F\phi$, where $F$ is the Faraday constant. The quantity that must be equal between two phases at equilibrium is therefore the **electrochemical potential**
+Charged species carry electrical as well as chemical energy. Moving one mole of a species with charge number $z_i$ (for example $z = -2$ for O{sup}`2−`, $z = -1$ for an electron) into a phase at electric potential $\phi$ takes the chemical work $\mu_i$ plus the electrical work $z_i F\phi$, where $F$ is the Faraday constant. The quantity that must be equal between two phases at equilibrium is therefore the **electrochemical potential**
 
 $$
 \tilde{\mu}_i = \mu_i + z_i F \phi ,
@@ -22,7 +22,7 @@ $$ (eq-electrochemical-potential)
 
 which reduces to the chemical potential for neutral species. With this replacement, the equilibrium conditions of the [Gibbs free energy page](gibbs-energy.md#chemical-potential) hold for charged species as well.
 
-Consider the solid oxide fuel cell of [](#fig-sofc) on the fuel cells page, written for two moles of hydrogen so that the electrode reactions involve whole numbers of O2 molecules. The cathode reaction and the anode reaction are each at equilibrium:
+Consider the solid oxide fuel cell of [](#fig-sofc) on the fuel cells page, written for two moles of hydrogen so that the electrode reactions involve whole numbers of {chem}`O2` molecules. The cathode reaction and the anode reaction are each at equilibrium:
 
 $$
 \begin{aligned}
@@ -45,7 +45,7 @@ $$
 \mathsf{V} = -\frac{\Delta_r G}{n_e F} ,
 $$ (eq-ocv)
 
-with $n_e = 4$ electrons for the reaction as written, or $n_e = 2$ per mole of H2, which gives the same voltage. The open-circuit voltage is the reversible voltage of the fuel cells page, now derived from equilibrium rather than from a bound on work. The same argument applied to a PEM cell, with protons in place of oxide ions, gives the same result, because the voltage depends only on the overall reaction.
+with $n_e = 4$ electrons for the reaction as written, or $n_e = 2$ per mole of {chem}`H2`, which gives the same voltage. The open-circuit voltage is the reversible voltage of the fuel cells page, now derived from equilibrium rather than from a bound on work. The same argument applied to a PEM cell, with protons in place of oxide ions, gives the same result, because the voltage depends only on the overall reaction.
 
 ## The Nernst equation
 
@@ -79,7 +79,7 @@ Using air instead of pure oxygen costs only 10 mV.
 
 ### Fuel utilization
 
-The Nernst equation matters more in a solid oxide fuel cell, where the water leaves as vapor in the fuel stream. As hydrogen flows along the anode it is converted to water, the ratio $p_{\mathrm{H_2}}/p_{\mathrm{H_2O}}$ falls, and so does the local voltage. At 1073 K, the standard voltage for water vapor is $\mathsf{V}^\circ = 1.006$ V (from the temperature dependence below) and $RT/2F = 46.2$ mV. With air on the cathode, a fuel of 97% H2 and 3% H2O at the inlet gives
+The Nernst equation matters more in a solid oxide fuel cell, where the water leaves as vapor in the fuel stream. As hydrogen flows along the anode it is converted to water, the ratio $p_{\mathrm{H_2}}/p_{\mathrm{H_2O}}$ falls, and so does the local voltage. At 1073 K, the standard voltage for water vapor is $\mathsf{V}^\circ = 1.006$ V (from the temperature dependence below) and $RT/2F = 46.2$ mV. With air on the cathode, a fuel of 97% {chem}`H2` and 3% {chem}`H2O` at the inlet gives
 
 $$
 \begin{aligned}
@@ -88,14 +88,14 @@ $$
 \end{aligned}
 $$
 
-Where half the hydrogen has been used, the gas is 48.5% H2 and 51.5% H2O and $\mathsf{V} = 0.967$ V, and at 90% **fuel utilization** it is 9.7% H2 and 90.3% H2O and $\mathsf{V} = 0.867$ V. [](#fig-fuel-utilization) shows the full curve. Because the electrode is a single conductor, the whole cell runs at one voltage, which can be no higher than the lowest local open-circuit voltage, the one at the fuel exit. A cell that uses more of its fuel therefore runs at a lower voltage, and real systems balance fuel utilization against voltage.
+Where half the hydrogen has been used, the gas is 48.5% {chem}`H2` and 51.5% {chem}`H2O` and $\mathsf{V} = 0.967$ V, and at 90% **fuel utilization** it is 9.7% {chem}`H2` and 90.3% {chem}`H2O` and $\mathsf{V} = 0.867$ V. [](#fig-fuel-utilization) shows the full curve. Because the electrode is a single conductor, the whole cell runs at one voltage, which can be no higher than the lowest local open-circuit voltage, the one at the fuel exit. A cell that uses more of its fuel therefore runs at a lower voltage, and real systems balance fuel utilization against voltage.
 
 :::{figure} ../../assets/figures/fuel-utilization.svg
 :label: fig-fuel-utilization
 :alt: open-circuit voltage of a solid oxide fuel cell against the fraction of hydrogen converted to water
 :width: 70%
 
-**Nernst voltage against fuel utilization** for a solid oxide fuel cell at 1073 K with air on the cathode and a fuel entering at 97% H$_2$ and 3% H$_2$O (red); the dashed line marks the standard voltage $\mathsf{V}^\circ$ at equal H$_2$ and H$_2$O pressures with pure O$_2$.
+**Nernst voltage against fuel utilization.** The cell is a solid oxide fuel cell at 1073 K with air on the cathode and a fuel that enters as 97% {chem}`H2` and 3% {chem}`H2O`. As the fuel is used, its {chem}`H2` fraction falls, and the Nernst voltage, the red curve, falls with it. The dashed line marks the standard voltage $\mathsf{V}^\circ$, which holds at equal {chem}`H2` and {chem}`H2O` pressures with pure {chem}`O2`.
 :::
 
 :::{anywidget} ../../widgets/nernst.js
@@ -123,7 +123,7 @@ Equation [](#eq-ocv) applies to any fuel that a cell can oxidize. Using the data
 | $\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O(g)}$ | 8 | $-802.29$ | $-800.77$ | 1.037 | 0.998 |
 | $\mathrm{CH_3OH(l)} + \frac{3}{2}\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O(l)}$ | 6 | $-725.97$ | $-701.87$ | 1.212 | 0.967 |
 
-The number of electrons per reaction is the number needed to oxidize the fuel: each hydrogen atom gives up one electron and each carbon atom going to CO2 gives up four, minus two for each oxygen atom the fuel already contains. Methane oxidation has almost no entropy change, because three molecules of gas become three, so nearly all of its enthalpy is available as work.
+The number of electrons per reaction is the number needed to oxidize the fuel: each hydrogen atom gives up one electron and each carbon atom going to {chem}`CO2` gives up four, minus two for each oxygen atom the fuel already contains. Methane oxidation has almost no entropy change, because three molecules of gas become three, so nearly all of its enthalpy is available as work.
 
 ## Efficiency
 
@@ -152,7 +152,7 @@ A heat engine burning hydrogen converts the heat of combustion to work, and modu
 :alt: maximum efficiency of a hydrogen fuel cell and of a Carnot engine against temperature
 :width: 75%
 
-**Efficiency limits against temperature**: the hydrogen fuel cell limit $\Delta_r G^\circ/\Delta_r H^\circ$ with water vapor (red) and the Carnot limit $1 - T_C/T$ with $T_C = 298$ K (blue), crossing at 1274 K (gold dot); the right axis gives the fuel cell standard voltage.
+**Efficiency limits against temperature.** The plot compares the efficiency limit of a hydrogen fuel cell with the Carnot limit of a heat engine. The red curve is the fuel cell limit $\Delta_r G^\circ/\Delta_r H^\circ$ with water vapor as the product, and the blue curve is the Carnot limit $1 - T_C/T$ with $T_C = 298$ K. The two cross at 1274 K, marked by the gold dot, and the right axis gives the standard voltage of the fuel cell.
 :::
 
 The fuel cell is not bound by the Carnot limit because it never turns the chemical energy into heat first. The heat it does release, $T\Delta_r S$ per mole for a reversible cell, is the heat the second law requires to carry the entropy decrease of the reaction away to the surroundings. A heat engine and a fuel cell are both bounded by the same exergy, $-\Delta_r G$, and they differ in how much of it they can reach in practice: a heat engine destroys a large part of it in the combustion step, where the fuel's chemical energy becomes heat at the flame temperature.
@@ -166,10 +166,10 @@ Running a hydrogen fuel cell backward, by applying a voltage larger than its ope
 :alt: a PEM electrolyzer cut open, with water fed to the anode, oxygen out, protons across the membrane, and hydrogen out at the cathode, driven by a power supply
 :width: 100%
 
-**A PEM electrolyzer.** A power supply does work $W$ (gold) to move electrons (gold) from the anode, where water (blue) is split and O2 leaves, to the cathode, where H$^+$ ions (red) that crossed the membrane form H2 (white).
+**A PEM electrolyzer.** A power supply does work $W$ to drive electrons from the anode to the cathode. At the anode, water is split into {chem}`O2`, H{sup}`+` ions, and electrons. The H{sup}`+` ions cross the membrane, and at the cathode they combine with the electrons to form {chem}`H2`. Work and electrons are gold, water is blue, H{sup}`+` ions are red, and hydrogen is light gray.
 :::
 
-The electrolyzer also exchanges heat. At constant pressure, with the electrical work $W_{\mathrm{in}} = n_e F\mathsf{V}$ done on the cell, the first law gives the heat absorbed per mole of H2 as $Q = \Delta_r H - n_e F\mathsf{V}$, where $\Delta_r H = +285.83$ kJ/mol for splitting liquid water. The heat is zero at the **thermoneutral voltage**
+The electrolyzer also exchanges heat. At constant pressure, with the electrical work $W_{\mathrm{in}} = n_e F\mathsf{V}$ done on the cell, the first law gives the heat absorbed per mole of {chem}`H2` as $Q = \Delta_r H - n_e F\mathsf{V}$, where $\Delta_r H = +285.83$ kJ/mol for splitting liquid water. The heat is zero at the **thermoneutral voltage**
 
 $$
 \begin{aligned}

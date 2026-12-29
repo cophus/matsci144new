@@ -61,7 +61,7 @@ For a dilute ideal solution, with $\Omega = 0$ and $X \ll 1$, this reduces to $D
 :alt: Gaussian concentration profiles spreading with time, and the chemical diffusion coefficient of a regular solution against site fraction
 :width: 100%
 
-**Diffusion.** (a) A thin layer of $N$ moles per unit area spreading by Fick's second law, at $Dt/L^2$ = 0.25 (blue), 1 (green), and 4 (red) for any length unit $L$. (b) Chemical diffusion coefficient of a regular solution at 298 K for $\Omega$ = 0 (blue), 4 (green), and 7.5 kJ/mol (red), with the spinodal region for 7.5 kJ/mol shaded red.
+**Diffusion.** Panel (a) shows a thin layer of $N$ moles per unit area spreading by Fick's second law, at $Dt/L^2 = 0.25$ in blue, 1 in green, and 4 in red, for any length unit $L$. Panel (b) shows the chemical diffusion coefficient of a regular solution at 298 K for $\Omega = 0$ in blue, 4 kJ/mol in green, and 7.5 kJ/mol in red. The red shading marks the spinodal region for 7.5 kJ/mol, where the coefficient is negative.
 :::
 
 ### Fick's second law and the diffusion length
@@ -84,7 +84,7 @@ $$
 x_{\mathrm{rms}} = \sqrt{2Dt}, \qquad t = \frac{x^2}{2D} .
 $$ (eq-diffusion-length)
 
-The distance grows as the square root of time: diffusing ten times farther takes a hundred times longer. As an example, take $D = 10^{-18}$ m$^2$/s ($10^{-14}$ cm$^2$/s), an assumed value for lithium in a slow intercalation compound. Lithium crosses a particle radius of 50 nm in $t = (5 \times 10^{-8}\ \text{m})^2/[2(10^{-18}\ \text{m}^2/\text{s})] = 1250$ s, about 21 minutes. A radius of 5 μm, a hundred times larger, takes $10^4$ times longer, $1.25 \times 10^7$ s or about 145 days. Electrode materials with slow lithium diffusion, such as LiFePO4, are made as nanoparticles for this reason.
+The distance grows as the square root of time: diffusing ten times farther takes a hundred times longer. As an example, take $D = 10^{-18}$ m$^2$/s ($10^{-14}$ cm$^2$/s), an assumed value for lithium in a slow intercalation compound. Lithium crosses a particle radius of 50 nm in $t = (5 \times 10^{-8}\ \text{m})^2/[2(10^{-18}\ \text{m}^2/\text{s})] = 1250$ s, about 21 minutes. A radius of 5 μm, a hundred times larger, takes $10^4$ times longer, $1.25 \times 10^7$ s or about 145 days. Electrode materials with slow lithium diffusion, such as {chem}`LiFePO4`, are made as nanoparticles for this reason.
 
 ## Thermally activated rates
 
@@ -126,7 +126,7 @@ the **Arrhenius** form, with the activation energy $E_a = \Delta H^\ddagger$ and
 :alt: an atom jumping into a neighboring vacancy between two neighbors, with the free energy along the jump path rising over a barrier
 :width: 75%
 
-**An atom jumping into a vacancy.** The atom (red) squeezes between two neighbors (blue), pushed apart at the saddle point, to reach the vacant site (dashed circle), and its free energy along the jump rises over a barrier $\Delta G^\ddagger$.
+**An atom jumping into a vacancy.** The atom squeezes between two neighbors, which are pushed apart at the saddle point, to reach the vacant site. The lower plot shows its free energy along the jump, which rises over a barrier $\Delta G^\ddagger$ and falls again. The jumping atom is red, its neighbors are blue, and the dashed circle is the vacancy.
 :::
 
 For an activation energy of 50 kJ/mol, an assumed value of a typical size, raising the temperature from 298.15 to 308.15 K multiplies the rate by
@@ -159,7 +159,7 @@ Two results follow. The ratio of the forward rate to the backward rate is $e^{-\
 :alt: free energy along a reaction path with forward and backward barriers, and the net rate against the driving force
 :width: 100%
 
-**A thermally activated process.** (a) Molar Gibbs free energy along the path from state 1 to state 2, with the forward barrier (red), the backward barrier (gold), and the drop in free energy (green). (b) Net rate of Eq. [](#eq-net-rate), divided by the forward rate at equilibrium, against the driving force (blue), with its linear form near equilibrium (gray dashed).
+**A thermally activated process.** Panel (a) shows the molar Gibbs free energy along the path from state 1 to state 2. The forward barrier is red, the backward barrier is gold, and the drop in free energy is green. Panel (b) shows the net rate of Eq. [](#eq-net-rate), divided by the forward rate at equilibrium, against the driving force as the blue curve, and its linear form near equilibrium as the gray dashed line.
 :::
 
 The Butler-Volmer equation of the [fuel cell losses page](../modules/fuel-cells/fuel-cell-losses.md#activation-loss), Eq. [](#eq-butler-volmer), has this structure. An activation overvoltage $\Delta\mathsf{V}_{\mathrm{act}}$ supplies a driving force $-\Delta G = F\Delta\mathsf{V}_{\mathrm{act}}$ per mole of electrons. Eq. [](#eq-net-rate) puts all of $\Delta G$ on the backward barrier. The Butler-Volmer equation instead lowers the forward barrier by a fraction $\alpha$ of $F\Delta\mathsf{V}_{\mathrm{act}}$ and raises the backward barrier by the rest, which keeps the ratio of the two rates at $e^{F\Delta\mathsf{V}_{\mathrm{act}}/RT} = e^{-\Delta G/RT}$.
@@ -182,7 +182,7 @@ $$
 I = f N_v\exp\!\left(-\frac{\Delta G^*}{k_BT}\right) .
 $$ (eq-nucleation-rate)
 
-Because $\Delta G^*$ is proportional to $1/\Delta g_v^2$, where $\Delta g_v$ is the drop in free energy per unit volume of the new phase, the rate depends steeply on the driving force. On the size-effects page, an overpotential of 100 mV in LiFePO4 with an assumed interfacial energy of 0.1 J/m$^2$ gave $\Delta G^* = 84.26\,k_BT$. At 110 mV, $\Delta g_v$ is 1.1 times larger and $\Delta G^* = 84.26/1.1^2 = 69.64\,k_BT$. The rate rises by $\exp(84.26 - 69.64) = e^{14.62} = 2.2 \times 10^6$, whatever the prefactor $fN_v$. A 10% increase in the driving force multiplies the nucleation rate by two million. Nucleation is effectively absent below a threshold driving force and fast above it.
+Because $\Delta G^*$ is proportional to $1/\Delta g_v^2$, where $\Delta g_v$ is the drop in free energy per unit volume of the new phase, the rate depends steeply on the driving force. On the size-effects page, an overpotential of 100 mV in {chem}`LiFePO4` with an assumed interfacial energy of 0.1 J/m$^2$ gave $\Delta G^* = 84.26\,k_BT$. At 110 mV, $\Delta g_v$ is 1.1 times larger and $\Delta G^* = 84.26/1.1^2 = 69.64\,k_BT$. The rate rises by $\exp(84.26 - 69.64) = e^{14.62} = 2.2 \times 10^6$, whatever the prefactor $fN_v$. A 10% increase in the driving force multiplies the nucleation rate by two million. Nucleation is effectively absent below a threshold driving force and fast above it.
 
 ### Heterogeneous nucleation
 
@@ -193,7 +193,7 @@ Nuclei rarely form in the bulk of the parent phase. They form on surfaces, grain
 :alt: a spherical-cap nucleus on a flat substrate with its contact angle and the three interfacial tensions at its edge
 :width: 85%
 
-**A nucleus on a substrate.** A spherical-cap nucleus (gold) meets the substrate (gray) at the contact angle $\theta$, where the tensions $\gamma$ (gold), $\gamma_{ns}$ (red), and $\gamma_{ps}$ (blue) balance along the substrate.
+**A nucleus on a substrate.** A nucleus shaped as a spherical cap meets the substrate at the contact angle $\theta$, where the three interfacial tensions balance along the substrate as Young's equation states. The nucleus and the tension $\gamma$ between the nucleus and the parent phase are gold, the nucleus-substrate tension $\gamma_{ns}$ is red, the parent-substrate tension $\gamma_{ps}$ is blue, and the substrate is gray.
 :::
 
 The cap has volume $\pi r^3(2 + \cos\theta)(1 - \cos\theta)^2/3$, curved area $2\pi r^2(1 - \cos\theta)$, and base area $\pi r^2\sin^2\theta$. Forming it creates the curved interface and replaces the parent-substrate interface over the base with a nucleus-substrate interface:
@@ -226,7 +226,7 @@ Once a nucleus is larger than $r^*$, it grows. Atoms must reach the interface th
 :alt: a growing particle with a depleted zone of solute around it, and a growing particle with uniform solute up to its interface, each with a plot of concentration against distance
 :width: 100%
 
-**Diffusion-limited and attachment-limited growth.** Solute (gold dots) around a growing particle: when diffusion limits growth, the concentration falls from $c_\infty$ far away to $c_r$ at the interface (a); when attachment limits it, the concentration is flat up to the interface, where the barrier (red dotted) sits (b).
+**Diffusion-limited and attachment-limited growth.** Each panel shows solute atoms around a growing particle and, below it, the solute concentration against distance from the particle center. In panel (a), diffusion limits growth, so the solute is depleted near the particle and the concentration falls from $c_\infty$ far away to $c_r$ at the interface. In panel (b), attachment at the interface limits growth, so the concentration stays flat up to the interface, where a barrier slows the attachment. Solute atoms are gold and the barrier is the red dotted line.
 :::
 
 ### Attachment-limited growth
@@ -269,7 +269,7 @@ The radius grows as the square root of time, like the diffusion length of Eq. []
 :alt: nucleation barrier on a substrate, linear and parabolic growth laws, and the growth rate of a particle during ripening
 :width: 100%
 
-**Nucleation, growth, and ripening.** (a) Free energy of a nucleus at an overpotential of 100 mV with $\gamma$ = 0.1 J/m$^2$, formed in the bulk (blue) or on a substrate with a contact angle of 90° (green) or 60° (red), with dots at the critical radius. (b) Radius against time for attachment-limited (blue) and diffusion-limited (red) growth, scaled to meet at $t_1$. (c) Growth rate of a particle during diffusion-limited ripening against its radius divided by $r^*$ (blue), fastest at $2r^*$ (red dot).
+**Nucleation, growth, and ripening.** Panel (a) shows the free energy of a nucleus at an overpotential of 100 mV with $\gamma = 0.1$ J/m$^2$, formed in the bulk in blue, or on a substrate with a contact angle of 90° in green or 60° in red, and the dots mark the critical radius. Panel (b) shows the radius against time for attachment-limited growth in blue and diffusion-limited growth in red, scaled to meet at $t_1$. Panel (c) shows the growth rate of a particle during diffusion-limited ripening against its radius divided by $r^*$, as the blue curve, which is fastest at $2r^*$, marked by the red dot.
 :::
 
 ## Ripening

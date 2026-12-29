@@ -1,10 +1,10 @@
 # Ellingham Diagrams and Oxide Reduction
 
-Most metals occur in nature as oxides. Producing a metal means removing the oxygen. The thermodynamics of that step decides which reducing agents can work, at what temperature, and with what gas composition. Iron and steel production is one of the largest industrial sources of CO2, because iron oxide is reduced with carbon in a blast furnace. Replacing the carbon with hydrogen is the basis of most plans for low-carbon steel. This page applies the law of mass action from the [previous page](chemical-equilibrium.md) to metal oxides, builds the Ellingham diagram that summarizes the stability of every oxide on one chart, and uses it to analyze the hydrogen reduction of iron ore.
+Most metals occur in nature as oxides. Producing a metal means removing the oxygen. The thermodynamics of that step decides which reducing agents can work, at what temperature, and with what gas composition. Iron and steel production is one of the largest industrial sources of {chem}`CO2`, because iron oxide is reduced with carbon in a blast furnace. Replacing the carbon with hydrogen is the basis of most plans for low-carbon steel. This page applies the law of mass action from the [previous page](chemical-equilibrium.md) to metal oxides, builds the Ellingham diagram that summarizes the stability of every oxide on one chart, and uses it to analyze the hydrogen reduction of iron ore.
 
 ## Oxidation per mole of oxygen
 
-To compare oxides with different formulas, write each oxidation reaction per mole of O2. For a metal M forming the oxide $\mathrm{M}_a\mathrm{O}_b$,
+To compare oxides with different formulas, write each oxidation reaction per mole of {chem}`O2`. For a metal M forming the oxide $\mathrm{M}_a\mathrm{O}_b$,
 
 $$
 \tfrac{2a}{b}\,\mathrm{M} + \mathrm{O_2} \rightarrow \tfrac{2}{b}\,\mathrm{M}_a\mathrm{O}_b ,
@@ -30,14 +30,14 @@ where $p_{\mathrm{O_2,eq}}$ is the **equilibrium oxygen pressure** of the metal 
 
 ## The Ellingham diagram
 
-Plotting Eq. [](#eq-ellingham-line) for many oxides on one set of axes gives the **Ellingham diagram**, [](#fig-ellingham), named after Harold Ellingham, who introduced it in 1944 [@doi.org/10.1002/jctb.5000630501; @doi.org/10.1201/9781315119038, chap. 12]. Because every line is written per mole of O2, lines can be compared directly: the oxide whose line lies lower is more stable, and the metal of a lower line can reduce the oxide of a higher line at that temperature.
+Plotting Eq. [](#eq-ellingham-line) for many oxides on one set of axes gives the **Ellingham diagram**, [](#fig-ellingham), named after Harold Ellingham, who introduced it in 1944 [@doi.org/10.1002/jctb.5000630501; @doi.org/10.1201/9781315119038, chap. 12]. Because every line is written per mole of {chem}`O2`, lines can be compared directly: the oxide whose line lies lower is more stable, and the metal of a lower line can reduce the oxide of a higher line at that temperature.
 
 :::{figure} ../../assets/figures/ellingham.svg
 :label: fig-ellingham
 :alt: Ellingham diagram of standard Gibbs energy of oxidation per mole of oxygen against temperature for metals, hydrogen, and carbon
 :width: 100%
 
-**Ellingham diagram** from 298 K data with constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$: metal oxides (gray, labeled), the hydrogen line $2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O(g)}$ (blue), the carbon lines $\mathrm{C} + \mathrm{O_2} \rightarrow \mathrm{CO_2}$ and $2\mathrm{C} + \mathrm{O_2} \rightarrow 2\mathrm{CO}$ (red), the iron line $2\mathrm{Fe} + \mathrm{O_2} \rightarrow 2\mathrm{FeO}$ (gold), and lines of constant oxygen pressure from $10^{-10}$ to $10^{-40}$ bar (dotted).
+**Ellingham diagram.** Each line is the standard Gibbs free energy of an oxidation reaction, per mole of {chem}`O2`, against temperature, calculated with constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$ from 298 K data. The metal oxide lines are gray and labeled, and the hydrogen line, $2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O(g)}$, is blue. The carbon lines, $\mathrm{C} + \mathrm{O_2} \rightarrow \mathrm{CO_2}$ and $2\mathrm{C} + \mathrm{O_2} \rightarrow 2\mathrm{CO}$, are red, and the iron line, $2\mathrm{Fe} + \mathrm{O_2} \rightarrow 2\mathrm{FeO}$, is gold. The dotted lines are lines of constant oxygen pressure from $10^{-10}$ to $10^{-40}$ bar.
 :::
 
 :::{anywidget} ../../widgets/ellingham.js
@@ -45,11 +45,11 @@ Plotting Eq. [](#eq-ellingham-line) for many oxides on one set of axes gives the
 
 Four features of the diagram follow from Eq. [](#eq-ellingham-line).
 
-**Most lines are nearly parallel.** The slope of each line is $-\Delta_r S^\circ$. In a metal oxidation, one mole of O2 gas, with a standard entropy of 205 J/(mol K), is consumed, while the metal and the oxide are solids with small entropies. The reaction entropy is therefore close to $-200$ J/(mol K) for every metal. The lines rise with slopes of about 0.2 kJ/(mol K): 0.217 for MgO, 0.209 for Al2O3, 0.189 for NiO, and 0.151 for Cu2O. The vertical order of the lines, set mostly by $\Delta_r H^\circ$, then stays nearly the same at all temperatures. Aluminum, magnesium, calcium, and titanium form the most stable oxides near the bottom of the diagram, while silver, copper, and nickel form less stable oxides near the top.
+**Most lines are nearly parallel.** The slope of each line is $-\Delta_r S^\circ$. In a metal oxidation, one mole of {chem}`O2` gas, with a standard entropy of 205 J/(mol K), is consumed, while the metal and the oxide are solids with small entropies. The reaction entropy is therefore close to $-200$ J/(mol K) for every metal. The lines rise with slopes of about 0.2 kJ/(mol K): 0.217 for MgO, 0.209 for {chem}`Al2O3`, 0.189 for NiO, and 0.151 for {chem}`Cu2O`. The vertical order of the lines, set mostly by $\Delta_r H^\circ$, then stays nearly the same at all temperatures. Aluminum, magnesium, calcium, and titanium form the most stable oxides near the bottom of the diagram, while silver, copper, and nickel form less stable oxides near the top.
 
-**Lines that cross zero mark decomposition.** Where $\Delta_r G^\circ = 0$, the equilibrium oxygen pressure is 1 bar. Silver oxide has $\Delta_r H^\circ = -62.2$ kJ per mole of O2 and $\Delta_r S^\circ = -132.75$ J/(mol K), and its line crosses zero at $62{,}200/132.75 = 469$ K. Above about 200 °C, silver oxide decomposes in pure oxygen at 1 bar. Silver is a noble metal at high temperature.
+**Lines that cross zero mark decomposition.** Where $\Delta_r G^\circ = 0$, the equilibrium oxygen pressure is 1 bar. Silver oxide has $\Delta_r H^\circ = -62.2$ kJ per mole of {chem}`O2` and $\Delta_r S^\circ = -132.75$ J/(mol K), and its line crosses zero at $62{,}200/132.75 = 469$ K. Above about 200 °C, silver oxide decomposes in pure oxygen at 1 bar. Silver is a noble metal at high temperature.
 
-**The carbon lines slope the other way.** Burning carbon to CO2 consumes one mole of gas and produces one, so $\Delta_r S^\circ = +2.9$ J/(mol K) and the line is nearly flat. Burning it to CO produces two moles of gas from one, giving $\Delta_r S^\circ = +178.7$ J/(mol K) and the line falls with temperature. Because of this, the CO line crosses below more and more metal oxide lines as the temperature rises. Carbon can reduce those oxides above the crossing. The CO line crosses the NiO line at 703 K and the FeO line at 1019 K, which is why iron ore can be smelted with carbon in a furnace at around 1000 °C, while aluminum and magnesium oxides, far below the carbon lines at any practical temperature, are reduced by electrolysis instead.
+**The carbon lines slope the other way.** Burning carbon to {chem}`CO2` consumes one mole of gas and produces one, so $\Delta_r S^\circ = +2.9$ J/(mol K) and the line is nearly flat. Burning it to CO produces two moles of gas from one, giving $\Delta_r S^\circ = +178.7$ J/(mol K) and the line falls with temperature. Because of this, the CO line crosses below more and more metal oxide lines as the temperature rises. Carbon can reduce those oxides above the crossing. The CO line crosses the NiO line at 703 K and the FeO line at 1019 K, which is why iron ore can be smelted with carbon in a furnace at around 1000 °C, while aluminum and magnesium oxides, far below the carbon lines at any practical temperature, are reduced by electrolysis instead.
 
 **Phase changes put kinks in the lines.** The straight lines ignore melting and boiling. When a metal boils, the reaction consumes a gas instead of a solid, $\Delta_r S^\circ$ becomes much more negative, and the line steepens. Magnesium boils at 1363 K; its line is drawn only below that temperature. For quantitative work above a few hundred kelvin from 298 K, the lines should be drawn from tabulated $\Delta_f G^\circ(T)$ data [@chase1998].
 
@@ -93,7 +93,7 @@ At 1000 K the hydrogen line sits at $-394.8$ kJ/mol and the NiO line at $-290.5$
 
 ## Hydrogen reduction of iron ore
 
-A blast furnace ([](#fig-blast-furnace-vs-shaft), left) reduces iron ore with carbon monoxide made by burning coke, through the overall reaction $\mathrm{Fe_2O_3} + 3\mathrm{CO} \rightarrow 2\mathrm{Fe} + 3\mathrm{CO_2}$, so every tonne of iron carries the CO2 from its reductant. **Direct reduction** with hydrogen instead produces water:
+A blast furnace ([](#fig-blast-furnace-vs-shaft), left) reduces iron ore with carbon monoxide made by burning coke, through the overall reaction $\mathrm{Fe_2O_3} + 3\mathrm{CO} \rightarrow 2\mathrm{Fe} + 3\mathrm{CO_2}$, so every tonne of iron carries the {chem}`CO2` from its reductant. **Direct reduction** with hydrogen instead produces water:
 
 $$
 \mathrm{Fe_2O_3} + 3\mathrm{H_2} \rightarrow 2\mathrm{Fe} + 3\mathrm{H_2O(g)} .
@@ -106,20 +106,20 @@ From the data tables, this reaction has $\Delta_r H^\circ = 3(-241.83) - (-824.2
 :alt: a blast furnace charged with iron ore and coke beside a hydrogen direct reduction shaft fed by an electrolyzer, with a condenser and recycle compressor on its top gas
 :width: 100%
 
-**A blast furnace and a hydrogen direct reduction shaft.** Hot air (red) burns coke at the tuyeres to make the CO that reduces the ore (left); in the shaft, hot H2 (red) from an electrolyzer driven by work $W$ (gold) reduces the pellets, and water (blue) is condensed from the top gas before the unused H2 is recycled (right).
+**A blast furnace and a hydrogen direct reduction shaft.** In the blast furnace on the left, hot air burns coke at the tuyeres to make the CO that reduces the iron ore. In the shaft on the right, hot {chem}`H2` reduces iron ore pellets to sponge iron as they move down. The {chem}`H2` comes from an electrolyzer driven by work $W$, and the water in the top gas is condensed before the unused {chem}`H2` is recycled. Hot air and hot {chem}`H2` are red, work is gold, water is blue, and the pellets change from red-brown ore at the top of the shaft to gray iron at the bottom.
 :::
 
-The overall reaction hides the hardest step. Iron ore is reduced in stages, from hematite (Fe2O3) to magnetite (Fe3O4) to wüstite (FeO) to iron, and in a pellet the stages form shells that move inward ([](#fig-pellet-reduction)). The last stage, $\mathrm{FeO} + \mathrm{H_2} \rightleftharpoons \mathrm{Fe} + \mathrm{H_2O}$, has the smallest driving force. Its equilibrium constant is $K = p_{\mathrm{H_2O}}/p_{\mathrm{H_2}}$, and the minimum hydrogen fraction of the gas is $1/(1 + K)$. [](#fig-iron-reduction) shows this fraction against temperature for hydrogen and for carbon monoxide. With $\Delta_r H^\circ = +30.2$ kJ/mol and $\Delta_r S^\circ = +24.7$ J/(mol K), the hydrogen step needs at least 77% H2 at 873 K, 60% at 1073 K, and 47% at 1273 K. The CO step, $\mathrm{FeO} + \mathrm{CO} \rightleftharpoons \mathrm{Fe} + \mathrm{CO_2}$, is mildly exothermic, and its requirement grows with temperature instead, from 64% CO at 873 K to 74% at 1273 K. In this approximation the two curves cross at 979 K, the temperature at which the H2O and CO2 lines from CO meet on the Ellingham diagram. Above it, hydrogen is the more effective reducing gas.
+The overall reaction hides the hardest step. Iron ore is reduced in stages, from hematite ({chem}`Fe2O3`) to magnetite ({chem}`Fe3O4`) to wüstite (FeO) to iron, and in a pellet the stages form shells that move inward ([](#fig-pellet-reduction)). The last stage, $\mathrm{FeO} + \mathrm{H_2} \rightleftharpoons \mathrm{Fe} + \mathrm{H_2O}$, has the smallest driving force. Its equilibrium constant is $K = p_{\mathrm{H_2O}}/p_{\mathrm{H_2}}$, and the minimum hydrogen fraction of the gas is $1/(1 + K)$. [](#fig-iron-reduction) shows this fraction against temperature for hydrogen and for carbon monoxide. With $\Delta_r H^\circ = +30.2$ kJ/mol and $\Delta_r S^\circ = +24.7$ J/(mol K), the hydrogen step needs at least 77% {chem}`H2` at 873 K, 60% at 1073 K, and 47% at 1273 K. The CO step, $\mathrm{FeO} + \mathrm{CO} \rightleftharpoons \mathrm{Fe} + \mathrm{CO_2}$, is mildly exothermic, and its requirement grows with temperature instead, from 64% CO at 873 K to 74% at 1273 K. In this approximation the two curves cross at 979 K, the temperature at which the {chem}`H2O` and {chem}`CO2` lines from CO meet on the Ellingham diagram. Above it, hydrogen is the more effective reducing gas.
 
 :::{figure} ../../assets/figures/iron-reduction.svg
 :label: fig-iron-reduction
 :alt: minimum fraction of hydrogen or carbon monoxide in the gas needed to reduce FeO to iron, against temperature
 :width: 75%
 
-**Gas composition needed to reduce wüstite to iron**: the minimum H$_2$ fraction in an H$_2$-H$_2$O gas (blue) and the minimum CO fraction in a CO-CO$_2$ gas (red), from constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$; above each curve FeO is reduced, below it iron oxidizes.
+**Gas composition needed to reduce wüstite to iron.** The plot shows the smallest fraction of reducing gas that reduces FeO to iron, against temperature, calculated with constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$. The blue curve is the minimum {chem}`H2` fraction in a mixture of {chem}`H2` and {chem}`H2O`, and the red curve is the minimum CO fraction in a mixture of CO and {chem}`CO2`. Above each curve FeO is reduced, and below it iron oxidizes.
 :::
 
-Because most of the hydrogen fed to the last stage leaves unreacted, a direct reduction furnace circulates far more hydrogen than the stoichiometry requires, condensing the water out of the exhaust gas and recycling the rest ([](#fig-blast-furnace-vs-shaft), right). The stoichiometric amount is 3 mol of H2 per 2 mol of Fe, or
+Because most of the hydrogen fed to the last stage leaves unreacted, a direct reduction furnace circulates far more hydrogen than the stoichiometry requires, condensing the water out of the exhaust gas and recycling the rest ([](#fig-blast-furnace-vs-shaft), right). The stoichiometric amount is 3 mol of {chem}`H2` per 2 mol of Fe, or
 
 $$
 \begin{aligned}
@@ -130,14 +130,14 @@ $$
 
 which is 54.1 kg of hydrogen per tonne of iron. Making that hydrogen by electrolysis takes at least the Gibbs free energy of water splitting, 32.7 kWh per kg of hydrogen at 298 K, as shown on the [fuel cell voltage page](fuel-cell-voltage.md#electrolysis), and the minimum electrical work is therefore $54.1 \times 32.7 = 1770$ kWh, or 1.77 MWh, per tonne of iron, before counting the heat for the endothermic reduction and the losses of real electrolyzers.
 
-This analysis has three limits. Wüstite is nonstoichiometric, close to Fe$_{0.95}$O, and is stable only above about 570 °C; below that temperature magnetite reduces directly to iron. The constant-$\Delta_r H^\circ$ approximation shifts the crossing of nearly parallel lines, such as the H2O and CO2 lines, by tens of kelvin or more, and crossing temperatures should be taken from tabulated $\Delta_f G^\circ(T)$ data for design work. Finally, thermodynamics sets the gas composition at which reduction can occur. The rate of reduction is set by diffusion of gas through the porous iron product, which the [kinetics appendix](../../appendix/kinetics.md#diffusion-limited-growth) treats.
+This analysis has three limits. Wüstite is nonstoichiometric, close to $\mathrm{Fe_{0.95}O}$, and is stable only above about 570 °C; below that temperature magnetite reduces directly to iron. The constant-$\Delta_r H^\circ$ approximation shifts the crossing of nearly parallel lines, such as the {chem}`H2O` and {chem}`CO2` lines, by tens of kelvin or more, and crossing temperatures should be taken from tabulated $\Delta_f G^\circ(T)$ data for design work. Finally, thermodynamics sets the gas composition at which reduction can occur. The rate of reduction is set by diffusion of gas through the porous iron product, which the [kinetics appendix](../../appendix/kinetics.md#diffusion-limited-growth) treats.
 
 :::{figure} ../../assets/schematics/pellet-reduction.svg
 :label: fig-pellet-reduction
 :alt: a cut iron ore pellet with shells of porous iron, wustite, and magnetite around a hematite core
 :width: 75%
 
-**A partly reduced iron ore pellet.** H2 (white) diffuses in through the porous iron shell and H2O (blue) diffuses out, while the FeO and Fe3O4 shells move inward around the Fe2O3 core.
+**A partly reduced iron ore pellet.** Reduction proceeds from the surface inward, so the pellet has a core of hematite, {chem}`Fe2O3`, surrounded by shells of magnetite, {chem}`Fe3O4`, wüstite, FeO, and porous iron. Hydrogen diffuses in through the porous iron, and the water it forms diffuses out. Hydrogen molecules are light gray and water molecules are blue.
 :::
 
 % TODO (Colin): verify Ellingham 1944, the 570 C wustite stability limit, and the

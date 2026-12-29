@@ -19,13 +19,13 @@ LI = ACCENT
 
 def li_ion(dr, x, y, r=7):
     """A Li+ ion: red sphere with a plus sign."""
-    dr.circle(x, y, r, fill=dr.sphere(LI), stroke=darken(LI, 0.4), sw=0.8)
+    dr.circle(x, y, r, fill=LI, stroke=darken(LI, 0.4), sw=0.8)
     dr.line(x - r * 0.5, y, x + r * 0.5, y, stroke="#ffffff", sw=1.5)
     dr.line(x, y - r * 0.5, x, y + r * 0.5, stroke="#ffffff", sw=1.5)
 
 
 def electron(dr, x, y, r=8):
-    dr.circle(x, y, r, fill=dr.sphere(GOLD), stroke=darken(GOLD, 0.4), sw=0.8)
+    dr.circle(x, y, r, fill=GOLD, stroke=darken(GOLD, 0.4), sw=0.8)
     dr.line(x - r * 0.5, y, x + r * 0.5, y, stroke="#ffffff", sw=1.6)
 
 
@@ -50,7 +50,7 @@ def graphite_particle(dr, cx, cy, r, seed, li_frac=0.5):
     rx, ry = r * 1.35, r * 0.72
     d = blob_d(cx, cy, rx, ry, rough=0.12, n=10, seed=seed, rot=rot)
     cid = dr.clip(f'<path d="{d}"/>')
-    dr.path(d, fill=dr.sphere(GRAPHITE), stroke=darken(GRAPHITE, 0.45), sw=1.0)
+    dr.path(d, fill=GRAPHITE, stroke=darken(GRAPHITE, 0.45), sw=1.0)
     # carbon layers along the long axis, with lithium between some of them
     u = np.array([np.cos(rot), np.sin(rot)])
     n = np.array([-u[1], u[0]])
@@ -69,7 +69,7 @@ def graphite_particle(dr, cx, cy, r, seed, li_frac=0.5):
 
 def lfp_particle(dr, cx, cy, r, seed, li_frac):
     d = blob_d(cx, cy, r * 1.08, r * 0.95, rough=0.1, n=8, seed=seed, rot=seed * 0.7)
-    dr.path(d, fill=dr.sphere(LFP), stroke=darken(LFP, 0.45), sw=0.9)
+    dr.path(d, fill=LFP, stroke=darken(LFP, 0.45), sw=0.9)
     rng = np.random.default_rng(seed)
     for p in dr.scatter_points(cx - r * 0.7, cy - r * 0.7, cx + r * 0.7, cy + r * 0.7,
                                int(li_frac * r * r / 14), 2.6, seed=seed):
@@ -105,13 +105,13 @@ def li_ion_cell_particles():
     lsel = min(lf, key=lambda q: np.hypot(q[0][0] - 700, q[0][1] - 330))
 
     # separator: porous polymer
-    dr.rect(SEP0, top, POS0 - SEP0, bot - top, fill=dr.cyl_v(PLASTIC), stroke=darken(PLASTIC, 0.4), sw=1)
+    dr.rect(SEP0, top, POS0 - SEP0, bot - top, fill=PLASTIC, stroke=darken(PLASTIC, 0.4), sw=1)
     for p in dr.scatter_points(SEP0 + 2, top + 2, POS0 - 2, bot - 2, 60, 4.5, seed=12):
         dr.ellipse(*p, 4.5, 3.0, fill=mix(ELECTROLYTE, PLASTIC, 0.35), opacity=0.95)
 
     # current collectors
-    dr.rect(CU0, top - 50, NEG0 - CU0, bot - top + 50, fill=dr.cyl_v(COPPER), stroke=darken(COPPER, 0.45), sw=1)
-    dr.rect(AL0, top - 50, AL1 - AL0, bot - top + 50, fill=dr.cyl_v(ALUMINUM), stroke=darken(ALUMINUM, 0.45), sw=1)
+    dr.rect(CU0, top - 50, NEG0 - CU0, bot - top + 50, fill=COPPER, stroke=darken(COPPER, 0.45), sw=1)
+    dr.rect(AL0, top - 50, AL1 - AL0, bot - top + 50, fill=ALUMINUM, stroke=darken(ALUMINUM, 0.45), sw=1)
 
     # Li+ crossing the separator during discharge
     for y in (250, 335, 420):
@@ -125,17 +125,7 @@ def li_ion_cell_particles():
     dr.polyline([((CU0 + NEG0) / 2, top - 50), ((CU0 + NEG0) / 2, wy), (bx - 9, wy), (bx - 9, 78)], stroke=wire, sw=3.5)
     dr.polyline([((AL0 + AL1) / 2, top - 50), ((AL0 + AL1) / 2, wy), (bx + 9, wy), (bx + 9, 78)], stroke=wire, sw=3.5)
     # lamp as the load
-    glow = dr.radial([(0, "#fff3c4"), (0.55, lighten(GOLD, 0.45)), (1, GOLD, 0.0)], cx=0.5, cy=0.5, r=0.5)
-    dr.circle(bx, 42, 44, fill=glow)
-    dr.path(f"M{bx - 13},{70}C{bx - 13},{58} {bx - 27},{52} {bx - 27},{36}A27,27 0 1 1 {bx + 27},{36}"
-            f"C{bx + 27},{52} {bx + 13},{58} {bx + 13},{70}Z",
-            fill=dr.sphere(lighten(GOLD, 0.55)), stroke=darken(GOLD, 0.2), sw=1.2)
-    dr.polyline([(bx - 6, 66), (bx - 6, 40), (bx - 2, 32), (bx + 2, 40), (bx + 6, 32), (bx + 6, 66)],
-                stroke=darken(GOLD, 0.35), sw=1.4)
-    dr.rect(bx - 13, 68, 26, 14, fill=dr.cyl_v("#9a9fa6"), stroke=darken("#9a9fa6", 0.4), sw=1, rx=2)
-    for y in (72, 76):
-        dr.line(bx - 13, y, bx + 13, y + 2, stroke=darken("#9a9fa6", 0.35), sw=1)
-    dr.text("load", bx + 42, 46, anchor="start")
+    dr.lamp(bx, 84, label="load")
 
     # electrons in the wire, negative to positive
     for x in (180, 300):
@@ -188,11 +178,11 @@ def li_ion_cell_particles():
         xs = np.arange(ix - R - 10, ix + R + 10, 15) + (7.5 if k % 2 else 0)
         dr.line(ix - R, y, ix + R, y, stroke=lighten(GRAPHITE, 0.15), sw=2.2)
         for x in xs:
-            dr.circle(x, y, 4.2, fill=dr.sphere(lighten(GRAPHITE, 0.1)), stroke=darken(GRAPHITE, 0.4), sw=0.6)
+            dr.circle(x, y, 4.2, fill=lighten(GRAPHITE, 0.1), stroke=darken(GRAPHITE, 0.4), sw=0.6)
         if k < 8:
             for j, x in enumerate(np.arange(ix - R + 8, ix + R, 30)):
                 if (j + k) % 3 != 0 and x < ix + R - 40:
-                    dr.circle(x + 4, y + sp / 2, 6.5, fill=dr.sphere(LI), stroke=darken(LI, 0.4), sw=0.7)
+                    dr.circle(x + 4, y + sp / 2, 6.5, fill=LI, stroke=darken(LI, 0.4), sw=0.7)
     dr.close_group()
     dr.circle(ix, iy, R, stroke=TEXT, sw=1.6)
     # one Li+ leaving at the edge of the layers
@@ -212,13 +202,13 @@ def li_ion_cell_particles():
         off = 0 if k % 2 else 20
         for x in np.arange(ix - R - 40 + off, ix + R + 40, 40):
             dr.polygon([(x, y - 13), (x + 13, y), (x, y + 13), (x - 13, y)],
-                       fill=dr.sphere(FE), stroke=darken(FE, 0.4), sw=0.9)
+                       fill=FE, stroke=darken(FE, 0.4), sw=0.9)
             dr.polygon([(x + 20, y - 10), (x + 29, y + 7), (x + 11, y + 7)],
-                       fill=dr.sphere(P_), stroke=darken(P_, 0.4), sw=0.9)
+                       fill=P_, stroke=darken(P_, 0.4), sw=0.9)
         if k < 6:
             for j, x in enumerate(np.arange(ix - R + 6, ix + R, 22)):
                 if x < ix + R - 46:
-                    dr.circle(x, y + sp / 2, 6.5, fill=dr.sphere(LI), stroke=darken(LI, 0.4), sw=0.7)
+                    dr.circle(x, y + sp / 2, 6.5, fill=LI, stroke=darken(LI, 0.4), sw=0.7)
     dr.close_group()
     dr.circle(ix, iy, R, stroke=TEXT, sw=1.6)
     li_ion(dr, ix - R - 26, iy + sp / 2, r=8)
@@ -245,20 +235,14 @@ def spiral(dr, cx, cy, r0, r1, pitch, color, phase, sw, squash=1.0, clip=None):
 def cell_formats():
     W, H = 1000, 560
     dr = Drawing(W, H, font_size=18)
-    # (a) cylindrical: can, cap, and the jelly roll seen on the cut top
-    cx, top, bot, R = 170, 150, 420, 88
-    dr.rect(cx - R, top, 2 * R, bot - top, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1.2)
-    dr.ellipse(cx, bot, R, R * 0.3, fill=darken(STEEL, 0.2), stroke=darken(STEEL, 0.45), sw=1.2)
-    dr.rect(cx - R + 1, top, 2 * R - 2, 6, fill=darken(STEEL, 0.1))
-    dr.ellipse(cx, top, R, R * 0.3, fill=lighten(STEEL, 0.1), stroke=darken(STEEL, 0.45), sw=1.2)
-    dr.ellipse(cx, top, R - 6, (R - 6) * 0.3, fill=SEP)
+    # (a) cylindrical: the can cut across, showing the jelly roll
+    cx, cy, R = 170, 285, 112
+    dr.circle(cx, cy, R, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1.2)
+    dr.circle(cx, cy, R - 9, fill=SEP, stroke=darken(STEEL, 0.4), sw=1.0)
     for k, (c, w) in enumerate(((NEG, 3.2), (SEP, 1.6), (POS, 3.2), (SEP, 1.6))):
-        spiral(dr, cx, top, 8, R - 8, 13, c, k * np.pi / 2, w, squash=0.3)
-    dr.rect(cx - 12, top - 22, 24, 16, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
-    dr.ellipse(cx, top - 22, 12, 4, fill=lighten(STEEL, 0.2), stroke=darken(STEEL, 0.45), sw=1)
-    dr.text("$+$", cx + 26, top - 30, size=20)
+        spiral(dr, cx, cy, 8, R - 14, 13, c, k * np.pi / 2, w)
     dr.text("(a) cylindrical", cx, 40, size=19)
-    dr.text("electrodes and separators\nwound into a spiral", cx, 480, size=16)
+    dr.text("cross-section: electrodes and\nseparators wound into a spiral", cx, 480, size=16)
 
     # (b) prismatic: a flattened winding behind a cutaway
     px, py, pw, ph = 380, 150, 200, 270
@@ -274,30 +258,23 @@ def cell_formats():
         d = (f"M{x0},{y0 + rr}A{rr},{rr} 0 0 1 {x1},{y0 + rr}V{y1 - rr}A{rr},{rr} 0 0 1 {x0},{y1 - rr}Z")
         dr.path(d, stroke=(NEG, POS)[k % 2], sw=2.8)
     for x, s in ((px + 50, "$-$"), (px + pw - 50, "$+$")):
-        dr.rect(x - 14, py - 18, 28, 12, fill=dr.cyl_v(darken(STEEL, 0.1)), stroke=darken(STEEL, 0.45), sw=1)
+        dr.rect(x - 14, py - 18, 28, 12, fill=darken(STEEL, 0.1), stroke=darken(STEEL, 0.45), sw=1)
         dr.text(s, x, py - 32, size=20)
     dr.text("(b) prismatic", px + pw / 2, 40, size=19)
     dr.text("a flattened winding\nin a rigid case", px + pw / 2, 480, size=16)
 
-    # (c) pouch: stacked sheets, the corner of the pouch peeled back
+    # (c) pouch: a laminated foil pouch with a window cut to show the stacked sheets
     qx, qy, qw, qh = 700, 170, 220, 250
-    # stack seen at the open corner
-    pouch = (f"M{qx},{qy}H{qx + qw}V{qy + qh}H{qx + 90}L{qx},{qy + qh - 110}Z")
-    dr.path(pouch, fill=dr.linear([(0, lighten(ALUMINUM, 0.15)), (1, darken(ALUMINUM, 0.15))], 0, 0, 1, 1),
-            stroke=darken(ALUMINUM, 0.45), sw=1.2)
-    tri = f"M{qx},{qy + qh - 110}L{qx + 90},{qy + qh}L{qx},{qy + qh}Z"
-    cid = dr.clip(f'<path d="{tri}"/>')
+    dr.rect(qx, qy, qw, qh, rx=6, fill=ALUMINUM, stroke=darken(ALUMINUM, 0.4), sw=1.2)
+    wx0, wy0, ww, wh = qx + 28, qy + 30, qw - 56, qh - 60
+    cid = dr.clip(f'<rect x="{wx0}" y="{wy0}" width="{ww}" height="{wh}"/>')
     dr.open_group(clip_path=cid)
-    u = np.array([90, 110]) / np.hypot(90, 110)
-    nrm = np.array([-u[1], u[0]])
-    for k in range(-2, 40):
-        p0 = np.array([qx, qy + qh - 110]) + nrm * (k * 4.5)
-        dr.line(*(p0 - u * 200), *(p0 + u * 200), stroke=(NEG, SEP, POS, SEP)[k % 4], sw=4.6, cap="butt")
+    for k, y in enumerate(np.arange(wy0, wy0 + wh + 5, 4.6)):
+        dr.line(wx0, y + 2.3, wx0 + ww, y + 2.3, stroke=(NEG, SEP, POS, SEP)[k % 4], sw=4.6, cap="butt")
     dr.close_group()
-    dr.path(f"M{qx},{qy + qh - 110}L{qx + 90},{qy + qh}L{qx + 60},{qy + qh - 60}Z", fill=lighten(ALUMINUM, 0.3),
-            stroke=darken(ALUMINUM, 0.45), sw=1)
+    dr.rect(wx0, wy0, ww, wh, stroke=darken(ALUMINUM, 0.4), sw=1.2)
     for x, c in ((qx + 60, COPPER), (qx + qw - 60, ALUMINUM)):
-        dr.rect(x - 16, qy - 40, 32, 42, fill=dr.cyl_v(c), stroke=darken(c, 0.45), sw=1)
+        dr.rect(x - 16, qy - 40, 32, 42, fill=c, stroke=darken(c, 0.45), sw=1)
     dr.text("(c) pouch", qx + qw / 2, 40, size=19)
     dr.text("stacked sheets in\na laminated foil pouch", qx + qw / 2, 480, size=16)
     # legend
@@ -397,10 +374,10 @@ def graphene_stack(dr, x0, y0, w, n, gap, li_rows, li_r=4.2):
     """Side view of graphene layers with lithium in the listed galleries."""
     for k in range(n):
         y = y0 + k * gap
-        dr.rect(x0, y - 2.5, w, 5, fill=dr.cyl_h(GRAPHITE), stroke=darken(GRAPHITE, 0.4), sw=0.6, rx=2)
+        dr.rect(x0, y - 2.5, w, 5, fill=GRAPHITE, stroke=darken(GRAPHITE, 0.4), sw=0.6, rx=2)
         if k < n - 1 and k in li_rows:
             for x in np.arange(x0 + 10, x0 + w - 6, 15):
-                dr.circle(x, y + gap / 2, li_r, fill=dr.sphere(ACCENT), stroke=darken(ACCENT, 0.4), sw=0.5)
+                dr.circle(x, y + gap / 2, li_r, fill=ACCENT, stroke=darken(ACCENT, 0.4), sw=0.5)
 
 
 def graphite_staging():
@@ -416,14 +393,14 @@ def graphite_staging():
     dr.text("more lithium, on charging", 375, 404, size=16)
     dr.text("carbon layers", 30, 450, anchor="start", size=16)
     dr.rect(14, 447, 12, 5, fill=GRAPHITE)
-    dr.circle(206, 450, 5, fill=dr.sphere(ACCENT))
+    dr.circle(206, 450, 5, fill=ACCENT)
     dr.text("lithium", 216, 450, anchor="start", size=16)
     # particle with its SEI
     cx, cy = 860, 230
     d = blob_d(cx, cy, 95, 60, rough=0.1, n=10, seed=4, rot=0.15)
     dr.path(blob_d(cx, cy, 108, 72, rough=0.1, n=10, seed=4, rot=0.15), fill=SEI, opacity=0.85, stroke=darken(SEI, 0.35), sw=1)
     cid = dr.clip(f'<path d="{d}"/>')
-    dr.path(d, fill=dr.sphere(GRAPHITE), stroke=darken(GRAPHITE, 0.45), sw=1)
+    dr.path(d, fill=GRAPHITE, stroke=darken(GRAPHITE, 0.45), sw=1)
     dr.open_group(clip_path=cid)
     for yy in np.arange(cy - 70, cy + 70, 7):
         dr.line(cx - 120, yy + 0.15 * 0, cx + 120, yy + 18, stroke=lighten(GRAPHITE, 0.35), sw=1, opacity=0.7)
@@ -445,7 +422,7 @@ def site_lattice(dr, x0, y0, occ, a=36, r_li=11):
         for j in range(n):
             x, y = x0 + j * a, y0 + i * a
             if occ[i, j]:
-                dr.circle(x, y, r_li, fill=dr.sphere(ACCENT), stroke=darken(ACCENT, 0.4), sw=0.8)
+                dr.circle(x, y, r_li, fill=ACCENT, stroke=darken(ACCENT, 0.4), sw=0.8)
             else:
                 dr.circle(x, y, 5, fill=GRAY, opacity=0.5)
 
@@ -531,10 +508,9 @@ def two_phase_particle():
         for p in dr.scatter_points(x0 + 4, y0 + 4, x0 + w - 4, y0 + h - 4, 160, 6.5, seed=10 + k):
             rich = p[0] < xi
             if rich and rng.random() < 0.96 or (not rich and rng.random() < 0.05):
-                dr.circle(*p, 3.2, fill=dr.sphere(ACCENT), stroke=darken(ACCENT, 0.4), sw=0.4)
+                dr.circle(*p, 3.2, fill=ACCENT, stroke=darken(ACCENT, 0.4), sw=0.4)
         dr.close_group()
-        dr.rect(x0, y0, w, h, rx=22, fill=dr.radial([(0, "#ffffff", 0.25), (1, "#ffffff", 0)], cx=0.3, cy=0.25, r=0.8),
-                stroke=darken(LFP_RICH, 0.4), sw=1.2)
+        dr.rect(x0, y0, w, h, rx=22, stroke=darken(LFP_RICH, 0.4), sw=1.2)
         dr.line(xi, y0 - 6, xi, y0 + h + 6, stroke=GOLD, sw=2.6, dash="6 4")
         dr.arrow([(xi + 6, y0 + h + 22), (xi + 50, y0 + h + 22)], color=GOLD, sw=2.2, head=10)
         dr.text(f"$X = {f:.2f}$", x0 + w / 2, 70, size=18)
@@ -591,7 +567,7 @@ def eutectic_microstructure():
             for j in range(9):
                 gx, gy = rng.uniform(cx - R + 20, cx + R - 20), rng.uniform(cy - R + 20, cy + R - 20)
                 d = blob_d(gx, gy, rng.uniform(26, 40), rng.uniform(18, 30), rough=0.25, n=9, seed=j, rot=rng.uniform(0, 3))
-                dr.path(d, fill=dr.sphere(A), stroke=darken(A, 0.5), sw=1)
+                dr.path(d, fill=A, stroke=darken(A, 0.5), sw=1)
         dr.close_group()
         dr.circle(cx, cy, R, stroke=GRAY, sw=2)
     dr.text("(a) at the eutectic composition", 225, 30, size=18)
@@ -626,18 +602,18 @@ def surface_bonds():
         cy = 250
         inplane, below, above = tri_neighbors(cx, cy, a)
         for p in below:
-            dr.circle(*p, r, fill=dr.sphere(darken(CU, 0.35)), stroke=darken(CU, 0.6), sw=0.8)
+            dr.circle(*p, r, fill=darken(CU, 0.35), stroke=darken(CU, 0.6), sw=0.8)
         for p in inplane:
             dr.line(cx, cy, *p, stroke=TEXT, sw=2)
         for p in below:
             dr.line(cx, cy, *p, stroke=TEXT, sw=2)
         for p in inplane:
-            dr.circle(*p, r, fill=dr.sphere(CU), stroke=darken(CU, 0.5), sw=0.8)
-        dr.circle(cx, cy, r, fill=dr.sphere(GOLD), stroke=darken(GOLD, 0.45), sw=1.2)
+            dr.circle(*p, r, fill=CU, stroke=darken(CU, 0.5), sw=0.8)
+        dr.circle(cx, cy, r, fill=GOLD, stroke=darken(GOLD, 0.45), sw=1.2)
         if k == 0:
             for p in above:
                 dr.line(cx, cy, *p, stroke=TEXT, sw=2)
-                dr.circle(*p, r, fill=dr.sphere(lighten(CU, 0.35)), stroke=darken(CU, 0.4), sw=0.8, opacity=0.85)
+                dr.circle(*p, r, fill=lighten(CU, 0.35), stroke=darken(CU, 0.4), sw=0.8, opacity=0.85)
         else:
             for p in above:
                 dr.line(cx, cy, *p, stroke="#d4473f", sw=2.4, dash="5 4")
@@ -650,7 +626,7 @@ def surface_bonds():
     items = (("atom considered", GOLD), ("same (111) plane", CU), ("plane below", darken(CU, 0.35)), ("plane above", lighten(CU, 0.35)))
     for k, (name, c) in enumerate(items):
         x = 80 + k * 200
-        dr.circle(x, 470, 10, fill=dr.sphere(c), stroke=darken(c, 0.45), sw=0.8)
+        dr.circle(x, 470, 10, fill=c, stroke=darken(c, 0.45), sw=0.8)
         dr.text(name, x + 18, 470, anchor="start", size=16)
     dr.text("seen from above the (111) plane of an fcc crystal such as copper", W / 2, 428, size=16, color=GRAY)
     dr.save("surface-bonds.svg")
@@ -670,8 +646,7 @@ def vapor(dr, x0, y0, x1, y1, n, seed, avoid_c=None, avoid_r=0):
 
 
 def droplet(dr, cx, cy, r):
-    dr.circle(cx, cy, r, fill=dr.radial([(0, lighten(BLUE, 0.6)), (0.6, BLUE), (1, darken(BLUE, 0.3))], cx=0.5, cy=0.5, r=0.6, fx=0.35, fy=0.3),
-              stroke=darken(BLUE, 0.4), sw=1)
+    dr.circle(cx, cy, r, fill=BLUE, stroke=darken(BLUE, 0.4), sw=1.2)
 
 
 def laplace_droplet():
@@ -713,7 +688,7 @@ def nucleus():
     rng = np.random.default_rng(4)
     for p in dr.scatter_points(36, 56, 624, 404, 260, 10.5, seed=7):
         if np.hypot(p[0] - cx, p[1] - cy) > R + 10:
-            dr.circle(*p + rng.uniform(-2, 2, 2), 8, fill=dr.sphere(PARENT), stroke=darken(PARENT, 0.4), sw=0.5)
+            dr.circle(*p + rng.uniform(-2, 2, 2), 8, fill=PARENT, stroke=darken(PARENT, 0.4), sw=0.5)
     # ordered nucleus
     clip = dr.clip(f'<circle cx="{cx}" cy="{cy}" r="{R}"/>')
     dr.circle(cx, cy, R, fill=lighten(NEWPH, 0.45), opacity=0.6)
@@ -724,7 +699,7 @@ def nucleus():
             x = cx + (i + 0.5 * (j % 2)) * a
             y = cy + j * a * np.sqrt(3) / 2
             if np.hypot(x - cx, y - cy) < R - 4:
-                dr.circle(x, y, 8.5, fill=dr.sphere(NEWPH), stroke=darken(NEWPH, 0.4), sw=0.5)
+                dr.circle(x, y, 8.5, fill=NEWPH, stroke=darken(NEWPH, 0.4), sw=0.5)
     dr.close_group()
     dr.circle(cx, cy, R, stroke=GOLD, sw=3.5)
     dr.line(cx, cy, cx + R * np.cos(-2.4), cy + R * np.sin(-2.4), stroke=TEXT, sw=1.6)
@@ -748,9 +723,9 @@ def ostwald_ripening():
     early = ((100, 140, 16), (160, 250, 38), (240, 130, 22), (300, 230, 12), (350, 140, 44), (110, 300, 10), (250, 300, 18), (380, 300, 14), (200, 190, 9))
     late = ((620, 210, 62), (790, 170, 48), (740, 300, 26), (540, 290, 16))
     for (x, y, r) in early:
-        dr.circle(x, y, r, fill=dr.sphere(NEWPH), stroke=darken(NEWPH, 0.4), sw=0.8)
+        dr.circle(x, y, r, fill=NEWPH, stroke=darken(NEWPH, 0.4), sw=0.8)
     for (x, y, r) in late:
-        dr.circle(x, y, r, fill=dr.sphere(NEWPH), stroke=darken(NEWPH, 0.4), sw=0.8)
+        dr.circle(x, y, r, fill=NEWPH, stroke=darken(NEWPH, 0.4), sw=0.8)
     # atoms diffusing from small to large particles
     rng = np.random.default_rng(1)
     for (xs, ys, rs), (xl, yl, rl) in (((300, 230, 12), (350, 140, 44)), ((200, 190, 9), (160, 250, 38)), ((110, 300, 10), (160, 250, 38)), ((240, 130, 22), (350, 140, 44)), ((380, 300, 14), (350, 140, 44))):
@@ -786,13 +761,13 @@ def diffusion_hop():
                 dr.circle(x, y, r, stroke=GRAY, sw=1.6, stroke_dasharray="5 4")
                 continue
             if (i, j) == hop:
-                dr.circle(x, y, r, fill=dr.sphere(lighten(ACCENT, 0.3)), opacity=0.35)
+                dr.circle(x, y, r, fill=lighten(ACCENT, 0.3), opacity=0.35)
                 continue
             push = {(1, 0): (0, -9), (2, 0): (0, -9), (1, 2): (0, 9), (2, 2): (0, 9)}.get((i, j), (0, 0))
-            dr.circle(x + push[0], y + push[1], r, fill=dr.sphere(BLUE), stroke=darken(BLUE, 0.4), sw=0.8)
+            dr.circle(x + push[0], y + push[1], r, fill=BLUE, stroke=darken(BLUE, 0.4), sw=0.8)
     # the atom at the saddle point, squeezing between two neighbors
     sx, sy = x0 + 1.5 * a, y0 + 1 * a
-    dr.circle(sx, sy, r, fill=dr.sphere(ACCENT), stroke=darken(ACCENT, 0.4), sw=1)
+    dr.circle(sx, sy, r, fill=ACCENT, stroke=darken(ACCENT, 0.4), sw=1)
     dr.arrow([(x0 + a + 4, y0 + a - 40), (x0 + 2 * a - 4, y0 + a - 40)], color=ACCENT, sw=2.4, head=11)
     dr.text("vacancy", x0 + 4 * a + 44, y0 + a / 2, anchor="start", size=16)
     dr.leader([(x0 + 4 * a + 40, y0 + a / 2), (x0 + 2 * a + 30, y0 + a / 2), (x0 + 2 * a + 14, y0 + a - 18)])
@@ -832,7 +807,7 @@ def nucleus_on_substrate():
     # cap
     half = r * np.sin(th)
     d = f"M{cx - half:.1f},{s}A{r},{r} 0 0 1 {cx + half:.1f},{s}Z"
-    dr.path(d, fill=dr.linear([(0, lighten(NEWPH, 0.25)), (1, darken(NEWPH, 0.1))], 0, 0, 0, 1), stroke=darken(NEWPH, 0.4), sw=1.4)
+    dr.path(d, fill=NEWPH, stroke=darken(NEWPH, 0.4), sw=1.4)
     # tensions at the right edge of the cap
     E = np.array([cx + half, s])
     L = 120
@@ -870,7 +845,7 @@ def growth_regimes():
             keep = 1 - R / rho if k == 0 else 0.62
             if rng.random() < (keep if k == 0 else 0.55):
                 dr.circle(*p, 3.4, fill=GOLD, opacity=0.9)
-        dr.circle(cx, cy, R, fill=dr.sphere(NEWPH), stroke=darken(NEWPH, 0.4), sw=1)
+        dr.circle(cx, cy, R, fill=NEWPH, stroke=darken(NEWPH, 0.4), sw=1)
         if k == 1:
             dr.circle(cx, cy, R + 4, stroke=ACCENT, sw=3, stroke_dasharray="4 3")
             dr.rect(cx - 84, cy + R + 14, 168, 26, rx=4, fill="#ffffff", opacity=0.8)

@@ -47,13 +47,13 @@ def co2(dr, x, y, r=5.4, angle=0.0):
 def drop(dr, x, y, r):
     d = (f"M{x},{y - 1.8 * r}C{x + 0.4 * r},{y - 1.1 * r} {x + r},{y - 0.5 * r} {x + r},{y + 0.1 * r}"
          f"A{r},{r} 0 1 1 {x - r},{y + 0.1 * r}C{x - r},{y - 0.5 * r} {x - 0.4 * r},{y - 1.1 * r} {x},{y - 1.8 * r}Z")
-    dr.path(d, fill=dr.sphere(lighten(BLUE, 0.15)), stroke=darken(BLUE, 0.3), sw=0.8)
+    dr.path(d, fill=lighten(BLUE, 0.15), stroke=darken(BLUE, 0.3), sw=0.8)
 
 
 # ------------------------------------------------------------ cell layers --
 def plate(dr, x0, x1, y0, y1, face, n_ch, color, depth=0.5):
     """Bipolar plate or interconnect with gas channels cut into its face."""
-    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=dr.cyl_v(color), stroke=darken(color, 0.45), sw=1.1)
+    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=color, stroke=darken(color, 0.45), sw=1.1)
     pitch = (y1 - y0) / n_ch
     ch_h = 0.56 * pitch
     d = depth * (x1 - x0)
@@ -61,46 +61,32 @@ def plate(dr, x0, x1, y0, y1, face, n_ch, color, depth=0.5):
     for k in range(n_ch):
         cy = y0 + (k + 0.5) * pitch
         cx0 = x1 - d if face == "right" else x0
-        dr.rect(cx0, cy - ch_h / 2, d, ch_h, fill="#ffffff", opacity=0.55)
-        dr.rect(cx0, cy - ch_h / 2, d, ch_h, fill=dr.linear([(0, "#000000", 0.25), (0.3, "#000000", 0.0)], 0, 0, 0, 1),
-                stroke=darken(color, 0.5), sw=1)
+        dr.rect(cx0, cy - ch_h / 2, d, ch_h, fill=lighten(color, 0.62), stroke=darken(color, 0.4), sw=1.2)
         out.append((cx0, cy - ch_h / 2, cx0 + d, cy + ch_h / 2))
     return out
 
 
 def gdl(dr, x0, x1, y0, y1, seed):
-    """Carbon fiber paper: a mat of fibers."""
-    clip = dr.clip(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}"/>')
-    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=lighten(GDL_C, 0.25))
-    rng = np.random.default_rng(seed)
-    dr.open_group(clip_path=clip)
-    for _ in range(int((x1 - x0) * (y1 - y0) / 90)):
-        x, y = rng.uniform(x0 - 10, x1 + 10), rng.uniform(y0 - 10, y1 + 10)
-        a = rng.uniform(0, np.pi)
-        L = rng.uniform(16, 34)
-        c = darken(GDL_C, rng.uniform(0, 0.35))
-        dr.line(x, y, x + L * np.cos(a), y + L * np.sin(a), stroke=c, sw=2.4)
-    dr.close_group()
-    dr.rect(x0, y0, x1 - x0, y1 - y0, stroke=darken(GDL_C, 0.4), sw=1)
+    """Carbon fiber paper, drawn as a cross-hatched porous layer."""
+    c = lighten(GDL_C, 0.25)
+    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=dr.hatch(darken(GDL_C, 0.2), spacing=10, width=1.6, angle=60, bg=c))
+    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=dr.hatch(darken(GDL_C, 0.2), spacing=10, width=1.6, angle=-60))
+    dr.rect(x0, y0, x1 - x0, y1 - y0, stroke=darken(GDL_C, 0.4), sw=1.2)
 
 
 def catalyst(dr, x0, x1, y0, y1, seed, pt=True):
-    clip = dr.clip(f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}"/>')
+    """Catalyst layer: a dark flat band, with platinum shown as a regular array of dots."""
     dr.rect(x0, y0, x1 - x0, y1 - y0, fill=CL_C)
-    rng = np.random.default_rng(seed)
-    dr.open_group(clip_path=clip)
-    for _ in range(int((y1 - y0) / 4)):
-        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        dr.circle(x, y, rng.uniform(3, 6), fill=mix(CL_C, "#ffffff", 0.12))
-        if pt:
-            dr.circle(x + rng.uniform(-3, 3), y + rng.uniform(-3, 3), 1.4, fill=PT)
-    dr.close_group()
-    dr.rect(x0, y0, x1 - x0, y1 - y0, stroke="#202124", sw=1)
+    if pt:
+        w = x1 - x0
+        for j, y in enumerate(np.arange(y0 + 6, y1 - 3, 9)):
+            for x in (x0 + 0.3 * w, x0 + 0.7 * w) if j % 2 else (x0 + 0.5 * w,):
+                dr.circle(x, y, 1.8, fill=PT)
+    dr.rect(x0, y0, x1 - x0, y1 - y0, stroke="#202124", sw=1.2)
 
 
 def membrane(dr, x0, x1, y0, y1, color=MEMBRANE):
-    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=dr.linear([(0, darken(color, 0.08)), (0.4, lighten(color, 0.2)), (1, darken(color, 0.1))]),
-            stroke=darken(color, 0.4), sw=1)
+    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=color, stroke=darken(color, 0.4), sw=1.2)
 
 
 def porous(dr, x0, x1, y0, y1, colors, seed, rmin=5, rmax=9):
@@ -112,14 +98,14 @@ def porous(dr, x0, x1, y0, y1, colors, seed, rmin=5, rmax=9):
     rng = np.random.default_rng(seed)
     for (p, r) in parts:
         c = colors[rng.integers(len(colors))]
-        dr.circle(*p, r, fill=dr.sphere(c), stroke=darken(c, 0.4), sw=0.6)
+        dr.circle(*p, r, fill=c, stroke=darken(c, 0.4), sw=0.6)
     dr.close_group()
     dr.rect(x0, y0, x1 - x0, y1 - y0, stroke=darken(GRAY, 0.3), sw=1)
 
 
 def dense(dr, x0, x1, y0, y1, color, seed, grain=12):
     """Dense polycrystalline ceramic: grains and grain boundaries."""
-    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=dr.linear([(0, darken(color, 0.05)), (0.5, lighten(color, 0.12)), (1, darken(color, 0.08))]))
+    dr.rect(x0, y0, x1 - x0, y1 - y0, fill=color)
     rng = np.random.default_rng(seed)
     nx, ny = int((x1 - x0) / grain) + 3, int((y1 - y0) / grain) + 3
     pts = np.array([[x0 - grain + i * grain + rng.uniform(-4, 4), y0 - grain + j * grain + rng.uniform(-4, 4)]
@@ -131,9 +117,9 @@ def dense(dr, x0, x1, y0, y1, color, seed, grain=12):
         if a < 0 or b < 0:
             continue
         p, q = vor.vertices[a], vor.vertices[b]
-        dr.line(*p, *q, stroke=darken(color, 0.3), sw=0.9, opacity=0.8)
+        dr.line(*p, *q, stroke=darken(color, 0.3), sw=0.9)
     dr.close_group()
-    dr.rect(x0, y0, x1 - x0, y1 - y0, stroke=darken(color, 0.45), sw=1.1)
+    dr.rect(x0, y0, x1 - x0, y1 - y0, stroke=darken(color, 0.4), sw=1.2)
 
 
 def circuit(dr, xa, xc, y_cell, wy, load="lamp", e_x=None, e_dir=1, label="load"):
@@ -237,10 +223,10 @@ def pem_fuel_cell():
     dr.rect(icx - R, icy - R, 2 * R, 2 * R, fill=MEMBRANE, opacity=0.35)
     for (p, r) in pack((icx - R - 20, icy - R - 20, icx + R + 20, icy + R + 20), 60, lambda g: g.uniform(17, 22), 9, gap=-2):
         dr.circle(*p, r + 3, fill=MEMBRANE, opacity=0.9)
-        dr.circle(*p, r, fill=dr.sphere("#4a4b50"), stroke="#222", sw=0.6)
+        dr.circle(*p, r, fill="#4a4b50", stroke="#222", sw=0.6)
         g = np.random.default_rng(int(p[0] * 7 + p[1]))
         for a in g.uniform(0, 2 * np.pi, 4):
-            dr.circle(p[0] + r * 0.92 * np.cos(a), p[1] + r * 0.92 * np.sin(a), 3.2, fill=dr.sphere(PT), stroke=darken(PT, 0.4), sw=0.5)
+            dr.circle(p[0] + r * 0.92 * np.cos(a), p[1] + r * 0.92 * np.sin(a), 3.2, fill=PT, stroke=darken(PT, 0.4), sw=0.5)
     dr.close_group()
     dr.circle(icx, icy, R, stroke=GRAY, sw=1.6)
     dr.text("carbon particles\ncarrying platinum,\ncoated with ionomer", icx + R + 14, icy + 40, anchor="start", size=16)
@@ -322,8 +308,8 @@ def simple_cell(dr, x0, x1, y0, y1, el_w=44, el_color=MEMBRANE, seed=0):
 
 def gas_room(dr, x0, x1, y0, y1, color):
     dr.rect(x0, y0, x1 - x0, y1 - y0, fill=color, opacity=0.08)
-    dr.rect(x0, y0 - 8, x1 - x0, 8, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
-    dr.rect(x0, y1, x1 - x0, 8, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
+    dr.rect(x0, y0 - 8, x1 - x0, 8, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
+    dr.rect(x0, y1, x1 - x0, 8, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
 
 
 def flame_vs_fuel_cell():
@@ -331,8 +317,8 @@ def flame_vs_fuel_cell():
     dr = Drawing(W, H, font_size=17)
     # ---- (a) flame
     bx, base = 120, 400
-    dr.rect(bx - 12, base, 24, 60, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
-    dr.rect(bx - 40, base + 60, 80, 12, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1, rx=3)
+    dr.rect(bx - 12, base, 24, 60, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(bx - 40, base + 60, 80, 12, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1, rx=3)
     dr.flame(bx, base + 4, 70, 230, seed=3)
     for a in (-0.9, -0.45, 0.45, 0.9):
         x0, y0 = bx + 60 * np.sin(a), base - 120 - 60 * np.cos(a)
@@ -389,17 +375,17 @@ def constant_tp_system():
     dr = Drawing(W, H, font_size=17)
     # bath
     bx0, bx1, by0, by1 = 140, 760, 220, 500
-    dr.rect(bx0 - 12, by0 - 30, 12, by1 - by0 + 42, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
-    dr.rect(bx1, by0 - 30, 12, by1 - by0 + 42, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
-    dr.rect(bx0 - 12, by1, bx1 - bx0 + 24, 12, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(bx0 - 12, by0 - 30, 12, by1 - by0 + 42, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(bx1, by0 - 30, 12, by1 - by0 + 42, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(bx0 - 12, by1, bx1 - bx0 + 24, 12, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     surf = [(x, by0 + 4 * np.sin(x / 22)) for x in np.linspace(bx0, bx1, 40)]
     d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in surf) + f" L{bx1},{by1} L{bx0},{by1} Z"
-    dr.path(d, fill=dr.linear([(0, lighten(BLUE, 0.25)), (1, darken(BLUE, 0.1))], 0, 0, 0, 1), opacity=0.55)
+    dr.path(d, fill=lighten(BLUE, 0.15), opacity=0.55)
     # thermometer
     tx = 700
     dr.rect(tx - 6, 150, 12, 260, rx=6, fill="#ffffff", opacity=0.85, stroke=darken(STEEL, 0.3), sw=1)
     dr.rect(tx - 2.5, 250, 5, 160, fill=ACCENT)
-    dr.circle(tx, 414, 11, fill=dr.sphere(ACCENT), stroke=darken(ACCENT, 0.4), sw=0.8)
+    dr.circle(tx, 414, 11, fill=ACCENT, stroke=darken(ACCENT, 0.4), sw=0.8)
     # system: cylinder with a weighted piston
     cx, bore, top, base = 420, 170, 130, 440
     py = 230
@@ -412,9 +398,9 @@ def constant_tp_system():
         else:
             n2(dr, *p, angle=rng.uniform(0, 3))
     for x in (cx - bore / 2 - 11, cx + bore / 2):
-        dr.rect(x, top, 11, base - top, fill=dr.cyl_v(COPPER), stroke=darken(COPPER, 0.4), sw=1)
-    dr.rect(cx - bore / 2 - 11, base, bore + 22, 11, fill=dr.cyl_h(COPPER), stroke=darken(COPPER, 0.4), sw=1)
-    dr.rect(cx - bore / 2 + 1, py, bore - 2, 18, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.4), sw=1, rx=2)
+        dr.rect(x, top, 11, base - top, fill=COPPER, stroke=darken(COPPER, 0.4), sw=1)
+    dr.rect(cx - bore / 2 - 11, base, bore + 22, 11, fill=COPPER, stroke=darken(COPPER, 0.4), sw=1)
+    dr.rect(cx - bore / 2 + 1, py, bore - 2, 18, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1, rx=2)
     dr.box3d(cx - 46, py - 50, 92, 50, 16, darken(STEEL, 0.15))
     dr.text("weight", cx, py - 25, color="#ffffff", size=15)
     # atmosphere pushing down
@@ -465,7 +451,7 @@ def chemical_potential_transfer():
         dr.text("$\\beta$", x0 + 3 * bw / 4, by + bh + 26, size=20)
     dr.text("(a) before: $\\mu_i^{\\alpha} > \\mu_i^{\\beta}$", 40 + bw / 2, 30, size=18)
     dr.text("(b) equilibrium: $\\mu_i^{\\alpha} = \\mu_i^{\\beta}$", 500 + bw / 2, 30, size=18)
-    dr.text("$i$ moves to lower $\\mu_i$", 40 + bw / 2 + 64, by - 22, anchor="start", size=15, color=ACCENT)
+    dr.text("$i$ moves to lower $\\mu_i$", 40 + bw / 2 + 64, by - 22, anchor="start", size=15, color="#d4473f")
     dr.text("$\\mathrm{d}G = (\\mu_i^{\\beta} - \\mu_i^{\\alpha})\\,\\mathrm{d}n < 0$ while $i$ moves from $\\alpha$ to $\\beta$",
             W / 2, 372, size=18)
     dr.molecule(250, 422, 7.5, ACCENT)
@@ -627,6 +613,7 @@ def fuel_cell_loss_sites():
 
 # ===================================================================== L7 ==
 BRICK = mix(CERAMIC, ACCENT, 0.15)
+FIREBOX = "#efa06a"              # hot gas inside a furnace
 FLUE = mix(GRAY, CONCRETE, 0.3)
 
 
@@ -647,7 +634,7 @@ def lumps(dr, region, color_fn, seed, rmin=6, rmax=11, clip=None):
     for k, (p, r) in enumerate(pack(region, 3000, lambda g: g.uniform(rmin, rmax), seed, gap=-1)):
         c = color_fn(p)
         dr.path(blob_d(p[0], p[1], r, r * 0.85, rough=0.18, n=8, seed=seed * 1000 + k, rot=k),
-                fill=dr.sphere(c), stroke=darken(c, 0.4), sw=0.6)
+                fill=c, stroke=darken(c, 0.4), sw=0.6)
     if clip:
         dr.close_group()
 
@@ -664,20 +651,19 @@ def steam_reformer():
     flow(dr, [(250, 604), (W, 604)], SYNG, width=16, every=70)
     flow(dr, [(fx1 - 4, fy1 - 40), (W, fy1 - 40)], FLUE, width=20, every=50)
     flow(dr, [(60, 136), (fx1 - 30, 136)], mix(GRAY, ACCENT, 0.2), width=8, every=60)
-    # furnace box with a glowing interior
-    dr.rect(fx0, fy0, fx1 - fx0, fy1 - fy0, fill=dr.linear([(0, "#f7b25a"), (0.5, "#e9763a"), (1, "#c8502f")], 0, 0, 0, 1))
-    dr.rect(fx0, fy0, fx1 - fx0, fy1 - fy0, fill=dr.radial([(0, "#fff0c0", 0.7), (1, "#fff0c0", 0)], cx=0.5, cy=0.3, r=0.6))
+    # furnace box
+    dr.rect(fx0, fy0, fx1 - fx0, fy1 - fy0, fill=FIREBOX)
     for (x, y, w, h) in ((fx0 - wall, fy0 - wall, fx1 - fx0 + 2 * wall, wall), (fx0 - wall, fy1, fx1 - fx0 + 2 * wall, wall),
                          (fx0 - wall, fy0, wall, fy1 - fy0), (fx1, fy0, wall, fy1 - fy0)):
         brick_wall(dr, x, y, w, h)
     # roof burners firing down between the tubes
     for k, x in enumerate((226, 340, 453, 567, 680)):
-        dr.rect(x - 7, fy0 - wall - 6, 14, wall + 8, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
+        dr.rect(x - 7, fy0 - wall - 6, 14, wall + 8, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
         dr.flame(x, fy0 + 2, 34, 150, seed=k, down=True)
     # catalyst tubes
     for k, x in enumerate(tubes):
         dr.pipe([(x, 82), (x, 104)], FEED, width=8)
-        dr.rect(x - 15, 104, 30, 500 - 104 + 16 + (fy1 + wall - 500), fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.5), sw=1)
+        dr.rect(x - 15, 104, 30, 500 - 104 + 16 + (fy1 + wall - 500), fill=STEEL, stroke=darken(STEEL, 0.5), sw=1)
         clip = dr.clip(f'<rect x="{x - 10}" y="{fy0 + 6}" width="20" height="{fy1 - fy0 - 12}"/>')
         dr.open_group(clip_path=clip)
         dr.rect(x - 10, fy0 + 6, 20, fy1 - fy0 - 12, fill=darken(STEEL, 0.35))
@@ -687,7 +673,7 @@ def steam_reformer():
         dr.close_group()
         dr.pipe([(x, fy1 + wall), (x, 604)], SYNG, width=8)
     dr.block_arrow((fx0 + 18, 360), (tubes[0] - 20, 360), ACCENT, shaft=10, head=22, head_len=12)
-    dr.text("$Q$", fx0 + 40, 336, color="#ffffff", size=19)
+    dr.text("$Q$", fx0 + 40, 336, color=ACCENT, size=19)
     # labels
     dr.text("CH$_4$ and steam", 8, 60, anchor="start", color=darken(FEED, 0.1))
     dr.text("fuel and air", 8, 116, anchor="start", size=16)
@@ -727,9 +713,9 @@ def ammonia_loop():
     dr.vessel_v(262, 126, 76, 330)
     for y0, y1 in ((176, 250), (272, 346), (368, 432)):
         dr.rect(274, y0, 52, y1 - y0, fill="#3d3c3b", stroke=darken(STEEL, 0.5), sw=1)
-        g = np.random.default_rng(int(y0))
-        for _ in range(30):
-            dr.circle(g.uniform(278, 322), g.uniform(y0 + 4, y1 - 4), g.uniform(2, 3.6), fill="#5d5a58")
+        for j, y in enumerate(np.arange(y0 + 7, y1 - 3, 9)):
+            for x in np.arange(281 + (j % 2) * 4.5, 322, 9):
+                dr.circle(x, y, 3, fill="#6d6a68")
     dr.vessel_h(400, 476, 160, 48)
     for y in np.linspace(488, 512, 3):
         dr.line(420, y, 540, y, stroke=darken(STEEL, 0.35), sw=2)
@@ -763,25 +749,24 @@ def lime_kiln():
     GAS = mix(ACCENT, GRAY, 0.55)
     flow(dr, [(x1 - 4, 150), (660, 150), (660, 50)], GAS, width=20, every=50)
     # shell and lining
-    dr.rect(x0 - 8, y0, x1 - x0 + 16, y1 - y0, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(x0 - 8, y0, x1 - x0 + 16, y1 - y0, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     brick_wall(dr, x0, y0, wall, y1 - y0)
     brick_wall(dr, ix1, y0, wall, y1 - y0)
     clip = dr.clip(f'<rect x="{ix0}" y="{y0 + 30}" width="{ix1 - ix0}" height="{y1 - y0 - 30}"/>')
-    dr.rect(ix0, y0, ix1 - ix0, y1 - y0, fill=dr.linear([(0, "#3a2f2a"), (0.45, "#a2401f"), (0.62, "#d8682c"), (1, "#3b3a3a")], 0, 0, 0, 1))
+    dr.rect(ix0, y0, ix1 - ix0, y1 - y0, fill="#3a2f2a")
 
     def zone_color(p):
         y = p[1]
         if y < 290:
             return LIMESTONE
         if y < 440:
-            t = (y - 290) / 150
-            return mix(mix(LIMESTONE, "#f0a050", 0.6), mix(LIME, "#f4b070", 0.5), t)
-        return mix(LIME, "#c8c4bc", (y - 440) / 150 * 0.5)
+            return "#f0a050"
+        return LIME
     lumps(dr, (ix0 - 4, y0 + 26, ix1 + 4, y1 + 4), zone_color, 3, rmin=8, rmax=13, clip=clip)
     # hopper and discharge
-    dr.polygon([(330, 70), (430, 70), (410, y0 + 30), (350, y0 + 30)], fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.polygon([(330, 70), (430, 70), (410, y0 + 30), (350, y0 + 30)], fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     lumps(dr, (340, 52, 420, 76), lambda p: LIMESTONE, 5, rmin=7, rmax=10)
-    dr.polygon([(x0 - 8, y1), (x1 + 8, y1), (410, 640), (350, 640)], fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.polygon([(x0 - 8, y1), (x1 + 8, y1), (410, 640), (350, 640)], fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     lumps(dr, (352, 646, 408, 690), lambda p: LIME, 6, rmin=6, rmax=9)
     # fuel lances and flames
     for s in (-1, 1):
@@ -834,7 +819,7 @@ def blast_furnace(dr, X):
     outer = outer[:len(prof)] + [(X + 94 + 22, 716), (X - 94 - 22, 716)][::-1][::-1] + outer[len(prof):]
     dr.polygon([(X - 84, 122), (X - 140, 420), (X - 144, 470), (X - 116, 584), (X - 116, 716),
                 (X + 116, 716), (X + 116, 584), (X + 144, 470), (X + 140, 420), (X + 84, 122)],
-               fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1.2)
+               fill=STEEL, stroke=darken(STEEL, 0.45), sw=1.2)
     pat = dr.hatch(darken(BRICK, 0.3), spacing=9, width=1.2, angle=0, bg=BRICK)
     dr.polygon([(X - 74, 126), (X - 130, 420), (X - 134, 470), (X - 106, 584), (X - 106, 706),
                 (X + 106, 706), (X + 106, 584), (X + 134, 470), (X + 130, 420), (X + 74, 126)],
@@ -854,13 +839,9 @@ def blast_furnace(dr, X):
         bot = [(x, ya + 18 + 0.16 * abs(x - X)) for x in xs]
         d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in top + bot[::-1]) + "Z"
         dr.path(d, fill=ORE)
-    g = np.random.default_rng(3)
-    for _ in range(420):
-        x, y = g.uniform(X - 125, X + 125), g.uniform(132, 560)
-        dr.circle(x, y, g.uniform(2, 4), fill="#000000", opacity=0.18)
     # hearth: slag over hot metal
-    dr.rect(X - 100, 622, 200, 26, fill=dr.linear([(0, lighten(SLAG, 0.1)), (1, darken(SLAG, 0.1))], 0, 0, 0, 1))
-    dr.rect(X - 100, 648, 200, 60, fill=dr.linear([(0, "#ffd08a"), (0.4, HOT_METAL), (1, "#c8502f")], 0, 0, 0, 1))
+    dr.rect(X - 100, 622, 200, 26, fill=SLAG)
+    dr.rect(X - 100, 648, 200, 60, fill=HOT_METAL)
     # raceways
     for s in (-1, 1):
         dr.open_group(transform=f"rotate({-90 * s} {X + s * 92} 592)")
@@ -877,7 +858,7 @@ def blast_furnace(dr, X):
     dr.pipe([(X - 176, 552), (X + 176, 552)], HOTAIR, width=14)
     flow(dr, [(X - 250, 520), (X - 200, 520), (X - 200, 552), (X - 178, 552)], HOTAIR, width=14, every=40)
     # top: charging hopper and gas uptakes
-    dr.polygon([(X - 46, 84), (X + 46, 84), (X + 18, 126), (X - 18, 126)], fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.polygon([(X - 46, 84), (X + 46, 84), (X + 18, 126), (X - 18, 126)], fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     for s in (-1, 1):
         flow(dr, [(X + s * 56, 130), (X + s * 56, 104), (X + s * 100, 60), (X + s * 100, 30)], FLUE, width=16, every=40)
     # taps
@@ -887,26 +868,26 @@ def blast_furnace(dr, X):
 
 def dr_shaft(dr, X):
     sx0, sx1, sy0, sy1 = X - 70, X + 70, 170, 600
-    dr.rect(sx0 - 20, sy0, sx1 - sx0 + 40, sy1 - sy0, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(sx0 - 20, sy0, sx1 - sx0 + 40, sy1 - sy0, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     brick_wall(dr, sx0 - 12, sy0, 12, sy1 - sy0)
     brick_wall(dr, sx1, sy0, 12, sy1 - sy0)
-    dr.polygon([(sx0 - 20, sy1), (sx1 + 20, sy1), (X + 22, 664), (X - 22, 664)], fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.polygon([(sx0 - 20, sy1), (sx1 + 20, sy1), (X + 22, 664), (X - 22, 664)], fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     clip = dr.clip(f'<polygon points="{sx0},{sy0 + 20} {sx1},{sy0 + 20} {sx1},{sy1} {X + 16},{660} {X - 16},{660} {sx0},{sy1}"/>')
     dr.open_group(clip_path=clip)
     dr.rect(sx0, sy0, sx1 - sx0, 500, fill="#2e2a28")
     for (p, r) in pack((sx0 - 8, sy0 + 12, sx1 + 8, 668), 600, lambda g: g.uniform(8, 9.5), 4, gap=0.5):
-        t = np.clip((p[1] - 220) / 340, 0, 1)
+        t = np.floor(np.clip((p[1] - 220) / 340, 0, 0.999) * 4) / 3
         c = mix(ORE, FE, t)
-        dr.circle(*p, r, fill=dr.sphere(c), stroke=darken(c, 0.4), sw=0.5)
+        dr.circle(*p, r, fill=c, stroke=darken(c, 0.4), sw=0.5)
     for y in (440, 340, 240):
         for dx in (-34, 34):
             dr.arrow([(X + dx, y + 30), (X + dx, y - 14)], color="#ffffff", sw=1.8, head=8, opacity=0.7)
     dr.close_group()
-    dr.polygon([(X - 40, 120), (X + 40, 120), (X + 14, sy0 + 20), (X - 14, sy0 + 20)], fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.polygon([(X - 40, 120), (X + 40, 120), (X + 14, sy0 + 20), (X - 14, sy0 + 20)], fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     for k, x in enumerate((X - 18, X, X + 18)):
-        dr.circle(x, 112 - (k % 2) * 6, 8, fill=dr.sphere(ORE), stroke=darken(ORE, 0.4), sw=0.5)
+        dr.circle(x, 112 - (k % 2) * 6, 8, fill=ORE, stroke=darken(ORE, 0.4), sw=0.5)
     for k, (x, y) in enumerate(((X - 8, 676), (X + 8, 690), (X - 4, 706))):
-        dr.circle(x, y, 8, fill=dr.sphere(FE), stroke=darken(FE, 0.4), sw=0.5)
+        dr.circle(x, y, 8, fill=FE, stroke=darken(FE, 0.4), sw=0.5)
     return sx0, sx1, sy0, sy1
 
 
@@ -975,13 +956,12 @@ def pellet_reduction():
         th = np.linspace(0, 2 * np.pi, 90, endpoint=False)
         rr = R * (1 + 0.018 * np.sin(3 * th + sd) + 0.012 * np.sin(5 * th + 2 * sd))
         d = "M" + " L".join(f"{cx + a * np.cos(t):.1f},{cy + a * np.sin(t):.1f}" for a, t in zip(rr, th)) + "Z"
-        dr.path(d, fill=dr.radial(
-            [(0, lighten(c, 0.15)), (1, darken(c, 0.15))], cx=0.45, cy=0.42, r=0.65), stroke=darken(c, 0.4), sw=1.2)
+        dr.path(d, fill=c, stroke=darken(c, 0.4), sw=1.2)
+    # pores in the reduced iron shell
     g = np.random.default_rng(5)
-    for _ in range(320):
-        a, r = g.uniform(0, 2 * np.pi), np.sqrt(g.uniform(0.02, 1)) * 200
-        x, y = cx + r * np.cos(a), cy + r * np.sin(a)
-        dr.circle(x, y, g.uniform(1.2, 2.6) * (1.6 if r > 162 else 1), fill="#000000", opacity=0.25)
+    for _ in range(70):
+        a, r = g.uniform(0, 2 * np.pi), g.uniform(170, 198)
+        dr.circle(cx + r * np.cos(a), cy + r * np.sin(a), g.uniform(2.2, 3.6), fill=darken(FE, 0.45))
     # gases moving through the pores
     for a in (3.5, 3.9, 4.3):
         p0 = (cx + 250 * np.cos(a), cy + 250 * np.sin(a))

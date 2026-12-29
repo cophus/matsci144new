@@ -21,14 +21,14 @@ const D = {
   CO2: [-393.51, 213.785], N2: [0, 191.609], NH3: [-45.94, 192.77],
 };
 const RXNS = {
-  smr: { name: "steam methane reforming", rxn: "CH₄ + H₂O ⇌ CO + 3H₂", nu: { CH4: -1, H2O: -1, CO: 1, H2: 3 },
-    n0: { CH4: 1, H2O: 1, CO: 0, H2: 0 }, feed: "1 mol CH₄ + 1 mol H₂O" },
-  wgs: { name: "water-gas shift", rxn: "CO + H₂O ⇌ CO₂ + H₂", nu: { CO: -1, H2O: -1, CO2: 1, H2: 1 },
-    n0: { CO: 1, H2O: 1, CO2: 0, H2: 0 }, feed: "1 mol CO + 1 mol H₂O" },
-  nh3: { name: "ammonia synthesis", rxn: "N₂ + 3H₂ ⇌ 2NH₃", nu: { N2: -1, H2: -3, NH3: 2 },
-    n0: { N2: 1, H2: 3, NH3: 0 }, feed: "1 mol N₂ + 3 mol H₂" },
+  smr: { name: "steam methane reforming", rxn: "CH_4 + H_2O ⇌ CO + 3H_2", nu: { CH4: -1, H2O: -1, CO: 1, H2: 3 },
+    n0: { CH4: 1, H2O: 1, CO: 0, H2: 0 }, feed: "1 mol CH_4 + 1 mol H_2O" },
+  wgs: { name: "water-gas shift", rxn: "CO + H_2O ⇌ CO_2 + H_2", nu: { CO: -1, H2O: -1, CO2: 1, H2: 1 },
+    n0: { CO: 1, H2O: 1, CO2: 0, H2: 0 }, feed: "1 mol CO + 1 mol H_2O" },
+  nh3: { name: "ammonia synthesis", rxn: "N_2 + 3H_2 ⇌ 2NH_3", nu: { N2: -1, H2: -3, NH3: 2 },
+    n0: { N2: 1, H2: 3, NH3: 0 }, feed: "1 mol N_2 + 3 mol H_2" },
 };
-const LABEL = { CH4: "CH₄", H2O: "H₂O", CO: "CO", H2: "H₂", CO2: "CO₂", N2: "N₂", NH3: "NH₃" };
+const LABEL = { CH4: "CH_4", H2O: "H_2O", CO: "CO", H2: "H_2", CO2: "CO_2", N2: "N_2", NH3: "NH_3" };
 for (const r of Object.values(RXNS)) {
   r.dH = 0; r.dS = 0; r.dn = 0;
   for (const [k, n] of Object.entries(r.nu)) { r.dH += n * D[k][0]; r.dS += n * D[k][1]; r.dn += n; }
@@ -70,11 +70,44 @@ function equilibrium(r, T, P) {
 }
 const fractions = (r, xi) => { const n = moles(r, xi), N = total(n); return Object.fromEntries(Object.entries(n).map(([k, v]) => [k, v / N])); };
 
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+// Formulas and powers are written with _ for a subscript and ^ for a
+// superscript, each taking a run of digits, one sign, or a {group}:
+// "Cr_2O_3", "10^{−20}". html() escapes the text and turns them into <sub>
+// and <sup>; rich() draws them on a canvas with a smaller, shifted glyph.
+const TOK = /([_^])(\{[^}]*\}|[0-9]+|[+\-−])/g;
+const html = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(TOK, (_, k, t) => {
+  const tag = k === "_" ? "sub" : "sup";
+  return `<${tag}>${t.replace(/^\{|\}$/g, "")}</${tag}>`;
+});
+function rich(g, s, x, y, measureOnly = false) {
+  s = String(s);
+  const font = g.font, fm = /([\d.]+)px/.exec(font), px = fm ? +fm[1] : 12;
+  const small = font.replace(/[\d.]+px/, (px * 0.74).toFixed(1) + "px");
+  const segs = [];
+  let i = 0;
+  s.replace(TOK, (all, k, t, at) => {
+    if (at > i) segs.push([s.slice(i, at), 0]);
+    segs.push([t.replace(/^\{|\}$/g, ""), k === "_" ? 0.3 * px : -0.4 * px]);
+    i = at + all.length;
+    return all;
+  });
+  if (i < s.length) segs.push([s.slice(i), 0]);
+  let tw = 0;
+  for (const [t, dy] of segs) { g.font = dy ? small : font; tw += g.measureText(t).width; }
+  g.font = font;
+  if (measureOnly) return tw;
+  const al = g.textAlign;
+  let tx = al === "center" ? x - tw / 2 : al === "right" || al === "end" ? x - tw : x;
+  g.textAlign = "left";
+  for (const [t, dy] of segs) { g.font = dy ? small : font; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
+  g.font = font; g.textAlign = al;
+  return tw;
+}
 function sci(v) {
   if (v >= 0.01 && v < 1e4) return v.toPrecision(3);
-  const e = Math.floor(Math.log10(v));
-  return (v / 10 ** e).toFixed(2) + " × 10" + String(e).split("").map(c => SUP[c]).join("");
+  let e = Math.floor(Math.log10(v));
+  if (+(v / 10 ** e).toFixed(2) >= 10) e += 1;   // 9.999 shows as 1.00 × 10^(e+1)
+  return (v / 10 ** e).toFixed(2) + " × 10^{" + String(e).replace("-", "−") + "}";
 }
 const kJ = v => (v / 1000).toFixed(2).replace("-", "−");
 
@@ -285,7 +318,7 @@ function render({ model, el }) {
     }
 
     // ---------- readouts ----------
-    const set = (q, t) => { root.querySelector(q).textContent = t; };
+    const set = (q, t) => { root.querySelector(q).innerHTML = html(t); };
     set(".w-tv", T + " K");
     set(".w-pv", (P >= 10 ? P.toFixed(0) : P >= 1 ? P.toFixed(2) : P.toFixed(3)) + " bar");
     set(".w-xv", xi.toFixed(3) + " mol");

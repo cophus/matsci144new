@@ -4,7 +4,7 @@ In many electrode materials, lithium enters the host as a solid solution. The ho
 
 ## Composition of an intercalation electrode
 
-Write an intercalation electrode as Li$_X$H, where H is the host and $X$ is the fraction of the lithium sites in the host that are occupied, between 0 and 1. For simplicity, take one lithium site per formula unit of host, as in Li$_X$FePO4 and Li$_X$CoO2. In the positive electrode, $X$ rises on discharge and falls on charge.
+Write an intercalation electrode as Li$_X$H, where H is the host and $X$ is the fraction of the lithium sites in the host that are occupied, between 0 and 1. For simplicity, take one lithium site per formula unit of host, as in $\mathrm{Li}_X\mathrm{FePO_4}$ and $\mathrm{Li}_X\mathrm{CoO_2}$. In the positive electrode, $X$ rises on discharge and falls on charge.
 
 Let the electrode contain $N_s$ moles of sites, of which $n_{\mathrm{Li}} = XN_s$ are filled, and let $\bar{G}(X)$ be its Gibbs free energy per mole of sites, so that $G = N_s\bar{G}(X)$. The chemical potential of lithium is the change in $G$ when one mole of lithium is added with the host fixed, Eq. [](#eq-mu-definition):
 
@@ -72,7 +72,7 @@ $$
 :alt: lithium atoms and vacancies on a square lattice with a lithium-lithium, a lithium-vacancy, and a vacancy-vacancy pair marked
 :width: 85%
 
-**Neighbor pairs on a lattice.** Lithium-lithium (red), lithium-vacancy (purple), and vacancy-vacancy (gray) pairs with energies $\varepsilon_{\mathrm{LL}}$, $\varepsilon_{\mathrm{LV}}$, and $\varepsilon_{\mathrm{VV}}$; the gold cross marks the $z = 4$ neighbors of one site of this square lattice.
+**Neighbor pairs on a lattice.** Each site of this square lattice holds a lithium atom or a vacancy, and each pair of neighboring sites adds an energy that depends on what the two sites hold: $\varepsilon_{\mathrm{LL}}$ for a lithium-lithium pair, $\varepsilon_{\mathrm{LV}}$ for a lithium-vacancy pair, and $\varepsilon_{\mathrm{VV}}$ for a vacancy-vacancy pair. Lithium atoms are red and empty sites are gray, and the thick bars mark one pair of each kind. The gold outline marks the $z = 4$ neighbors of one site.
 :::
 
 Separate regions of filled and empty host have $\bar{U}_{\mathrm{sep}} = (zN_A/2)[X\varepsilon_{\mathrm{LL}} + (1 - X)\varepsilon_{\mathrm{VV}}]$. With $X^2 - X = -X(1 - X)$ and $(1 - X)^2 - (1 - X) = -X(1 - X)$, the difference is
@@ -91,7 +91,7 @@ where the enthalpy and internal energy of mixing are taken as equal, because vol
 :alt: lithium on half the sites of a square lattice arranged at random, in clusters, and in an ordered pattern
 :width: 100%
 
-**Lithium on the sites of a host at $X = 0.5$.** Lithium (red) on half the sites (gray) at random, as in the ideal solution (a), clustered, as favored when $\Omega > 0$ (b), and ordered, as favored when $\Omega < 0$ (c).
+**Three ways to fill half the sites of a host with lithium.** All three lattices have $X = 0.5$. In panel (a) the lithium atoms sit on random sites, as in an ideal solution. In panel (b) they cluster together, which is favored when $\Omega > 0$ and lithium prefers lithium neighbors, and in panel (c) they order on alternating sites, which is favored when $\Omega < 0$ and lithium prefers vacancy neighbors. Lithium is red and empty sites are gray.
 :::
 
 The free energy of mixing is
@@ -119,7 +119,7 @@ The slope at the midpoint is $\dd\mathsf{V}/\dd X = (2\Omega - 4RT)/F$. A negati
 :alt: Gibbs free energy of mixing and open-circuit voltage of ideal and regular solution electrodes
 :width: 100%
 
-**Single-phase electrodes at 298 K.** (a) Free energy of mixing per mole of sites and (b) potential relative to $\mathsf{V}^\circ$ for a regular solution with $\Omega = -10$ kJ/mol (blue), an ideal solution (gray), and a regular solution with $\Omega = +4$ kJ/mol (red).
+**Single-phase electrodes at 298 K.** Panel (a) shows the free energy of mixing per mole of sites, and panel (b) shows the electrode potential relative to $\mathsf{V}^\circ$, both against the lithium site fraction $X$. Each panel compares a regular solution with $\Omega = -10$ kJ/mol in blue, an ideal solution in gray, and a regular solution with $\Omega = +4$ kJ/mol in red.
 :::
 
 At $\Omega = 2RT$, 4.96 kJ/mol at 298 K, the slope at the midpoint reaches zero. For larger $\Omega$ the voltage curve develops a loop, and the electrode separates into two phases, the subject of the [next page](two-phase.md).
@@ -166,10 +166,10 @@ which is **Henry's law**, with Henry's constant $k_A = \gamma_A^\infty$. For a r
 :alt: activity against mole fraction for regular solutions, with Raoult's and Henry's laws
 :width: 65%
 
-**Activity of component A in a regular solution at 298 K.** $\Omega = +4$ kJ/mol (red), $\Omega = 0$, the ideal solution that follows Raoult's law (gray), and $\Omega = -4$ kJ/mol (blue); the dotted lines are Henry's law for the two nonideal cases, which the curves follow as $x_A \to 0$, and all curves approach Raoult's law as $x_A \to 1$.
+**Activity of component A in a regular solution at 298 K.** The plot shows the activity of A against its mole fraction $x_A$ for three values of $\Omega$. The red curve has $\Omega = +4$ kJ/mol, the gray line is the ideal solution with $\Omega = 0$, which follows Raoult's law, and the blue curve has $\Omega = -4$ kJ/mol. The dotted lines are Henry's law for the two nonideal solutions: each curve follows its Henry's law line as $x_A \to 0$, and all curves approach Raoult's law as $x_A \to 1$.
 :::
 
-The two laws were first stated for vapor pressures. If the vapor above a solution is an ideal gas, equal chemical potentials in the liquid and the vapor give $p_A = a_A p_A^*$, where $p_A^*$ is the vapor pressure of pure A. Raoult's law then says that the vapor pressure of a solvent falls in proportion to its mole fraction, and Henry's law that the amount of a gas dissolved in a liquid is proportional to its partial pressure above it. Henry's law governs how much CO2 a solvent takes up in the absorption processes of the [separations page](../entropy/separations.md#absorption-into-a-liquid).
+The two laws were first stated for vapor pressures. If the vapor above a solution is an ideal gas, equal chemical potentials in the liquid and the vapor give $p_A = a_A p_A^*$, where $p_A^*$ is the vapor pressure of pure A. Raoult's law then says that the vapor pressure of a solvent falls in proportion to its mole fraction, and Henry's law that the amount of a gas dissolved in a liquid is proportional to its partial pressure above it. Henry's law governs how much {chem}`CO2` a solvent takes up in the absorption processes of the [separations page](../entropy/separations.md#absorption-into-a-liquid).
 
 ## The Gibbs-Duhem equation
 

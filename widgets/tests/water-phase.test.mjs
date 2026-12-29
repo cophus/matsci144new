@@ -72,5 +72,23 @@ ok(ph("co2", -50, 100) === "liquid" && ph("co2", -55, 1000) === "solid", "CO2 me
 ok(W.phase("co2", W.geotherm(500).T, W.geotherm(500).P) === "vapor", "CO2 at 500 m is vapor");
 ok(W.phase("co2", W.geotherm(1000).T, W.geotherm(1000).P) === "supercritical fluid", "CO2 at 1 km is supercritical");
 
+// the diagram labels match the constants, and each view holds its triple and critical points
+const lab = (F, T, P) => [(T - K).toFixed(2), (P * 10).toPrecision(3)];
+for (const [key, F, tri, crit] of [["water", WATER, ["0.01 °C", "0.0061 bar"], ["374 °C", "221 bar"]], ["co2", CO2, ["−56.6 °C", "5.18 bar"], ["31.0 °C", "73.8 bar"]]]) {
+  const V = W.VIEWS[key];
+  ok(V.triple[1] === tri.join(", ") && V.critical[1] === crit.join(", "), `${key}: triple and critical point labels`);
+  const degs = s => +s.replace("−", "-").replace(" °C", "");
+  near(degs(tri[0]), F.Tt - K, 0.051, `${key}: triple point temperature label`);
+  near(degs(crit[0]), F.Tc - K, key === "water" ? 0.5 : 0.051, `${key}: critical temperature label`);
+  near(parseFloat(tri[1]), F.Pt * 10, F.Pt * 10 * 0.01, `${key}: triple point pressure label`);
+  near(parseFloat(crit[1]), F.Pc * 10, F.Pc * 10 * 0.005, `${key}: critical pressure label`);
+  for (const [T, P] of [[F.Tt, F.Pt], [F.Tc, F.Pc]]) {
+    const lp = Math.log10(P * 10);
+    ok(T > V.Tlo && T < V.Thi && lp > V.lPlo && lp < V.lPhi, `${key}: (${T} K, ${(P * 10).toPrecision(3)} bar) lies inside the diagram`);
+  }
+}
+ok(W.fmtBar(0.00611657) === "6.12 × 10^{−3} bar" && W.fmtBar(1.01325) === "1.01 bar" && W.fmtBar(220.64) === "221 bar", "pressures format with a real superscript");
+ok(W.fmtBar(0.0099999) === "1.00 × 10^{−2} bar", `a mantissa that rounds to 10 moves to the next power (${W.fmtBar(0.0099999)})`);
+
 console.log(fails ? `\n${fails} FAILED` : "\nall passed");
 process.exit(fails ? 1 : 0);

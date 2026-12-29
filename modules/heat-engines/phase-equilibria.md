@@ -1,6 +1,6 @@
 # Phase Equilibria and Real Gases
 
-Most heat engines and heat pumps run on a fluid that boils and condenses. A steam turbine expands water vapor that was boiled from liquid, and a heat pump moves heat by evaporating a refrigerant at low pressure and condensing it at high pressure. Captured CO2 is stored underground as a dense fluid at a pressure where the ideal gas law fails by a factor of four. This page develops the thermodynamics of phase changes in a pure substance: why phases coexist along lines in the pressure-temperature plane, the Clapeyron and Clausius-Clapeyron equations for the slopes of those lines, the phase rule, and the phase diagrams of water and CO2. It then treats real gases with the compressibility factor and the van der Waals equation, applies them to CO2 storage, and closes with vapor pressure and humidity.
+Most heat engines and heat pumps run on a fluid that boils and condenses. A steam turbine expands water vapor that was boiled from liquid, and a heat pump moves heat by evaporating a refrigerant at low pressure and condensing it at high pressure. Captured {chem}`CO2` is stored underground as a dense fluid at a pressure where the ideal gas law fails by a factor of four. This page develops the thermodynamics of phase changes in a pure substance: why phases coexist along lines in the pressure-temperature plane, the Clapeyron and Clausius-Clapeyron equations for the slopes of those lines, the phase rule, and the phase diagrams of water and {chem}`CO2`. It then treats real gases with the compressibility factor and the van der Waals equation, applies them to {chem}`CO2` storage, and closes with vapor pressure and humidity.
 
 ## Phase stability
 
@@ -22,7 +22,7 @@ where $\bar{S}$ is the molar entropy and $\bar{V}$ the molar volume of the phase
 :alt: molar Gibbs free energy of ice, liquid water, and steam against temperature
 :width: 100%
 
-**Molar Gibbs free energy of water at 1 bar.** (a) $\bar{G}$ of ice (blue), liquid water (green), and steam (red), relative to liquid water at 273.15 K; thick segments mark the stable phase and dashed segments the metastable ones. (b) The same curves minus the liquid curve, which cross zero at the melting point $T_m$ and the boiling point $T_b$.
+**Molar Gibbs free energy of water at 1 bar.** Panel (a) shows $\bar{G}$ of ice, liquid water, and steam against temperature, relative to liquid water at 273.15 K. Ice is blue, liquid water is green, and steam is red, and the thick segments mark the stable phase while the dashed segments mark metastable ones. Panel (b) shows the same curves minus the liquid curve, so that they cross zero at the melting point $T_m$ and the boiling point $T_b$.
 :::
 
 The liquid and steam curves cross at 373.2 K, within 0.4 K of the measured boiling point of water at 1 bar, 372.76 K (99.61 °C) [@lemmonfluid]. The steam curve falls with a slope of $-\bar{S}_{\mathrm{gas}}$, about $-196$ J/(mol K) near the boiling point, while the liquid curve falls with a slope of about $-87$ J/(mol K). Above the crossing, steam has the lower Gibbs free energy and the liquid boils.
@@ -44,7 +44,7 @@ This is one equation in two variables. Its solutions form a line in the P-T plan
 :alt: water heated under the same weighted piston as compressed liquid, as boiling liquid and vapor, and as superheated vapor
 :width: 100%
 
-**Boiling at constant pressure.** Water under the same weighted piston, heated by $Q$ (red): compressed liquid (a), liquid and vapor at the boiling temperature $T_{\mathrm{sat}}$ (b), and superheated vapor (c); liquid is blue and vapor is cream with blue molecules.
+**Boiling at constant pressure.** Water sits under the same weighted piston in all three panels, so it stays at the same pressure while it is heated by $Q$. In panel (a) it is a compressed liquid below the boiling temperature $T_{\mathrm{sat}}$. In panel (b) liquid and vapor coexist at $T_{\mathrm{sat}}$ while the water boils and the piston rises, and in panel (c) all of the water is superheated vapor above $T_{\mathrm{sat}}$. Liquid is blue, the vapor space is cream with blue molecules, and heat is red.
 :::
 
 ### The Clapeyron equation
@@ -87,7 +87,7 @@ $$
 \end{aligned}
 $$
 
-The melting line of ice slopes backward. Raising the pressure by 135 bar lowers the melting point by 1 K. Water is unusual in this respect. Most solids, CO2 among them, are denser than their liquids, and their melting lines slope forward.
+The melting line of ice slopes backward. Raising the pressure by 135 bar lowers the melting point by 1 K. Water is unusual in this respect. Most solids, {chem}`CO2` among them, are denser than their liquids, and their melting lines slope forward.
 
 ### The Clausius-Clapeyron equation
 
@@ -142,21 +142,16 @@ $$ (eq-phase-rule)
 
 the **Gibbs phase rule**. For a pure substance, $C = 1$ and $F = 3 - \Pi$. A single phase has $F = 2$ and fills an area of the P-T plane, where $T$ and $P$ can both be varied. Two phases have $F = 1$ and lie on a line: choosing the temperature fixes the pressure. Three phases have $F = 0$ and coexist only at a single **triple point**. Four phases of a pure substance cannot coexist at equilibrium. The $F = 1$ case is the reason a heat pump can set the temperature at which its refrigerant boils by setting its pressure, as the [heat pumps page](heat-pumps.md) shows. Module 4 applies the phase rule to binary mixtures, with $C = 2$.
 
-## Phase diagrams of water and CO2
+## Phase diagrams of water and {chem}`CO2`
 
-A **phase diagram** maps the stable phase over the P-T plane. [](#fig-phase-diagrams) shows the diagrams of water and CO2. Three coexistence lines meet at the triple point: the **sublimation line** between solid and vapor, the **melting line** between solid and liquid, and the **vaporization line** between liquid and vapor.
+A **phase diagram** maps the stable phase over the P-T plane. The interactive figure below shows the diagrams of water and {chem}`CO2` on two tabs, with pressure on a logarithmic axis. Three coexistence lines meet at the triple point: the **sublimation line** between solid and vapor, the **melting line** between solid and liquid, and the **vaporization line** between liquid and vapor. The vaporization lines come from NIST data [@lemmonfluid], the melting and sublimation lines of water from the IAPWS equations [@iapws2011], and those of {chem}`CO2` from Span and Wagner [@doi.org/10.1063/1.555991].
 
-:::{figure} ../../assets/figures/phase-diagrams.svg
-:label: fig-phase-diagrams
-:alt: pressure-temperature phase diagrams of water and carbon dioxide
-:width: 100%
-
-**Phase diagrams of water and CO2.** Sublimation lines (blue), melting lines (green), and vaporization lines (red) on a logarithmic pressure axis, with the triple and critical points marked and 1 atm dashed. In (b) the shaded region is supercritical CO2 and the dashed gold line is the temperature and pressure along an assumed geotherm from the surface to 3 km depth. Vaporization lines from NIST data [@lemmonfluid], water melting and sublimation lines from the IAPWS equations [@iapws2011], CO2 melting and sublimation lines from @doi.org/10.1063/1.555991.
+:::{anywidget} ../../widgets/water-phase.js
 :::
 
 For water, the triple point lies at 273.16 K (0.01 °C) and 611.66 Pa (0.006117 bar). At 1 atm, ice melts at 0.00 °C and water boils at 99.97 °C. The vaporization line ends at the **critical point**, 647.10 K (373.95 °C) and 220.64 bar [@lemmonfluid; @iapws2011]. The melting line rises almost vertically on the logarithmic axis and leans slightly to the left, with the slope of $-135$ bar/K found above.
 
-The CO2 diagram has the same three lines in a different place. Its triple point lies at 216.59 K (−56.56 °C) and 5.18 bar, above atmospheric pressure, which means liquid CO2 cannot exist at 1 atm. Solid CO2, dry ice, sublimes directly to vapor at 194.69 K (−78.46 °C) at 1 atm [@doi.org/10.1063/1.555991]. Liquid CO2 needs a pressure of at least 5.18 bar, and at 25 °C a cylinder of CO2 holds liquid in equilibrium with its vapor at 64.3 bar [@lemmonfluid]. The melting line of CO2 slopes forward, because solid CO2 is denser than the liquid. The critical point lies at 304.13 K (30.98 °C) and 73.77 bar [@doi.org/10.1063/1.555991].
+The {chem}`CO2` tab shows the same three lines in a different place. Its triple point lies at 216.59 K (−56.56 °C) and 5.18 bar, above atmospheric pressure, which means liquid {chem}`CO2` cannot exist at 1 atm. Solid {chem}`CO2`, dry ice, sublimes directly to vapor at 194.69 K (−78.46 °C) at 1 atm [@doi.org/10.1063/1.555991]. Liquid {chem}`CO2` needs a pressure of at least 5.18 bar, and at 25 °C a cylinder of {chem}`CO2` holds liquid in equilibrium with its vapor at 64.3 bar [@lemmonfluid]. The melting line of {chem}`CO2` slopes forward, because solid {chem}`CO2` is denser than the liquid. The critical point lies at 304.13 K (30.98 °C) and 73.77 bar [@doi.org/10.1063/1.555991].
 
 The triple point and the normal sublimation point give a worked example of Eq. [](#eq-clausius-clapeyron-integrated) for sublimation. With $P_1 = 1.01325$ bar at $T_1 = 194.69$ K and $P_2 = 5.1795$ bar at $T_2 = 216.59$ K, solving for the enthalpy of sublimation gives
 
@@ -171,12 +166,9 @@ $$
 
 At the critical point the liquid and the vapor become identical: their densities converge, and the latent heat and $\Delta\bar{V}$ both go to zero. Above the critical temperature, no pressure can condense the gas into a separate liquid. A fluid above both its critical temperature and its critical pressure is called **supercritical**. It can be as dense as a liquid, but it fills its container like a gas, and its properties change continuously with $T$ and $P$ with no boiling.
 
-:::{anywidget} ../../widgets/water-phase.js
-:::
-
 ## Real gases
 
-Module 1 treated every gas as ideal, and the [CO2 problem page](../entropy/co2-problem.md#validity-of-the-ideal-gas-law) showed that the error for CO2 at 1 bar and 298 K is about 0.5%. Near the critical point and at the pressures used to store CO2, the ideal gas law fails badly.
+Module 1 treated every gas as ideal, and the [{chem}`CO2` problem page](../entropy/co2-problem.md#validity-of-the-ideal-gas-law) showed that the error for {chem}`CO2` at 1 bar and 298 K is about 0.5%. Near the critical point and at the pressures used to store {chem}`CO2`, the ideal gas law fails badly.
 
 ### The compressibility factor
 
@@ -186,14 +178,14 @@ $$
 Z = \frac{P\bar{V}}{RT} ,
 $$ (eq-compressibility)
 
-which equals one for an ideal gas. Attractions between molecules pull them closer than an ideal gas would be at the same $T$ and $P$, giving $Z < 1$. The finite size of the molecules keeps them apart, giving $Z > 1$ at high density. [](#fig-co2-compressibility)a shows $Z$ for CO2 from the NIST reference data [@lemmonfluid]. At 310 K, slightly above the critical temperature, $Z$ falls from 1 to 0.25 near 10 MPa, where attractions dominate, and then rises as the molecules are packed against each other. At 350 K the dip is shallower.
+which equals one for an ideal gas. Attractions between molecules pull them closer than an ideal gas would be at the same $T$ and $P$, giving $Z < 1$. The finite size of the molecules keeps them apart, giving $Z > 1$ at high density. [](#fig-co2-compressibility)a shows $Z$ for {chem}`CO2` from the NIST reference data [@lemmonfluid]. At 310 K, slightly above the critical temperature, $Z$ falls from 1 to 0.25 near 10 MPa, where attractions dominate, and then rises as the molecules are packed against each other. At 350 K the dip is shallower.
 
 :::{figure} ../../assets/figures/co2-compressibility.svg
 :label: fig-co2-compressibility
 :alt: compressibility factor of CO2 against pressure, and CO2 density against depth
 :width: 100%
 
-**CO2 as a real gas.** (a) Compressibility factor at 310 K (red) and 350 K (blue) from NIST data (solid) and the van der Waals equation (dashed), with the ideal gas value $Z = 1$ dotted. (b) Density of CO2 along an assumed geotherm, from NIST data (red) and the ideal gas law (gray dashed); the dotted gold line marks the depth where the pressure reaches the critical pressure.
+**{chem}`CO2` as a real gas.** Panel (a) shows the compressibility factor $Z$ of {chem}`CO2` against pressure, red at 310 K and blue at 350 K. Solid curves are NIST data, dashed curves are the van der Waals equation, and the dotted line is the ideal gas value $Z = 1$. Panel (b) shows the density of {chem}`CO2` against depth along an assumed geotherm, from NIST data in red and from the ideal gas law as the gray dashed line. The dotted gold line marks the depth where the pressure reaches the critical pressure.
 :::
 
 ### The van der Waals equation
@@ -211,7 +203,7 @@ where $a$ measures the strength of the attractions and $b$ the excluded volume p
 :alt: molecules with excluded-volume halos, and a molecule near a wall pulled back by its neighbors
 :width: 100%
 
-**The two van der Waals corrections.** Each molecule (blue) excludes a volume set by its diameter $\sigma$ (gray halo) (a), and the pulls on a molecule about to hit the wall no longer cancel, so it is pulled back (red arrows) and pushes less on the wall (b).
+**The two van der Waals corrections.** The van der Waals equation corrects the ideal gas law for the size of the molecules and for the attraction between them. Panel (a) shows the size correction: the centers of two molecules cannot come closer than one molecular diameter $\sigma$, so each molecule keeps the others out of the gray region around it, and the volume left for the molecules to move in is $\bar{V} - b$ per mole. Panel (b) shows the attraction correction: a molecule inside the gas is pulled equally in all directions by its neighbors, but a molecule about to hit the wall has neighbors on one side only, so it is pulled back and pushes less on the wall. Molecules are blue and the pulls of the neighbors are red arrows.
 :::
 
 The constants can be fixed from the critical point. On the critical isotherm, the critical point is an inflection point with zero slope, $(\partial P/\partial \bar{V})_T = 0$ and $(\partial^2 P/\partial \bar{V}^2)_T = 0$. Differentiating Eq. [](#eq-van-der-waals),
@@ -229,7 +221,7 @@ $$
 a = \frac{27 R^2 T_c^2}{64 P_c}, \qquad b = \frac{R T_c}{8 P_c} .
 $$ (eq-vdw-constants)
 
-For CO2, with $T_c = 304.13$ K and $P_c = 7.3773 \times 10^6$ Pa,
+For {chem}`CO2`, with $T_c = 304.13$ K and $P_c = 7.3773 \times 10^6$ Pa,
 
 $$
 \begin{aligned}
@@ -240,7 +232,7 @@ b &= \frac{(8.314)(304.13)}{8 (7.3773 \times 10^6)} \\
 \end{aligned}
 $$
 
-The model predicts a critical compressibility factor $Z_c = P_c\bar{V}_c/RT_c = (a/27b^2)(3b)/(8a/27b) = 3/8 = 0.375$ for every gas. The measured critical density of CO2, 467.6 kg/m$^3$ [@doi.org/10.1063/1.555991], gives $\bar{V}_c = 94.1$ cm$^3$/mol and $Z_c = 0.275$, against the model's $\bar{V}_c = 3b = 128.5$ cm$^3$/mol. The van der Waals equation gets the form of real-gas behavior right and the numbers only roughly. In [](#fig-co2-compressibility)a it follows the NIST data to within a few percent up to about 5 MPa and overestimates $Z$ at higher pressures. At 10 MPa and 310 K, the NIST density of CO2 is 686 kg/m$^3$, the van der Waals equation gives 504 kg/m$^3$, and the ideal gas law gives 171 kg/m$^3$.
+The model predicts a critical compressibility factor $Z_c = P_c\bar{V}_c/RT_c = (a/27b^2)(3b)/(8a/27b) = 3/8 = 0.375$ for every gas. The measured critical density of {chem}`CO2`, 467.6 kg/m$^3$ [@doi.org/10.1063/1.555991], gives $\bar{V}_c = 94.1$ cm$^3$/mol and $Z_c = 0.275$, against the model's $\bar{V}_c = 3b = 128.5$ cm$^3$/mol. The van der Waals equation gets the form of real-gas behavior right and the numbers only roughly. In [](#fig-co2-compressibility)a it follows the NIST data to within a few percent up to about 5 MPa and overestimates $Z$ at higher pressures. At 10 MPa and 310 K, the NIST density of {chem}`CO2` is 686 kg/m$^3$, the van der Waals equation gives 504 kg/m$^3$, and the ideal gas law gives 171 kg/m$^3$.
 
 ### Condensation in the van der Waals model
 
@@ -251,7 +243,7 @@ Below the critical temperature, a van der Waals isotherm develops a loop, shown 
 :alt: van der Waals isotherms of CO2 with the equal-area construction
 :width: 75%
 
-**Van der Waals isotherms of CO2.** Isotherms at 260 K (blue), 280 K (green), the critical temperature 304.13 K (gold, with the critical point marked), and 330 K (red). The dashed green tie line at 280 K is placed so that the two shaded areas are equal. The gray region is where liquid and vapor coexist according to the NIST data.
+**Van der Waals isotherms of {chem}`CO2`.** The plot shows pressure against molar volume from the van der Waals equation at four temperatures: 260 K in blue, 280 K in green, the critical temperature of 304.13 K in gold with the critical point marked, and 330 K in red. The dashed green tie line at 280 K is placed so that the two shaded areas between it and the loop are equal. The gray region is where liquid and vapor coexist according to NIST data.
 :::
 
 The pressure of the tie line follows from the equality of chemical potentials. At constant temperature $\dd\mu = \bar{V}\,\dd P$, and integrating along the isotherm from the liquid end to the vapor end gives $\mu_{\mathrm{gas}} - \mu_{\mathrm{liq}} = \int \bar{V}\,\dd P$. Coexistence requires this integral to vanish. Integrating by parts, $\int \bar{V}\,\dd P = P_{\mathrm{sat}}(\bar{V}_{\mathrm{gas}} - \bar{V}_{\mathrm{liq}}) - \int P\,\dd\bar{V}$, and the condition becomes
@@ -260,13 +252,13 @@ $$
 P_{\mathrm{sat}}\left(\bar{V}_{\mathrm{gas}} - \bar{V}_{\mathrm{liq}}\right) = \int_{\bar{V}_{\mathrm{liq}}}^{\bar{V}_{\mathrm{gas}}} P\,\dd\bar{V} ,
 $$ (eq-equal-area)
 
-where $P_{\mathrm{sat}}$ is the vapor pressure. The rectangle under the tie line must have the same area as the region under the loop, which places the tie line where the two shaded areas in [](#fig-vdw-isotherms) are equal. This is the **Maxwell construction** [@doi.org/10.1093/oso/9780192895547.001.0001, sec. 5.3]. For CO2 at 280 K it gives a vapor pressure of 5.26 MPa from the van der Waals equation, against a measured 4.16 MPa [@lemmonfluid].
+where $P_{\mathrm{sat}}$ is the vapor pressure. The rectangle under the tie line must have the same area as the region under the loop, which places the tie line where the two shaded areas in [](#fig-vdw-isotherms) are equal. This is the **Maxwell construction** [@doi.org/10.1093/oso/9780192895547.001.0001, sec. 5.3]. For {chem}`CO2` at 280 K it gives a vapor pressure of 5.26 MPa from the van der Waals equation, against a measured 4.16 MPa [@lemmonfluid].
 
-## Supercritical CO2 for transport and storage
+## Supercritical {chem}`CO2` for transport and storage
 
-Captured CO2 is compressed to above its critical pressure for transport by pipeline and for storage in deep rock formations [@ipcc2005]. A dense single phase flows without forming separate liquid and gas, and a dense fluid takes up far less pore space underground.
+Captured {chem}`CO2` is compressed to above its critical pressure for transport by pipeline and for storage in deep rock formations [@ipcc2005]. A dense single phase flows without forming separate liquid and gas, and a dense fluid takes up far less pore space underground.
 
-The conditions underground depend on depth. Assume a surface temperature of 15 °C, a geothermal gradient of 25 °C per km, and a pressure set by a column of water of density 1000 kg/m$^3$, $P = 1.013\ \text{bar} + \rho_w g z$, where $g = 9.81$ m/s$^2$ and $z$ is the depth. The pressure exceeds the critical pressure below $z = (73.77 - 1.01)\ \text{bar}/(0.0981\ \text{bar/m}) = 742$ m, and the temperature exceeds the critical temperature below $(30.98 - 15)/(0.025\ \text{K/m}) = 639$ m. Below about 740 m, CO2 in this formation is supercritical, consistent with the depth of about 800 m usually given for storage [@ipcc2005]. [](#fig-co2-compressibility)b and the table give the density along this geotherm from the NIST data [@lemmonfluid]:
+The conditions underground depend on depth. Assume a surface temperature of 15 °C, a geothermal gradient of 25 °C per km, and a pressure set by a column of water of density 1000 kg/m$^3$, $P = 1.013\ \text{bar} + \rho_w g z$, where $g = 9.81$ m/s$^2$ and $z$ is the depth. The pressure exceeds the critical pressure below $z = (73.77 - 1.01)\ \text{bar}/(0.0981\ \text{bar/m}) = 742$ m, and the temperature exceeds the critical temperature below $(30.98 - 15)/(0.025\ \text{K/m}) = 639$ m. Below about 740 m, {chem}`CO2` in this formation is supercritical, consistent with the depth of about 800 m usually given for storage [@ipcc2005]. [](#fig-co2-compressibility)b and the table give the density along this geotherm from the NIST data [@lemmonfluid]:
 
 | Depth (m) | $T$ (°C) | $P$ (bar) | Density, NIST (kg/m$^3$) | Density, ideal gas (kg/m$^3$) | $Z$ | Volume per tonne (m$^3$) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -276,14 +268,14 @@ The conditions underground depend on depth. Assume a surface temperature of 15 �
 | 2000 | 65.0 | 197.2 | 687 | 309 | 0.450 | 1.46 |
 | 3000 | 90.0 | 295.3 | 698 | 430 | 0.617 | 1.43 |
 
-The density rises steeply between 700 and 900 m, where the geotherm passes close to the critical point, and changes little below 1.5 km. One tonne of CO2 that fills 534 m$^3$ at the surface fills 1.61 m$^3$ at 1 km, a reduction by a factor of 330 ([](#fig-co2-storage-depth)). The [CO2 problem page](../entropy/co2-problem.md#air-volume-per-tonne-of-co2) found that the same tonne is spread through $1.32 \times 10^6$ m$^3$ of air. The ideal gas law underestimates the density at 1 km by a factor of 3.7. Even at 3 km the stored CO2 is about 30% less dense than the surrounding water, which means it is buoyant and must be held beneath an impermeable cap rock [@ipcc2005].
+The density rises steeply between 700 and 900 m, where the geotherm passes close to the critical point, and changes little below 1.5 km. One tonne of {chem}`CO2` that fills 534 m$^3$ at the surface fills 1.61 m$^3$ at 1 km, a reduction by a factor of 330 ([](#fig-co2-storage-depth)). The [{chem}`CO2` problem page](../entropy/co2-problem.md#air-volume-per-tonne-of-co2) found that the same tonne is spread through $1.32 \times 10^6$ m$^3$ of air. The ideal gas law underestimates the density at 1 km by a factor of 3.7. Even at 3 km the stored {chem}`CO2` is about 30% less dense than the surrounding water, which means it is buoyant and must be held beneath an impermeable cap rock [@ipcc2005].
 
 :::{figure} ../../assets/schematics/co2-storage-depth.svg
 :label: fig-co2-storage-depth
 :alt: a cross-section to 3 km depth with an injection well, a cap rock, a saline aquifer holding supercritical CO2, and cubes showing the volume of one tonne of CO2 at each depth
 :width: 85%
 
-**Storing a tonne of CO2.** CO2 from capture (red) is injected beneath the cap rock into a saline aquifer, where it is supercritical; the red cubes give the volume of one tonne at each depth along the assumed geotherm.
+**Storing a tonne of {chem}`CO2`.** {chem}`CO2` from a capture plant is injected down a well, beneath the cap rock, into a saline aquifer, where the temperature and pressure make it supercritical. Each square is the face of a cube that holds one tonne of {chem}`CO2` at that depth along the assumed geotherm, and the labeled volume falls from 534 m$^3$ at the surface to about 1.5 m$^3$ at 1 to 3 km. The injected {chem}`CO2` and the squares are red.
 :::
 
 ## Vapor pressure and humidity
@@ -296,7 +288,7 @@ $$
 \phi = \frac{p_{\mathrm{H_2O}}}{P_{\mathrm{sat}}(T)} ,
 $$ (eq-relative-humidity)
 
-the ratio of the partial pressure of water vapor to the vapor pressure at the air temperature. Air at 25 °C and 50% relative humidity holds water vapor at $p_{\mathrm{H_2O}} = 0.50 \times 3.170 = 1.585$ kPa, a mole fraction of $1.585/101.325 = 1.56\%$ at 1 atm. Cooling this air without changing its composition raises $\phi$, and at the **dew point**, where $P_{\mathrm{sat}}(T) = 1.585$ kPa, water starts to condense. From the NIST data the dew point is 13.9 °C [@lemmonfluid]. The same physics explains why module 1 quoted flue gas compositions on a dry basis: cooling a flue gas below its dew point condenses most of its water and raises the CO2 fraction of the gas that remains.
+the ratio of the partial pressure of water vapor to the vapor pressure at the air temperature. Air at 25 °C and 50% relative humidity holds water vapor at $p_{\mathrm{H_2O}} = 0.50 \times 3.170 = 1.585$ kPa, a mole fraction of $1.585/101.325 = 1.56\%$ at 1 atm. Cooling this air without changing its composition raises $\phi$, and at the **dew point**, where $P_{\mathrm{sat}}(T) = 1.585$ kPa, water starts to condense. From the NIST data the dew point is 13.9 °C [@lemmonfluid]. The same physics explains why module 1 quoted flue gas compositions on a dry basis: cooling a flue gas below its dew point condenses most of its water and raises the {chem}`CO2` fraction of the gas that remains.
 
 Evaporation absorbs the latent heat, 2442 kJ per kg of water at 25 °C [@lemmonfluid], from the liquid and its surroundings. Cooling towers at power plants, geothermal plants included, reject heat this way, and the [geothermal page](geothermal.md) returns to the cold side of a plant.
 

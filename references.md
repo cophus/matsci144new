@@ -10,7 +10,7 @@ This reader is the course text. Each page lists the works it cites at the bottom
 
 ## Application references
 
-**Module 1: CO2 and entropy**
+**Module 1: {chem}`CO2` and entropy**
 
 - @doi.org/10.1007/978-1-4614-2215-0.
 - @doi.org/10.1073/pnas.1012253108.
@@ -44,7 +44,7 @@ This reader is the course text. Each page lists the works it cites at the bottom
 
 - @doi.org/10.18434/T4D303.
 - @chase1998.
-- @lemmonfluid. Water, CO2, and refrigerant properties for module 3.
+- @lemmonfluid. Water, {chem}`CO2`, and refrigerant properties for module 3.
 - @iapws2011.
 - @doi.org/10.1063/1.555991.
 

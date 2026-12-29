@@ -30,7 +30,7 @@ A **Legendre transform** replaces a natural variable by the slope conjugate to i
 :alt: the internal energy against entropy, with a tangent line whose slope is the temperature and whose intercept is the Helmholtz free energy
 :width: 70%
 
-**Legendre transform of $U(S)$.** The internal energy at fixed volume (red) and the tangent at one state (blue dashed), whose slope is the temperature $T$ and whose intercept at $S = 0$ is the Helmholtz free energy $A = U - TS$ (gold dot).
+**Legendre transform of $U(S)$.** The plot shows the internal energy $U$ against the entropy $S$ at fixed volume, and the tangent to this curve at one state. The slope of the tangent is the temperature $T$, and its intercept at $S = 0$ is the Helmholtz free energy $A = U - TS$. The internal energy is the red curve, the tangent is the blue dashed line, and the gold dot marks the intercept.
 :::
 
 Applying the transform to one or both of the variables $S$ and $V$ gives three new energy functions. The **enthalpy** replaces $V$ by $P$:
@@ -95,7 +95,7 @@ Every spontaneous change at constant temperature and pressure lowers the Gibbs f
 :alt: a cylinder under a weighted piston in a large bath at temperature T, open to the atmosphere at pressure P
 :width: 100%
 
-**A system at constant temperature and pressure.** A cylinder of gas under a weighted piston sits in a bath at $T$ and exchanges heat $Q$ (red) with it in either direction, and $P\,\dd V$ work (gold) with the atmosphere.
+**A system at constant temperature and pressure.** A cylinder of gas under a weighted piston sits in a bath at temperature $T$ and is open to the atmosphere at pressure $P$. Heat $Q$ flows between the bath and the gas in either direction to keep the temperature fixed, and the gas does work $P\,\dd V$ on the atmosphere as its volume changes. Heat is red and work is gold.
 :::
 
 The name "free energy" refers to the part of the enthalpy change that is free to be converted to work. In $\Delta G = \Delta H - T\Delta S$, the term $T\Delta S$ is the heat that must be exchanged with the surroundings at temperature $T$ to keep the entropy balance, and it is not available as work.
@@ -127,7 +127,7 @@ $$ (eq-phase-equilibrium)
 :alt: two compartments separated by a membrane that passes species i, before and after species i moves to the side of lower chemical potential
 :width: 100%
 
-**Transfer down a chemical potential difference.** Species $i$ (red) crosses the membrane (red dashed) from $\alpha$ to $\beta$ until $\mu_i^\alpha = \mu_i^\beta$, while the other species (blue) cannot cross.
+**Transfer down a chemical potential difference.** Two regions, $\alpha$ and $\beta$, are separated by a membrane that passes only species $i$. Species $i$ moves from the region where its chemical potential is higher to the region where it is lower, until $\mu_i^\alpha = \mu_i^\beta$. Species $i$ is red, the other species, which cannot cross, is blue, and the membrane is the red dashed line.
 :::
 
 Temperature plays the same role for heat and pressure for volume: heat flows from high $T$ to low, a piston moves from high $P$ to low, and species $i$ moves from high $\mu_i$ to low. Equation [](#eq-phase-equilibrium) is used for every equilibrium in the rest of the course: liquid and vapor in module 3, two solid phases in a battery electrode in module 4, and, with the electrical potential included, ions across a fuel cell electrolyte on the [fuel cell voltage page](fuel-cell-voltage.md).
@@ -166,7 +166,7 @@ These are the two ends of the tangent line to $\bar{G}(x)$. A line tangent to th
 :alt: molar Gibbs free energy of an ideal binary mixture against composition, with a tangent whose intercepts are the chemical potentials
 :width: 75%
 
-**Tangent-intercept construction.** The molar Gibbs free energy of an ideal mixture of $A$ and $B$ (red) and its tangent at $x_B = 0.3$ (blue dashed), whose intercepts at $x_B = 0$ and $x_B = 1$ are the chemical potentials $\mu_A$ and $\mu_B$ (gold dots); the gray line joins the pure-component values $\mu_A^\circ$ and $\mu_B^\circ$.
+**Tangent-intercept construction.** The plot shows the molar Gibbs free energy of an ideal mixture of $A$ and $B$ against $x_B$, and the tangent to this curve at $x_B = 0.3$. The intercepts of the tangent at $x_B = 0$ and $x_B = 1$ are the chemical potentials $\mu_A$ and $\mu_B$ in the mixture. The free energy is the red curve, the tangent is the blue dashed line, the gold dots mark the intercepts, and the gray line joins the pure-component values $\mu_A^\circ$ and $\mu_B^\circ$.
 :::
 
 For an ideal gas mixture, the [minimum work page](../entropy/minimum-work.md#chemical-potential-of-an-ideal-gas) found $\mu_i = \mu_i^\circ + RT\ln(x_i P/P^\circ)$. At $P = P^\circ$, Eq. [](#eq-euler-g) then gives the molar Gibbs free energy of the mixture as
@@ -262,7 +262,7 @@ $$
 \end{aligned}
 $$
 
-The entropy falls because 1.5 moles of gas become 1 mole of liquid, so $-T\Delta_r S^\circ = +48.69$ kJ/mol makes $\Delta_r G^\circ$ less negative than $\Delta_r H^\circ$. If the water forms as vapor, $\Delta_r H^\circ = -241.83$ kJ/mol, $\Delta_r S^\circ = -44.42$ J/(mol K), and $\Delta_r G^\circ = -228.58$ kJ/mol. For methane burned to CO2 and liquid water, $\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O(l)}$, the same sums give $\Delta_r H^\circ = -890.30$ kJ/mol, $\Delta_r S^\circ = -242.87$ J/(mol K), and $\Delta_r G^\circ = -817.89$ kJ/mol. In both reactions most of the enthalpy is available as work, and the fraction $\Delta_r G^\circ / \Delta_r H^\circ$ (83% for hydrogen with liquid water, 92% for methane) is the maximum efficiency of a fuel cell running the reaction, as the [fuel cell voltage page](fuel-cell-voltage.md#efficiency) develops.
+The entropy falls because 1.5 moles of gas become 1 mole of liquid, so $-T\Delta_r S^\circ = +48.69$ kJ/mol makes $\Delta_r G^\circ$ less negative than $\Delta_r H^\circ$. If the water forms as vapor, $\Delta_r H^\circ = -241.83$ kJ/mol, $\Delta_r S^\circ = -44.42$ J/(mol K), and $\Delta_r G^\circ = -228.58$ kJ/mol. For methane burned to {chem}`CO2` and liquid water, $\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O(l)}$, the same sums give $\Delta_r H^\circ = -890.30$ kJ/mol, $\Delta_r S^\circ = -242.87$ J/(mol K), and $\Delta_r G^\circ = -817.89$ kJ/mol. In both reactions most of the enthalpy is available as work, and the fraction $\Delta_r G^\circ / \Delta_r H^\circ$ (83% for hydrogen with liquid water, 92% for methane) is the maximum efficiency of a fuel cell running the reaction, as the [fuel cell voltage page](fuel-cell-voltage.md#efficiency) develops.
 
 % TODO (Colin): verify the copper molar volume and thermal expansion coefficient.
 % TODO: tangent-intercept and legendre widgets from S2 (concepts 10 and 11), if

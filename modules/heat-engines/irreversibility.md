@@ -23,7 +23,7 @@ The sections below treat the main sources of entropy generation in turn, and [](
 :alt: a block sliding with friction, heat flowing between a hot and a cold block, gas throttled through a valve, and two gases mixing
 :width: 100%
 
-**Four ways to generate entropy.** Friction turns work $W_f$ (gold) into heat (red), heat $Q$ (red) flows from a hot block (red) to a cold one (blue), gas is throttled through a valve from $P_1$ to $P_2$, and two gases (red and blue) mix when a partition is removed.
+**Four ways to generate entropy.** Friction turns work $W_f$ into heat, heat $Q$ flows from a hot block to a cold one, a gas is throttled through a valve from $P_1$ to a lower $P_2$, and two gases mix when a partition is removed. Work is gold, heat and the hot block are red, the cold block is blue, and the two mixing gases are red and blue.
 :::
 
 ## Heat transfer across a temperature difference
@@ -63,7 +63,7 @@ The lost work is $T_C S_{\mathrm{gen}} = (300)(0.6147) = 184.4$ J. It equals the
 :alt: engine cycle inside reservoir temperatures, and power against efficiency
 :width: 100%
 
-**An engine with finite temperature differences.** (a) T-S diagram of a Carnot cycle of the gas between 480 K and 320 K (red, blue, and gold edges) inside the hot reservoir at 500 K (red dotted) and the cold reservoir at 300 K (blue dotted); the gray area is the net work. (b) Power of an endoreversible engine against its efficiency for $T_C/T_H = 0.6$ (gold), with maximum power at the Curzon-Ahlborn efficiency (red point) and zero power at the Carnot efficiency (blue point).
+**An engine with finite temperature differences.** Panel (a) shows on a T-S diagram a Carnot cycle of the gas between 480 K and 320 K, run between a hot reservoir at 500 K and a cold reservoir at 300 K. The hot isotherm of the cycle is red, the cold isotherm is blue, the adiabats are gold, the reservoir temperatures are dotted in red and blue, and the gray area is the net work. Panel (b) shows the power of an endoreversible engine against its efficiency for $T_C/T_H = 0.6$, as the gold curve. Its power is largest at the Curzon-Ahlborn efficiency, marked by the red point, and falls to zero at the Carnot efficiency, marked by the blue point.
 :::
 
 % TODO: S2 widget carnot-cycle.js, whose temperature-drop slider shows this
@@ -101,7 +101,7 @@ Consider an **endoreversible** engine, one whose working fluid runs a reversible
 :alt: a reversible engine between T1 and T2 connected to the hot and cold reservoirs through heat exchangers of conductance K_H and K_C, beside a temperature ladder
 :width: 100%
 
-**An endoreversible engine.** Heat $\dot{Q}_H$ (red) enters through a heat exchanger of conductance $K_H$, a reversible cycle between $T_1$ and $T_2$ delivers power $\dot{W}$ (gold), and heat $\dot{Q}_C$ (blue) leaves through a heat exchanger of conductance $K_C$; the ladder shows the drops across the hot (red) and cold (blue) heat exchangers.
+**An endoreversible engine.** Heat $\dot{Q}_H$ enters through a heat exchanger of conductance $K_H$, a reversible cycle between $T_1$ and $T_2$ delivers power $\dot{W}$, and heat $\dot{Q}_C$ leaves through a heat exchanger of conductance $K_C$. The temperature ladder on the right shows the drop from $T_H$ to $T_1$ across the hot heat exchanger and from $T_2$ to $T_C$ across the cold one. The heat in and the hot drop are red, the heat out and the cold drop are blue, and power is gold.
 :::
 
 The heat-exchanger equations give $T_1 = T_H - \dot{Q}_H/K_H$ and $T_2 = T_C + r\dot{Q}_H/K_C$. Substituting both into $T_2 = rT_1$,

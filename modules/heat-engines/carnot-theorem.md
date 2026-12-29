@@ -20,7 +20,7 @@ $$
 :alt: two forbidden devices, crossed out: an engine turning all the heat from one reservoir into work, and a device moving heat from a cold to a hot reservoir with no work
 :width: 100%
 
-**The two forbidden devices.** An engine that turns all the heat $Q$ (red) from one reservoir into work $W$ (gold) (a), and a device that moves heat from the cold reservoir (blue) to the hot one (red) with no work input (b).
+**The two forbidden devices.** Panel (a) shows the device that the Kelvin-Planck statement forbids: an engine that turns all of the heat $Q$ from one reservoir into work $W$. Panel (b) shows the device that the Clausius statement forbids: a device that moves heat from a cold reservoir to a hot one with no work input. Heat and the hot reservoirs are red, the cold reservoir is blue, and work is gold.
 :::
 
 Both devices would reduce the total entropy, which the second law forbids. Heat flowing the other way, from hot to cold, generates entropy and happens on its own. The two statements are equivalent to each other: a device that violated either one could be combined with a Carnot engine into a device that violated the other. Clausius later built the entropy function from these statements. The order in this reader, entropy first, reverses the history.
@@ -47,7 +47,7 @@ Suppose an engine X, reversible or not, had a higher efficiency than a reversibl
 :alt: an engine X driving a reversed Carnot engine, and their net effect
 :width: 100%
 
-**The stacking proof of the Carnot theorem.** (a) Engine X takes heat $Q_H'$ from the hot reservoir and its work $W$ (gold) drives a reversed Carnot engine R, which delivers $Q_H$ to the hot reservoir; red arrows are heat exchanged with the hot reservoir and blue arrows heat exchanged with the cold one. (b) If X were more efficient than R, the pair would move heat $Q_H - Q_H'$ from the cold reservoir to the hot one with no work input.
+**The stacking proof of the Carnot theorem.** In panel (a), engine X takes heat $Q_H'$ from the hot reservoir, and its work $W$ drives a reversed Carnot engine R, which delivers heat $Q_H$ to the hot reservoir. Panel (b) shows the net effect of the pair: if X were more efficient than R, the pair would move heat $Q_H - Q_H'$ from the cold reservoir to the hot one with no work input, which the Clausius statement forbids. Red arrows are heat exchanged with the hot reservoir, blue arrows are heat exchanged with the cold reservoir, and work is gold.
 :::
 
 Because $\eta_X > \eta_R$ and both engines handle the same $W$, X needs less heat than R delivers, $Q_H' < Q_H$. Taken together, the two engines do no net work. The hot reservoir gains $Q_H - Q_H' > 0$, and the cold reservoir loses

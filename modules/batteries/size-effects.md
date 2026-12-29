@@ -1,6 +1,6 @@
 # Surfaces and Particle Size
 
-The particles in a battery electrode are often less than a micrometer across, and in LiFePO4 electrodes they are made tens of nanometers across so that lithium and electrons have short distances to travel. In particles this small, a significant fraction of the atoms sit at a surface or at an interface between two phases, and the energy of those boundaries shifts the equilibria of the earlier pages. This page introduces surface energy and derives its consequences: the Laplace pressure, the Kelvin and Gibbs-Thomson relations, the shift of the voltage plateau in small particles, the barrier to forming a new phase, and the coarsening of particles over time. The rates of these processes belong to kinetics, which the [kinetics appendix](../../appendix/kinetics.md) introduces.
+The particles in a battery electrode are often less than a micrometer across, and in {chem}`LiFePO4` electrodes they are made tens of nanometers across so that lithium and electrons have short distances to travel. In particles this small, a significant fraction of the atoms sit at a surface or at an interface between two phases, and the energy of those boundaries shifts the equilibria of the earlier pages. This page introduces surface energy and derives its consequences: the Laplace pressure, the Kelvin and Gibbs-Thomson relations, the shift of the voltage plateau in small particles, the barrier to forming a new phase, and the coarsening of particles over time. The rates of these processes belong to kinetics, which the [kinetics appendix](../../appendix/kinetics.md) introduces.
 
 ## Surface energy
 
@@ -28,7 +28,7 @@ The (111) surface of an fcc crystal with lattice parameter $a = 0.3615$ nm has $
 :alt: an atom in an fcc crystal with its 12 neighbors, and an atom on a (111) surface missing the 3 neighbors above it
 :width: 85%
 
-**Broken bonds at a surface.** An interior atom (gold) of an fcc crystal has 6 neighbors in its own (111) plane (copper), 3 in the plane below (dark brown), and 3 in the plane above (light brown) (a); an atom on a (111) surface has lost the 3 above (red dashed) (b).
+**Broken bonds at a surface.** The drawing looks down on the (111) plane of an fcc crystal such as copper. In panel (a), an atom inside the crystal has 12 neighbors: 6 in its own plane, 3 in the plane above, and 3 in the plane below. In panel (b), an atom on a (111) surface has lost the 3 neighbors above it, so 3 of its bonds are broken. The atom considered is gold, atoms in the same plane are copper, atoms in the plane below are dark brown, atoms in the plane above are light brown, and the missing atoms are red dashed circles.
 :::
 
 ## The Laplace pressure
@@ -46,7 +46,7 @@ A water droplet 1 μm in radius has an internal pressure $2(0.0720)/(10^{-6}) = 
 :alt: a droplet squeezed by its surface energy, and a small and a large droplet with their surrounding vapor
 :width: 100%
 
-**Pressure and vapor pressure of droplets.** Surface energy $\gamma$ squeezes a droplet (blue) of radius $r$ and raises its internal pressure by $2\gamma/r$ (a), and a small droplet holds a higher vapor pressure around it than a large one (b).
+**Pressure and vapor pressure of droplets.** Panel (a) shows that the surface energy $\gamma$ squeezes a droplet of radius $r$, so the pressure inside exceeds the pressure outside by $2\gamma/r$. Panel (b) shows that a small droplet is surrounded by a higher vapor pressure than a large one. The liquid and the vapor molecules are blue.
 :::
 
 ## The Kelvin equation
@@ -74,7 +74,7 @@ The droplet needs air 11% above saturation to keep from evaporating ([](#fig-lap
 :alt: vapor pressure of a water droplet against its radius, and the free energy of a nucleus against its radius
 :width: 100%
 
-**Consequences of surface energy.** (a) Vapor pressure of a water droplet at 25 °C relative to a flat surface, from the Kelvin equation (blue). (b) Free energy of a spherical nucleus of a new phase in an electrode, in units of $k_BT$ at 298 K, for overpotentials of 30 mV (blue), 50 mV (green), and 100 mV (red), with an interfacial energy of 0.1 J/m$^2$ and a molar volume of 43.9 cm$^3$/mol; points mark the barrier at the critical radius.
+**Two consequences of surface energy.** Panel (a) shows the vapor pressure of a water droplet at 25 °C, relative to that of a flat surface, from the Kelvin equation. Panel (b) shows the free energy of a spherical nucleus of a new phase in an electrode, in units of $k_BT$ at 298 K, for an interfacial energy of 0.1 J/m$^2$ and a molar volume of 43.9 cm$^3$/mol. The curves in panel (b) are for overpotentials of 30 mV in blue, 50 mV in green, and 100 mV in red, and the points mark the barrier at the critical radius.
 :::
 
 ## The Gibbs-Thomson relation
@@ -101,7 +101,7 @@ $$
 \Delta\mathsf{V} = \frac{2\gamma\bar{V}}{Fr} .
 $$ (eq-size-voltage-shift)
 
-For LiFePO4, with a molar volume of 43.9 cm$^3$/mol, and an assumed $\gamma = 0.5$ J/m$^2$, particles of radius 10 nm shift the plateau by $2(0.5)(43.9 \times 10^{-6})/[(96{,}485)(10^{-8})] = 0.046$ V, and particles of radius 50 nm by 9.1 mV. The shift falls as $1/r$ because the interface area per mole of material falls as $r^2/r^3$. The interface between the two phases inside a particle also costs energy. In small enough particles it narrows the two-phase region, as measured for nanoscale LiFePO4 [@doi.org/10.1149/1.2710960].
+For {chem}`LiFePO4`, with a molar volume of 43.9 cm$^3$/mol, and an assumed $\gamma = 0.5$ J/m$^2$, particles of radius 10 nm shift the plateau by $2(0.5)(43.9 \times 10^{-6})/[(96{,}485)(10^{-8})] = 0.046$ V, and particles of radius 50 nm by 9.1 mV. The shift falls as $1/r$ because the interface area per mole of material falls as $r^2/r^3$. The interface between the two phases inside a particle also costs energy. In small enough particles it narrows the two-phase region, as measured for nanoscale {chem}`LiFePO4` [@doi.org/10.1149/1.2710960].
 
 ## Nucleation
 
@@ -116,7 +116,7 @@ $$ (eq-nucleation)
 :alt: a spherical cluster of a new phase inside the parent phase, bounded by its interface
 :width: 75%
 
-**A nucleus of a new phase.** A spherical cluster of the new phase (gold) of radius $r$ inside the parent phase (blue), bounded by an interface of energy $\gamma$ (gold circle).
+**A nucleus of a new phase.** A spherical cluster of the new phase, of radius $r$, forms inside the parent phase, and its surface is an interface with energy $\gamma$ per unit area. The new phase is gold, the parent phase is blue, and the gold circle is the interface.
 :::
 
 The surface term dominates at small $r$, where the free energy first rises. It reaches a maximum where $\dd\Delta G/\dd r = -4\pi r^2\Delta g_v + 8\pi r\gamma = 0$, at the **critical radius**
@@ -138,7 +138,7 @@ Nuclei form by random fluctuations. The rate at which they form is proportional 
 
 ### Nucleation overpotential
 
-In an electrode, the driving force comes from the potential. Pushing the potential past the plateau by an overpotential $\eta$ makes each mole of lithium transferred deliver an extra free energy $F|\eta|$ to the new phase, which gives $\Delta g_v = F|\eta|/\bar{V}$ per unit volume. With an assumed interfacial energy of 0.1 J/m$^2$ and the molar volume of LiFePO4, an overpotential of 10 mV gives
+In an electrode, the driving force comes from the potential. Pushing the potential past the plateau by an overpotential $\eta$ makes each mole of lithium transferred deliver an extra free energy $F|\eta|$ to the new phase, which gives $\Delta g_v = F|\eta|/\bar{V}$ per unit volume. With an assumed interfacial energy of 0.1 J/m$^2$ and the molar volume of {chem}`LiFePO4`, an overpotential of 10 mV gives
 
 $$
 \begin{aligned}
@@ -159,7 +159,7 @@ The Gibbs-Thomson relation also drives particles to coarsen. In a collection of 
 :alt: small particles dissolving and large particles growing, with atoms diffusing between them, and later fewer larger particles
 :width: 100%
 
-**Ostwald ripening.** Small particles (gold) dissolve and their atoms diffuse through the matrix (dashed arrows) to the large ones, which leaves fewer, larger particles with less total interface.
+**Ostwald ripening.** Small particles dissolve, and their atoms diffuse through the matrix to the large particles, which grow. Later, on the right, the particles are fewer and larger and have less total interface. The particles are gold and the dashed arrows are the diffusion paths.
 :::
 
 % TODO (Colin): check Tyson and Miller 1977, Buffat and Borel 1976, and Meethong 2007 and the values taken from them,

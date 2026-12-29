@@ -11,7 +11,7 @@ Work can be stored in many forms. Pumping water uphill stores gravitational pote
 :alt: cylindrical, prismatic, and pouch lithium-ion cells cut open to show wound or stacked electrode layers
 :width: 100%
 
-**Lithium-ion cell formats.** Cylindrical (a), prismatic (b), and pouch (c) cells cut open to show the negative electrode on copper foil (dark gray), the separator (cream), and the positive electrode on aluminum foil (blue), wound or stacked.
+**Three formats of lithium-ion cell.** Panel (a) shows a cross-section of a cylindrical cell, in which the electrodes and separators are wound into a spiral. Panel (b) shows a prismatic cell, in which the winding is flattened into a rigid case, and panel (c) shows a pouch cell through a window in its laminated foil pouch, where flat sheets are stacked. The negative electrode on copper foil is dark gray, the separator is cream, and the positive electrode on aluminum foil is blue.
 :::
 
 Batteries hold their energy as Gibbs free energy, which is exergy: in principle all of it can be returned as work. Heat stored in a hot tank, by contrast, can be returned as work only up to the Carnot limit of [module 3](../heat-engines/carnot-cycle.md). The exergy limit of this module is therefore the free energy stored in a charged battery, and the second-law efficiencies below measure how much of it a real battery takes in and gives back.
@@ -34,19 +34,19 @@ $$
 q_{\mathrm{sp}} = \frac{n_e F}{3.6\, M}\ \ \text{mAh/g},
 $$ (eq-specific-capacity)
 
-with $M$ in g/mol. For LiFePO4, with $M = 157.76$ g/mol and $n_e = 1$, $q_{\mathrm{sp}} = 96{,}485/[(3.6)(157.76)] = 169.9$ mAh/g. The table lists theoretical capacities from Eq. [](#eq-specific-capacity), per gram of the material named.
+with $M$ in g/mol. For {chem}`LiFePO4`, with $M = 157.76$ g/mol and $n_e = 1$, $q_{\mathrm{sp}} = 96{,}485/[(3.6)(157.76)] = 169.9$ mAh/g. The table lists theoretical capacities from Eq. [](#eq-specific-capacity), per gram of the material named.
 
 | Electrode material | Reaction per formula unit | $n_e$ | $M$ (g/mol) | $q_{\mathrm{sp}}$ (mAh/g) |
 | --- | --- | --- | --- | --- |
 | Li metal | Li | 1 | 6.94 | 3861 |
-| graphite | 6C + Li → LiC6 | 1 | 72.07 (C6) | 372 |
-| silicon | 4Si + 15Li → Li15Si4 | 3.75 | 28.09 (Si) | 3579 |
-| LiFePO4 | FePO4 + Li → LiFePO4 | 1 | 157.76 | 170 |
-| LiCoO2 | CoO2 + Li → LiCoO2 | 1 | 97.87 | 274 |
+| graphite | 6C + Li → {chem}`LiC6` | 1 | 72.07 ({chem}`C6`) | 372 |
+| silicon | 4Si + 15Li → {chem}`Li15Si4` | 3.75 | 28.09 (Si) | 3579 |
+| {chem}`LiFePO4` | {chem}`FePO4` + Li → {chem}`LiFePO4` | 1 | 157.76 | 170 |
+| {chem}`LiCoO2` | {chem}`CoO2` + Li → {chem}`LiCoO2` | 1 | 97.87 | 274 |
 
-These are upper limits. LiCoO2, for example, is cycled only between about LiCoO2 and Li0.5CoO2 in practice, because removing more lithium damages its structure [@doi.org/10.1007/978-0-387-76424-5], and its usable capacity is about half the theoretical value.
+These are upper limits. {chem}`LiCoO2`, for example, is cycled only between about {chem}`LiCoO2` and $\mathrm{Li_{0.5}CoO_2}$ in practice, because removing more lithium damages its structure [@doi.org/10.1007/978-0-387-76424-5], and its usable capacity is about half the theoretical value.
 
-The energy stored is the charge times the voltage at which it is delivered. A cell with a LiFePO4 positive electrode and a graphite negative electrode runs at about 3.3 V. One mole of Li cycled through it delivers $(96{,}485\ \text{C})(3.3\ \text{V}) = 318$ kJ and needs 157.76 g of LiFePO4 and 72.07 g of graphite, 229.8 g of active material in all. The specific energy of the active materials is $318\ \text{kJ}/0.2298\ \text{kg} = 1.38$ MJ/kg, or 385 Wh/kg. A packaged cell also contains electrolyte, separator, current collectors, and casing, and its specific energy is well below that of its active materials.
+The energy stored is the charge times the voltage at which it is delivered. A cell with a {chem}`LiFePO4` positive electrode and a graphite negative electrode runs at about 3.3 V. One mole of Li cycled through it delivers $(96{,}485\ \text{C})(3.3\ \text{V}) = 318$ kJ and needs 157.76 g of {chem}`LiFePO4` and 72.07 g of graphite, 229.8 g of active material in all. The specific energy of the active materials is $318\ \text{kJ}/0.2298\ \text{kg} = 1.38$ MJ/kg, or 385 Wh/kg. A packaged cell also contains electrolyte, separator, current collectors, and casing, and its specific energy is well below that of its active materials.
 
 ## A battery as a closed fuel cell
 
@@ -57,10 +57,10 @@ A fuel cell and a battery run on the same principle. Both split a reaction into 
 :alt: a fuel cell fed with hydrogen and air beside the same cell sealed in a case with its reactants inside
 :width: 100%
 
-**A fuel cell and a battery.** The fuel cell (a) is fed H2 (white) and air (blue) and releases water, while the battery (b) holds the same reactants in a sealed case; in both, electrons (gold) do work on the load.
+**A fuel cell and a battery.** The fuel cell in panel (a) is open: it is fed {chem}`H2` and air continuously and releases water. The battery in panel (b) is closed: it holds its reactants inside a sealed case. Both deliver the free energy of their reaction as electrical work in the load. Hydrogen is light gray, air and water are blue, and electrons are gold.
 :::
 
-Consider a hydrogen fuel cell sealed with a fixed amount of gas: 1 bar of H2 and 0.5 bar of O2 at 298 K, in the ratio of the reaction, with the water product condensed as liquid at unit activity. As a fraction $\xi$ of the hydrogen reacts, the partial pressures at constant volume and temperature fall in proportion to the amounts that remain, $p_{\mathrm{H_2}} = (1 - \xi)$ bar and $p_{\mathrm{O_2}} = 0.5(1 - \xi)$ bar. The Nernst equation for the hydrogen cell, Eq. [](#eq-nernst-h2), gives the open-circuit voltage
+Consider a hydrogen fuel cell sealed with a fixed amount of gas: 1 bar of {chem}`H2` and 0.5 bar of {chem}`O2` at 298 K, in the ratio of the reaction, with the water product condensed as liquid at unit activity. As a fraction $\xi$ of the hydrogen reacts, the partial pressures at constant volume and temperature fall in proportion to the amounts that remain, $p_{\mathrm{H_2}} = (1 - \xi)$ bar and $p_{\mathrm{O_2}} = 0.5(1 - \xi)$ bar. The Nernst equation for the hydrogen cell, Eq. [](#eq-nernst-h2), gives the open-circuit voltage
 
 $$
 \begin{aligned}
@@ -76,7 +76,7 @@ with $RT/2F = 12.85$ mV at 298 K. The voltage starts at 1.2245 V, falls to 1.211
 :alt: open-circuit voltage of a sealed hydrogen-oxygen cell against the fraction of hydrogen consumed
 :width: 65%
 
-**A fuel cell with its reactants sealed inside.** Open-circuit voltage of a cell that starts with 1 bar of H2 and 0.5 bar of O2 at 298 K (blue), from the Nernst equation; the dashed line is the standard voltage.
+**A fuel cell with its reactants sealed inside.** The plot shows the open-circuit voltage of a cell that starts with 1 bar of {chem}`H2` and 0.5 bar of {chem}`O2` at 298 K, against the fraction $\xi$ of the {chem}`H2` consumed, calculated from the Nernst equation. The blue curve is the open-circuit voltage and the dashed line is the standard voltage.
 :::
 
 Running the cell backward, as an electrolyzer, splits the water and restores the gases, and at a vanishing current it follows the same voltage curve in reverse. The sealed cell is a rechargeable battery. A lithium-ion battery works the same way, with lithium held in two solids instead of hydrogen and oxygen held as gases. Its voltage also changes as the reaction proceeds, because the chemical potential of lithium in each electrode depends on how much lithium the electrode holds. The rest of this module finds that dependence.
@@ -108,7 +108,7 @@ $$
 \eta_{\mathrm{rt}} = \frac{W_{\mathrm{discharge}}}{W_{\mathrm{charge}}} = \eta_{\mathrm{II,\,charge}}\,\eta_{\mathrm{II,\,discharge}} .
 $$ (eq-round-trip)
 
-As an example, suppose a LiFePO4 and graphite cell has an average open-circuit voltage of 3.30 V, charges at an average of 3.40 V, and discharges at an average of 3.20 V, with the same charge passed each way. These voltages are assumed for the example. With the same charge in each integral, the efficiencies reduce to voltage ratios: $\eta_{\mathrm{II,\,charge}} = 3.30/3.40 = 0.971$, $\eta_{\mathrm{II,\,discharge}} = 3.20/3.30 = 0.970$, and $\eta_{\mathrm{rt}} = 3.20/3.40 = 0.941$. Delivering 1 kWh from this cell takes $1/0.941 = 1.063$ kWh of charging, and 63 Wh becomes heat. If side reactions consume some of the charge, so that less charge comes out than went in, the round-trip efficiency falls further by the ratio of the two charges, the **coulombic efficiency**.
+As an example, suppose a {chem}`LiFePO4` and graphite cell has an average open-circuit voltage of 3.30 V, charges at an average of 3.40 V, and discharges at an average of 3.20 V, with the same charge passed each way. These voltages are assumed for the example. With the same charge in each integral, the efficiencies reduce to voltage ratios: $\eta_{\mathrm{II,\,charge}} = 3.30/3.40 = 0.971$, $\eta_{\mathrm{II,\,discharge}} = 3.20/3.30 = 0.970$, and $\eta_{\mathrm{rt}} = 3.20/3.40 = 0.941$. Delivering 1 kWh from this cell takes $1/0.941 = 1.063$ kWh of charging, and 63 Wh becomes heat. If side reactions consume some of the charge, so that less charge comes out than went in, the round-trip efficiency falls further by the ratio of the two charges, the **coulombic efficiency**.
 
 % TODO (Colin): check the range of specific energies quoted for commercial
 % lithium-ion cells and the LiCoO2 practical capacity statement against Huggins 2009.

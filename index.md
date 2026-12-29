@@ -28,7 +28,7 @@ Department of Materials Science and Engineering
 
 :::{div}
 :class: msc-tagline
-Every energy technology operates within limits set by thermodynamics. Separating CO2 from air requires a minimum amount of work, a fuel cell cannot deliver more electrical work than the Gibbs free energy of its reaction, a geothermal power plant cannot exceed the Carnot efficiency of its reservoir temperatures, and the voltage of a battery is set by the chemical potential of lithium in its two electrodes. This course develops the thermodynamics needed to calculate these limits, and uses them to evaluate green energy technologies.
+Every energy technology operates within limits set by thermodynamics. Separating {chem}`CO2` from air requires a minimum amount of work, a fuel cell cannot deliver more electrical work than the Gibbs free energy of its reaction, a geothermal power plant cannot exceed the Carnot efficiency of its reservoir temperatures, and the voltage of a battery is set by the chemical potential of lithium in its two electrodes. This course develops the thermodynamics needed to calculate these limits, and uses them to evaluate green energy technologies.
 :::
 
 :::{anywidget} ./widgets/hero.js
@@ -39,7 +39,7 @@ Every energy technology operates within limits set by thermodynamics. Separating
 We build classical thermodynamics from the first and second laws up to free energies, chemical potentials, and phase equilibria, and we apply each new idea to a real technology as soon as it is developed. The course has four modules, preceded by a short math review.
 
 0. [Math review](modules/review/math-review.md). Units, logarithms, partial derivatives, exact differentials, and the counting and bookkeeping used throughout the course.
-1. [CO2 and entropy](modules/entropy/co2-problem.md). The first and second laws, entropy, and the entropy of mixing, applied to the minimum work needed to capture CO2 from flue gas and from air.
+1. [{chem}`CO2` and entropy](modules/entropy/co2-problem.md). The first and second laws, entropy, and the entropy of mixing, applied to the minimum work needed to capture {chem}`CO2` from flue gas and from air.
 2. [Fuel cells and chemical equilibria](modules/fuel-cells/fuel-cells.md). Gibbs free energy, chemical potential, and chemical equilibrium, applied to the voltage, efficiency, and losses of fuel cells and electrolyzers.
 3. [Geothermal energy and heat engines](modules/heat-engines/carnot-cycle.md). Heat engines, heat pumps, the Carnot limit, irreversibility, and the phase equilibrium of water, applied to geothermal power plants.
 4. [Batteries and solid phase transformations](modules/batteries/energy-storage.md). Open-circuit voltage, configurational entropy, two-phase equilibrium, and particle-size effects, applied to lithium-ion battery electrodes.

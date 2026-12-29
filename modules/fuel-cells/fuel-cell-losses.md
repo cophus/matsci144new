@@ -20,7 +20,7 @@ where $\mathsf{V}_{\mathrm{rev}}$ is the Nernst voltage from the [fuel cell volt
 :alt: a PEM fuel cell cross-section with the catalyst layers, membrane, and gas diffusion layers marked as the sites of the activation, ohmic, and concentration losses
 :width: 100%
 
-**Where the losses arise in a PEM cell.** Activation loss in the catalyst layers (red boxes), ohmic loss in the membrane and the electronic contacts (orange), and concentration loss where reactants are depleted near the catalyst (blue).
+**Where the losses arise in a PEM fuel cell.** The activation loss comes from slow electrode reactions in the catalyst layers. The ohmic loss comes from the resistance of the membrane to ions and of the plates and contacts to electrons, and the concentration loss comes from reactants that are depleted near the catalyst. The catalyst layers are outlined in red, the ohmic loss is labeled in orange, and the concentration losses are labeled in blue.
 :::
 
 ## Activation loss
@@ -90,7 +90,7 @@ with $n_e$ the electrons per molecule of reactant. This loss is small until the 
 :alt: polarization curve of a model PEM fuel cell with its losses, and power density and second-law efficiency against current density
 :width: 100%
 
-**Polarization of a model PEM cell at 353 K.** Left: the reversible voltage (gray dashed) less the activation (gold), ohmic (blue), and concentration (red) losses gives the cell voltage (black). Right: power density (red) and second-law efficiency $\mathsf{V}/\mathsf{V}_{\mathrm{rev}}$ (blue), with the maximum power point marked (gold dot).
+**Polarization of a model PEM cell at 353 K.** The left panel shows the cell voltage against current density, found by subtracting the activation, ohmic, and concentration losses from the reversible voltage. The reversible voltage is the gray dashed line, the activation loss is gold, the ohmic loss is blue, the concentration loss is red, and the cell voltage is black. The right panel shows the power density in red and the second-law efficiency $\mathsf{V}/\mathsf{V}_{\mathrm{rev}}$ in blue, and the gold dot marks the maximum power point.
 :::
 
 % TODO: polarization widget from S2 (i0, ASR, iL, and T sliders), if it ships.

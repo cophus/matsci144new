@@ -1,6 +1,6 @@
 # The Second Law and Entropy
 
-The first law allows any process that conserves energy, including many that never happen. Heat flows from a hot cup of coffee into a cool room and never the other way, a gas released into an empty container fills it and never collects back into one corner, and two gases mixed together never unmix on their own. Each reversed process would conserve energy perfectly well. The second law of thermodynamics identifies the property that decides the direction of spontaneous change, the entropy, and this page develops entropy in two ways: from heat and temperature, following Clausius, and from counting molecular arrangements, following Boltzmann. The two definitions agree, and together they give the entropy of an ideal gas that the [minimum work page](minimum-work.md) uses to calculate the cost of separating CO2.
+The first law allows any process that conserves energy, including many that never happen. Heat flows from a hot cup of coffee into a cool room and never the other way, a gas released into an empty container fills it and never collects back into one corner, and two gases mixed together never unmix on their own. Each reversed process would conserve energy perfectly well. The second law of thermodynamics identifies the property that decides the direction of spontaneous change, the entropy, and this page develops entropy in two ways: from heat and temperature, following Clausius, and from counting molecular arrangements, following Boltzmann. The two definitions agree, and together they give the entropy of an ideal gas that the [minimum work page](minimum-work.md) uses to calculate the cost of separating {chem}`CO2`.
 
 ## Reversible and irreversible processes
 
@@ -13,7 +13,7 @@ Two ways of doubling the volume of 1 mol of ideal gas at 298 K show the differen
 :alt: free expansion of a gas into vacuum in an insulated box, and reversible isothermal expansion under a piston loaded with sand on a reservoir at 298 K
 :width: 100%
 
-**Free and reversible expansion.** One mole of gas doubles its volume by free expansion into vacuum (a) and by reversible isothermal expansion as grains of sand are removed one at a time (b); heat $Q$ from the reservoir is red and work $W$ is gold.
+**Free and reversible expansion.** One mole of gas doubles its volume in two ways. In panel (a) the gas expands freely into a vacuum when the partition is removed, and it does no work and takes in no heat. In panel (b) the gas expands reversibly at 298 K as grains of sand are removed from the piston one at a time, and it does work $W = RT\ln 2$ while taking in the same amount of heat $Q$ from the reservoir. Heat is red and work is gold.
 :::
 
 ## Entropy
@@ -62,7 +62,7 @@ $$
 \Delta S = n \bar{C}_P \ln\!\left(\frac{T_2}{T_1}\right) - nR \ln\!\left(\frac{P_2}{P_1}\right).
 $$ (eq-ideal-gas-entropy-p)
 
-At constant temperature only the second term survives. Expanding a gas, or lowering its pressure, raises its entropy by $nR$ times the logarithm of the volume ratio; compressing it lowers its entropy. The isothermal compression of 1 mol of CO2 from 1 to 100 bar on the [first law page](first-law.md#isothermal-compression-of-co2) therefore lowered the entropy of the gas by $R \ln 100 = 38.3$ J/K while leaving its internal energy unchanged. The 11.4 kJ of heat released to the surroundings at 298 K raised their entropy by $11{,}400/298.15 = 38.3$ J/K, and for that reversible compression $S_{\mathrm{gen}} = 0$.
+At constant temperature only the second term survives. Expanding a gas, or lowering its pressure, raises its entropy by $nR$ times the logarithm of the volume ratio; compressing it lowers its entropy. The isothermal compression of 1 mol of {chem}`CO2` from 1 to 100 bar on the [first law page](first-law.md#isothermal-compression-of-co2) therefore lowered the entropy of the gas by $R \ln 100 = 38.3$ J/K while leaving its internal energy unchanged. The 11.4 kJ of heat released to the surroundings at 298 K raised their entropy by $11{,}400/298.15 = 38.3$ J/K, and for that reversible compression $S_{\mathrm{gen}} = 0$.
 
 Equation [](#eq-ideal-gas-entropy) gives only differences in entropy. The [third law](#third-law) below fixes the absolute value.
 
@@ -77,14 +77,14 @@ $$ (eq-absolute-entropy)
 
 where $\bar{C}_P(T')$ is the molar heat capacity of whichever phase is stable at the integration temperature $T'$, and $\Delta \bar{H}_{\mathrm{tr}}$ is the molar enthalpy of each transition, such as melting or boiling. The integral stays finite at its lower limit because heat capacities fall to zero as $T \to 0$, which is itself a consequence of the third law. For water at 1 atm, melting at 273.15 K with $\Delta \bar{H}_{\mathrm{fus}} = 6.01$ kJ/mol adds $6010/273.15 = 22.0$ J/(mol K), and boiling at 373.15 K with $\Delta \bar{H}_{\mathrm{vap}} = 40.65$ kJ/mol adds $40{,}650/373.15 = 108.9$ J/(mol K). Gases have much larger entropies than solids and liquids because of these latent heat terms and because each molecule has a large volume to move in.
 
-Measuring $\bar{C}_P$ from near 0 K and the latent heats gives the **standard molar entropies** $\bar{S}^\circ$ tabulated at 298.15 K and 1 bar, such as 130.68 J/(mol K) for H2 gas, 69.95 for liquid water, and 5.74 for graphite [@doi.org/10.18434/T4D303]. Some solids keep a **residual entropy** at 0 K because they freeze into one of many equivalent disordered arrangements; ice, with its disordered hydrogen positions, keeps about $R\ln(3/2) = 3.4$ J/(mol K), as Pauling showed [@doi.org/10.1021/ja01315a102]. Module 2 combines tabulated absolute entropies into reaction entropies, $\Delta_r S^\circ = \sum_i \nu_i \bar{S}_i^\circ$.
+Measuring $\bar{C}_P$ from near 0 K and the latent heats gives the **standard molar entropies** $\bar{S}^\circ$ tabulated at 298.15 K and 1 bar, such as 130.68 J/(mol K) for {chem}`H2` gas, 69.95 for liquid water, and 5.74 for graphite [@doi.org/10.18434/T4D303]. Some solids keep a **residual entropy** at 0 K because they freeze into one of many equivalent disordered arrangements; ice, with its disordered hydrogen positions, keeps about $R\ln(3/2) = 3.4$ J/(mol K), as Pauling showed [@doi.org/10.1021/ja01315a102]. Module 2 combines tabulated absolute entropies into reaction entropies, $\Delta_r S^\circ = \sum_i \nu_i \bar{S}_i^\circ$.
 
 :::{figure} ../../assets/schematics/third-law-crystal.svg
 :label: fig-third-law-crystal
 :alt: a perfect crystal at 0 K with every atom on its site, beside the same crystal at 298 K with vibrating atoms and a vacancy
 :width: 100%
 
-**A crystal at 0 K and at 298 K.** The perfect crystal at 0 K has one arrangement (left); at 298 K the atoms vibrate about their sites (blurred halos) and a vacancy (dashed circle) appears (right).
+**A crystal at 0 K and at 298 K.** A perfect crystal at 0 K, on the left, has only one arrangement of its atoms, so its entropy is zero. At 298 K, on the right, the atoms vibrate about their sites and some sites are vacant, so the crystal has many arrangements and a positive entropy. The atoms on the right are drawn displaced from their sites to show the vibrations, and the dashed circle marks a vacancy.
 :::
 
 ## Entropy generation
@@ -110,7 +110,7 @@ This is positive only if $T_H > T_C$, which is the second law's explanation of w
 :alt: heat Q flowing through an insulated copper bar from a hot block at T_H to a cold block at T_C
 :width: 100%
 
-**Heat flow across a temperature difference.** Heat $Q$ (red arrow) flows through an insulated copper bar from a hot block at $T_H$ (red) to a cold block at $T_C$ (blue).
+**Heat flow across a temperature difference.** Heat $Q$ flows through an insulated copper bar from a hot block at $T_H$ to a cold block at $T_C$. The hot block loses entropy $Q/T_H$, the cold block gains the larger entropy $Q/T_C$, and the difference is the entropy generated. The hot block is red, the cold block is blue, and the red arrow is the heat flow.
 :::
 
 ### Heating water
@@ -132,7 +132,7 @@ If all of the heat, $Q = C(T_2 - T_1) = 251.0$ kJ, comes from a single reservoir
 :alt: reservoir temperatures for staged heating of water, and entropy generated against the number of stages
 :width: 100%
 
-**Staged heating of 1 kg of water from 20 °C to 80 °C.** Left: water temperature (gray dashed) and reservoir temperatures for one (red), two (blue), and four (gold) reservoirs. Right: entropy generated against the number of equally spaced reservoirs.
+**Staged heating of 1 kg of water from 20 °C to 80 °C.** The water is heated by placing it in contact with one, two, or four reservoirs in turn. The left panel shows the water temperature and the reservoir temperatures during heating. The water temperature is the gray dashed line, and the reservoir temperatures are red for one reservoir, blue for two, and gold for four. The right panel shows the entropy generated against the number of equally spaced reservoirs.
 :::
 
 % TODO: heat-exchange widget from S2 (entropy generated by heat flow across a
@@ -182,7 +182,7 @@ $$ (eq-lattice-entropy)
 :alt: the six arrangements of two molecules on four lattice sites, and the lattice-gas entropy per site against occupancy
 :width: 100%
 
-**Counting microstates.** Left: the six ways to place two molecules (red) on four sites. Right: entropy per site of the lattice gas from Eq. [](#eq-lattice-entropy) (red) and its dilute limit $x(1 - \ln x)$ (blue dashed), which agree for $x$ below about 0.1.
+**Counting microstates.** The left panel shows the six ways to place two molecules, drawn in red, on four lattice sites. The right panel shows the entropy per site of the lattice gas from Eq. [](#eq-lattice-entropy) as the red curve, and its dilute limit $x(1 - \ln x)$ as the blue dashed curve. The two agree for $x$ below about 0.1.
 :::
 
 A gas at 1 bar and 298 K is dilute, with about one cell in a thousand occupied, which means $x \ll 1$. Then $\ln(1 - x) \approx -x$ and $(1 - x)\ln(1 - x) \approx -x$, which reduces Eq. [](#eq-lattice-entropy) to

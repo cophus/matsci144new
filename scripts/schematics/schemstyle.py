@@ -5,6 +5,9 @@ save(), which writes the same SVG to the reader (assets/schematics/) and to the
 teaching site (images/schematics/). Teaching-only drawings pass
 teaching_only=True.
 
+The style is flat, like a textbook schematic: solid fills, one outline per
+object, even line weights, and no gradients, highlights, or pseudo-3D.
+
 Labels are converted to outline paths in the plots' font (matplotlib's
 sans-serif with mathtext), so they match the figures and look the same in every
 browser. The palette starts from scripts/figures/figstyle.py. Fills stay
@@ -79,6 +82,11 @@ def darken(c, t):
     return mix(c, "#000000", t)
 
 
+def edge(c):
+    """The outline color for a flat fill c."""
+    return darken(c, 0.4)
+
+
 def _f(x):
     """Compact number formatting for SVG coordinates."""
     s = f"{x:.2f}".rstrip("0").rstrip(".")
@@ -119,58 +127,8 @@ class Drawing:
         self.add("</g>")
 
     # -- paint servers
-    def linear(self, stops, x1=0, y1=0, x2=1, y2=0, units="objectBoundingBox"):
-        """Linear gradient; stops is a list of (offset, color[, opacity])."""
-        key = ("lg", tuple(map(tuple, stops)), x1, y1, x2, y2, units)
-        if key in self._cache:
-            return self._cache[key]
-        gid = self._id("lg")
-        self._cache[key] = f"url(#{gid})"
-        s = "".join(
-            f'<stop offset="{_f(st[0])}" stop-color="{st[1]}"'
-            + (f' stop-opacity="{_f(st[2])}"' if len(st) > 2 else "")
-            + "/>"
-            for st in stops
-        )
-        self.defs.append(
-            f'<linearGradient id="{gid}" gradientUnits="{units}" '
-            f'x1="{_f(x1)}" y1="{_f(y1)}" x2="{_f(x2)}" y2="{_f(y2)}">{s}</linearGradient>'
-        )
-        return f"url(#{gid})"
-
-    def radial(self, stops, cx=0.38, cy=0.35, r=0.75, fx=None, fy=None):
-        key = ("rg", tuple(map(tuple, stops)), cx, cy, r, fx, fy)
-        if key in self._cache:
-            return self._cache[key]
-        gid = self._id("rg")
-        self._cache[key] = f"url(#{gid})"
-        s = "".join(
-            f'<stop offset="{_f(st[0])}" stop-color="{st[1]}"'
-            + (f' stop-opacity="{_f(st[2])}"' if len(st) > 2 else "")
-            + "/>"
-            for st in stops
-        )
-        fxy = ""
-        if fx is not None:
-            fxy = f' fx="{_f(fx)}" fy="{_f(fy)}"'
-        self.defs.append(
-            f'<radialGradient id="{gid}" cx="{_f(cx)}" cy="{_f(cy)}" r="{_f(r)}"{fxy}>{s}</radialGradient>'
-        )
-        return f"url(#{gid})"
-
-    def cyl_v(self, c):
-        """Shading across a vertical cylinder (vessel, well, tank)."""
-        return self.linear([(0, darken(c, 0.30)), (0.28, lighten(c, 0.28)),
-                            (0.55, c), (1, darken(c, 0.38))])
-
-    def cyl_h(self, c):
-        """Shading across a horizontal cylinder (drum, shell, pipe run)."""
-        return self.linear([(0, darken(c, 0.30)), (0.28, lighten(c, 0.28)),
-                            (0.55, c), (1, darken(c, 0.38))], 0, 0, 0, 1)
-
-    def sphere(self, c):
-        return self.radial([(0, lighten(c, 0.55)), (0.45, c), (1, darken(c, 0.35))],
-                           cx=0.5, cy=0.5, r=0.6, fx=0.36, fy=0.32)
+    # The style is flat: solid fills, one outline per object, no gradients,
+    # highlights, or shading. Patterns (hatch) and clip paths are allowed.
 
     def hatch(self, color, spacing=7, width=1.2, angle=45, bg=None, opacity=1):
         pid = self._id("ht")
@@ -214,14 +172,13 @@ class Drawing:
 
     # -- composite parts
     def pipe(self, pts, color, width=10, opacity=None):
-        """A tube along a polyline: dark rim, body, and a highlight."""
+        """A tube along a polyline: a flat band with an outline."""
         p = " ".join(f"{_f(x)},{_f(y)}" for x, y in pts)
         common = 'fill="none" stroke-linecap="butt" stroke-linejoin="round"'
         op = f' opacity="{opacity}"' if opacity else ""
         self.add(f'<g{op}>'
-                 f'<polyline points="{p}" {common} stroke="{darken(color, 0.35)}" stroke-width="{_f(width)}"/>'
-                 f'<polyline points="{p}" {common} stroke="{color}" stroke-width="{_f(width - 3)}"/>'
-                 f'<polyline points="{p}" {common} stroke="{lighten(color, 0.45)}" stroke-width="{_f(max(width * 0.22, 1.2))}" stroke-opacity="0.75"/>'
+                 f'<polyline points="{p}" {common} stroke="{edge(color)}" stroke-width="{_f(width)}"/>'
+                 f'<polyline points="{p}" {common} stroke="{color}" stroke-width="{_f(max(width - 2.4, 1))}"/>'
                  '</g>')
 
     def chevrons(self, pts, color, every=60, size=5, offset=0.5):
@@ -259,7 +216,7 @@ class Drawing:
         self.polygon([tip, base + n * head_w / 2, base - n * head_w / 2], fill=color, **op)
 
     def block_arrow(self, p0, p1, color, shaft=12, head=26, head_len=20, stroke=None):
-        """Wide arrow for energy flows (Q, W)."""
+        """Wide arrow for energy flows (Q, W), flat filled."""
         p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
         u = p1 - p0
         L = np.hypot(*u)
@@ -268,11 +225,10 @@ class Drawing:
         b = p1 - u * head_len
         pts = [p0 + n * shaft / 2, b + n * shaft / 2, b + n * head / 2, p1,
                b - n * head / 2, b - n * shaft / 2, p0 - n * shaft / 2]
-        fill = self.linear([(0, lighten(color, 0.15)), (1, color)], *p0, *p1, units="userSpaceOnUse")
-        self.polygon(pts, fill=fill, stroke=stroke or darken(color, 0.2), sw=1.0)
+        self.polygon(pts, fill=color, stroke=stroke or edge(color), sw=1.0)
 
     def molecule(self, x, y, r, color):
-        self.circle(x, y, r, fill=self.sphere(color), stroke=darken(color, 0.35), sw=0.8)
+        self.circle(x, y, r, fill=color, stroke=edge(color), sw=0.9)
 
     def diatomic(self, x, y, r, color, angle=0.0):
         """Two fused atoms (N2, O2, H2), centered at (x, y)."""
@@ -295,8 +251,8 @@ class Drawing:
         self.molecule(x, y, r, color)
 
     def ion(self, x, y, r, color, sign="+"):
-        """A charged sphere with a white sign; sign is '+', '-', or '2-'."""
-        self.circle(x, y, r, fill=self.sphere(color), stroke=darken(color, 0.4), sw=0.8)
+        """A charged disc with a white sign; sign is '+', '-', or '2-'."""
+        self.circle(x, y, r, fill=color, stroke=edge(color), sw=0.9)
         if sign == "2-":
             for dy in (-0.3 * r, 0.3 * r):
                 self.line(x - r * 0.5, y + dy, x + r * 0.5, y + dy, stroke="#ffffff", sw=1.4)
@@ -309,28 +265,21 @@ class Drawing:
         self.ion(x, y, r, GOLD, "-")
 
     def lamp(self, bx, base, glow=True, label="load"):
-        """A light bulb as the load; base is the bottom of its socket."""
-        y = base - 82
-        if glow:
-            g = self.radial([(0, "#fff3c4"), (0.55, lighten(GOLD, 0.45)), (1, GOLD, 0.0)], cx=0.5, cy=0.5, r=0.5)
-            self.circle(bx, y + 42, 44, fill=g)
-        self.path(f"M{_f(bx - 13)},{_f(y + 70)}C{_f(bx - 13)},{_f(y + 58)} {_f(bx - 27)},{_f(y + 52)} {_f(bx - 27)},{_f(y + 36)}"
-                  f"A27,27 0 1 1 {_f(bx + 27)},{_f(y + 36)}"
-                  f"C{_f(bx + 27)},{_f(y + 52)} {_f(bx + 13)},{_f(y + 58)} {_f(bx + 13)},{_f(y + 70)}Z",
-                  fill=self.sphere(lighten(GOLD, 0.55)) if glow else self.sphere("#cfd3d8"),
-                  stroke=darken(GOLD, 0.2) if glow else darken(STEEL, 0.3), sw=1.2)
-        self.polyline([(bx - 6, y + 66), (bx - 6, y + 40), (bx - 2, y + 32), (bx + 2, y + 40), (bx + 6, y + 32), (bx + 6, y + 66)],
-                      stroke=darken(GOLD, 0.35), sw=1.4)
-        self.rect(bx - 13, y + 68, 26, 14, fill=self.cyl_v("#9a9fa6"), stroke=darken("#9a9fa6", 0.4), sw=1, rx=2)
-        for yy in (y + 72, y + 76):
-            self.line(bx - 13, yy, bx + 13, yy + 2, stroke=darken("#9a9fa6", 0.35), sw=1)
+        """The load: a lamp drawn as the circuit symbol (a circle with a cross),
+        on a short stem down to base. glow is kept for old calls and ignored."""
+        r = 22
+        cy = base - 50
+        self.line(bx, cy + r, bx, base, stroke=GRAY, sw=2.0)
+        self.circle(bx, cy, r, fill=lighten(GOLD, 0.55), stroke=darken(GOLD, 0.35), sw=2.0)
+        k = r * 0.7071
+        self.line(bx - k, cy - k, bx + k, cy + k, stroke=darken(GOLD, 0.35), sw=2.0)
+        self.line(bx - k, cy + k, bx + k, cy - k, stroke=darken(GOLD, 0.35), sw=2.0)
         if label:
-            self.text(label, bx + 42, y + 46, anchor="start")
+            self.text(label, bx + r + 14, cy, anchor="start")
 
     def gauge(self, x, y, r, frac, needle=ACCENT, face="#ecebe8", label=None, label_size=None):
-        """Dial gauge or meter: steel rim, ticks over 270 degrees, needle at frac of full scale."""
-        self.circle(x, y, r + 3, fill=self.sphere(STEEL), stroke=darken(STEEL, 0.5), sw=1)
-        self.circle(x, y, r, fill=face, stroke=darken(STEEL, 0.35), sw=0.8)
+        """Dial gauge or meter: a flat face, ticks over 270 degrees, needle at frac of full scale."""
+        self.circle(x, y, r, fill=face, stroke=darken(STEEL, 0.35), sw=2.4)
         a0, a1 = np.radians(135), np.radians(405)
         for k, a in enumerate(np.linspace(a0, a1, 11)):
             r_in = r * (0.70 if k % 5 == 0 else 0.80)
@@ -343,7 +292,7 @@ class Drawing:
             self.text(label, x, y + 0.48 * r, size=label_size or 0.42 * r, color="#3c3a37")
 
     def flame(self, x, base, w, h, seed=0, down=False):
-        """A burner flame: an outer red-gold tongue and a bright core. down=True
+        """A burner flame: a flat red tongue with a gold core. down=True
         points it downward from base (a roof-mounted burner)."""
         if down:
             self.open_group(transform=f"translate(0,{_f(2 * base)}) scale(1,-1)")
@@ -351,39 +300,30 @@ class Drawing:
             self.close_group()
             return
         rng = np.random.default_rng(seed)
-        for sc, c0, c1 in ((1.0, ACCENT, GOLD), (0.55, GOLD, "#fff2c4")):
+        for sc, c in ((1.0, ACCENT), (0.55, GOLD)):
             ww, hh = w * sc, h * sc
             tip = (x + rng.uniform(-0.12, 0.12) * w, base - hh)
             d = (f"M{_f(x - ww / 2)},{_f(base)}"
                  f"C{_f(x - ww * 0.75)},{_f(base - hh * 0.45)} {_f(tip[0] - ww * 0.15)},{_f(base - hh * 0.6)} {_f(tip[0])},{_f(tip[1])}"
                  f"C{_f(tip[0] + ww * 0.2)},{_f(base - hh * 0.6)} {_f(x + ww * 0.75)},{_f(base - hh * 0.45)} {_f(x + ww / 2)},{_f(base)}Z")
-            fill = self.linear([(0, c1), (1, c0)], 0, 1, 0, 0)
-            self.path(d, fill=fill, opacity=0.95)
+            self.path(d, fill=c)
 
     def box3d(self, x, y, w, h, d, color, stroke=None, top=True, side=True):
-        """A block with its front face at (x, y, w, h) and depth d drawn up and to the right."""
-        ox, oy = 0.75 * d, -0.5 * d
-        st = stroke or darken(color, 0.45)
-        if top:
-            self.polygon([(x, y), (x + ox, y + oy), (x + w + ox, y + oy), (x + w, y)],
-                         fill=lighten(color, 0.25), stroke=st, sw=1)
-        if side:
-            self.polygon([(x + w, y), (x + w + ox, y + oy), (x + w + ox, y + h + oy), (x + w, y + h)],
-                         fill=darken(color, 0.22), stroke=st, sw=1)
-        self.rect(x, y, w, h, fill=self.linear([(0, lighten(color, 0.08)), (1, darken(color, 0.08))], 0, 0, 0, 1),
-                  stroke=st, sw=1)
+        """A block drawn flat as its front face (x, y, w, h). The depth d and the
+        top and side flags are kept for old calls and ignored."""
+        self.rect(x, y, w, h, fill=color, stroke=stroke or edge(color), sw=1.2)
 
     def fan(self, x, y, r, color=STEEL, blades=5, angle=0.3):
         """A fan seen face on: shroud, blades, and hub."""
-        self.circle(x, y, r, fill=darken(color, 0.35), stroke=darken(color, 0.55), sw=1.2)
+        self.circle(x, y, r, fill=darken(color, 0.3), stroke=edge(color), sw=1.2)
         for k in range(blades):
             a = angle + 2 * np.pi * k / blades
             p = [(x + 0.18 * r * np.cos(a - 0.5), y + 0.18 * r * np.sin(a - 0.5)),
                  (x + 0.9 * r * np.cos(a - 0.28), y + 0.9 * r * np.sin(a - 0.28)),
                  (x + 0.9 * r * np.cos(a + 0.22), y + 0.9 * r * np.sin(a + 0.22)),
                  (x + 0.18 * r * np.cos(a + 0.5), y + 0.18 * r * np.sin(a + 0.5))]
-            self.polygon(p, fill=lighten(color, 0.2), stroke=darken(color, 0.4), sw=0.8)
-        self.circle(x, y, 0.2 * r, fill=self.sphere(color), stroke=darken(color, 0.5), sw=0.8)
+            self.polygon(p, fill=lighten(color, 0.2), stroke=edge(color), sw=0.9)
+        self.circle(x, y, 0.2 * r, fill=color, stroke=edge(color), sw=0.9)
 
     def compressor(self, x, y, w, h, color=STEEL, flip=False):
         """Compressor (or turbine with flip=True): a trapezoid, wide at the inlet."""
@@ -391,39 +331,39 @@ class Drawing:
             pts = [(x, y - h / 2), (x + w, y - h / 4), (x + w, y + h / 4), (x, y + h / 2)]
         else:
             pts = [(x, y - h / 4), (x + w, y - h / 2), (x + w, y + h / 2), (x, y + h / 4)]
-        self.polygon(pts, fill=self.cyl_h(color), stroke=darken(color, 0.45), sw=1.2)
+        self.polygon(pts, fill=color, stroke=edge(color), sw=1.2)
 
     def pump(self, x, y, r, color=STEEL):
-        """Centrifugal pump: a shaded casing with its motor on top."""
-        self.rect(x - 0.6 * r, y - 2 * r, 1.2 * r, r, fill=self.cyl_v(GRAY), stroke=darken(GRAY, 0.4), sw=0.8, rx=2)
-        self.circle(x, y, r, fill=self.sphere(color), stroke=darken(color, 0.5), sw=1.1)
+        """Centrifugal pump: a flat casing with its motor on top."""
+        self.rect(x - 0.6 * r, y - 2 * r, 1.2 * r, r, fill=GRAY, stroke=edge(GRAY), sw=1.0, rx=2)
+        self.circle(x, y, r, fill=color, stroke=edge(color), sw=1.2)
 
     def valve(self, x, y, s, color=STEEL, vertical=False):
         """Gate valve: a bow tie with a stem and handwheel."""
         if not vertical:
             pts = [(x - s, y - s * 0.6), (x + s, y + s * 0.6), (x + s, y - s * 0.6), (x - s, y + s * 0.6)]
-            self.polygon(pts, fill=self.cyl_h(color), stroke=darken(color, 0.5), sw=1)
-            self.line(x, y, x, y - 1.3 * s, stroke=darken(color, 0.4), sw=2)
-            self.line(x - 0.7 * s, y - 1.3 * s, x + 0.7 * s, y - 1.3 * s, stroke=darken(color, 0.4), sw=2.4)
+            self.polygon(pts, fill=color, stroke=edge(color), sw=1.0)
+            self.line(x, y, x, y - 1.3 * s, stroke=edge(color), sw=2)
+            self.line(x - 0.7 * s, y - 1.3 * s, x + 0.7 * s, y - 1.3 * s, stroke=edge(color), sw=2.4)
         else:
             pts = [(x - s * 0.6, y - s), (x + s * 0.6, y + s), (x - s * 0.6, y + s), (x + s * 0.6, y - s)]
-            self.polygon(pts, fill=self.cyl_v(color), stroke=darken(color, 0.5), sw=1)
-            self.line(x, y, x + 1.3 * s, y, stroke=darken(color, 0.4), sw=2)
-            self.line(x + 1.3 * s, y - 0.7 * s, x + 1.3 * s, y + 0.7 * s, stroke=darken(color, 0.4), sw=2.4)
+            self.polygon(pts, fill=color, stroke=edge(color), sw=1.0)
+            self.line(x, y, x + 1.3 * s, y, stroke=edge(color), sw=2)
+            self.line(x + 1.3 * s, y - 0.7 * s, x + 1.3 * s, y + 0.7 * s, stroke=edge(color), sw=2.4)
 
-    def vessel_v(self, x, y, w, h, color=STEEL, sw=1.1):
-        """Vertical vessel with domed heads, shaded as a cylinder."""
+    def vessel_v(self, x, y, w, h, color=STEEL, sw=1.2):
+        """Vertical vessel with domed heads, drawn flat."""
         r = w / 2
         d = (f"M{_f(x)},{_f(y + r * 0.55)}A{_f(r)},{_f(r * 0.55)} 0 0 1 {_f(x + w)},{_f(y + r * 0.55)}"
              f"V{_f(y + h - r * 0.55)}A{_f(r)},{_f(r * 0.55)} 0 0 1 {_f(x)},{_f(y + h - r * 0.55)}Z")
-        self.path(d, fill=self.cyl_v(color), stroke=darken(color, 0.45), sw=sw)
+        self.path(d, fill=color, stroke=edge(color), sw=sw)
 
-    def vessel_h(self, x, y, w, h, color=STEEL, sw=1.1):
-        """Horizontal drum with domed ends."""
+    def vessel_h(self, x, y, w, h, color=STEEL, sw=1.2):
+        """Horizontal drum with domed ends, drawn flat."""
         r = h / 2
         d = (f"M{_f(x + r * 0.55)},{_f(y)}H{_f(x + w - r * 0.55)}A{_f(r * 0.55)},{_f(r)} 0 0 1 {_f(x + w - r * 0.55)},{_f(y + h)}"
              f"H{_f(x + r * 0.55)}A{_f(r * 0.55)},{_f(r)} 0 0 1 {_f(x + r * 0.55)},{_f(y)}Z")
-        self.path(d, fill=self.cyl_h(color), stroke=darken(color, 0.45), sw=sw)
+        self.path(d, fill=color, stroke=edge(color), sw=sw)
 
     def dim_h(self, x0, x1, y, label=None, color=GRAY, size=None, above=True, tick=5):
         """Horizontal dimension bracket with an optional label above (or below)."""

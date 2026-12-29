@@ -1,6 +1,8 @@
 // water-phase.js
-// AnyWidget: pressure-temperature phase diagrams of water and CO2 side by
-// side. Water: drag a state point anywhere; the readouts give its phase, the
+// AnyWidget: pressure-temperature phase diagrams of water and CO2, one at a
+// time behind two tabs. Each shows the sublimation, melting, and
+// vaporization lines, the triple and critical points, the supercritical
+// region, and 1 atm. Water: drag a state point anywhere; the readouts give its phase, the
 // boiling and melting points at its pressure, and a Clausius-Clapeyron
 // estimate of the boiling point with an adjustable enthalpy of vaporization,
 // drawn as a dashed line against the measured vaporization line. CO2: move a
@@ -104,14 +106,47 @@ function geotherm(z) {
   return { z, T, P, rho, rhoIG, Z: rhoIG / rho, vol: 1000 / rho };
 }
 
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = s => String(s).split("").map(c => SUP[c] ?? c).join("");
+// Formulas and powers are written with _ for a subscript and ^ for a
+// superscript, each taking a run of digits, one sign, or a {group}:
+// "Cr_2O_3", "10^{−20}". html() escapes the text and turns them into <sub>
+// and <sup>; rich() draws them on a canvas with a smaller, shifted glyph.
+const TOK = /([_^])(\{[^}]*\}|[0-9]+|[+\-−])/g;
+const html = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(TOK, (_, k, t) => {
+  const tag = k === "_" ? "sub" : "sup";
+  return `<${tag}>${t.replace(/^\{|\}$/g, "")}</${tag}>`;
+});
+function rich(g, s, x, y, measureOnly = false) {
+  s = String(s);
+  const font = g.font, fm = /([\d.]+)px/.exec(font), px = fm ? +fm[1] : 12;
+  const small = font.replace(/[\d.]+px/, (px * 0.74).toFixed(1) + "px");
+  const segs = [];
+  let i = 0;
+  s.replace(TOK, (all, k, t, at) => {
+    if (at > i) segs.push([s.slice(i, at), 0]);
+    segs.push([t.replace(/^\{|\}$/g, ""), k === "_" ? 0.3 * px : -0.4 * px]);
+    i = at + all.length;
+    return all;
+  });
+  if (i < s.length) segs.push([s.slice(i), 0]);
+  let tw = 0;
+  for (const [t, dy] of segs) { g.font = dy ? small : font; tw += g.measureText(t).width; }
+  g.font = font;
+  if (measureOnly) return tw;
+  const al = g.textAlign;
+  let tx = al === "center" ? x - tw / 2 : al === "right" || al === "end" ? x - tw : x;
+  g.textAlign = "left";
+  for (const [t, dy] of segs) { g.font = dy ? small : font; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
+  g.font = font; g.textAlign = al;
+  return tw;
+}
+
+const pow10 = e => "10^{" + String(e).replace("-", "−") + "}";
 function fmtBar(Pbar) {
   if (Pbar >= 100) return Pbar.toFixed(0) + " bar";
-  if (Pbar >= 1) return Pbar.toPrecision(3) + " bar";
   if (Pbar >= 0.01) return Pbar.toPrecision(3) + " bar";
-  const e = Math.floor(Math.log10(Pbar));
-  return (Pbar / 10 ** e).toFixed(2) + " × 10" + sup(e) + " bar";
+  let e = Math.floor(Math.log10(Pbar));
+  if (+(Pbar / 10 ** e).toFixed(2) >= 10) e += 1;   // 9.999 shows as 1.00 × 10^(e+1)
+  return (Pbar / 10 ** e).toFixed(2) + " × " + pow10(e) + " bar";
 }
 const W_psat = T => psat(WATER, T);
 function fmtKPa(Pmpa) {
@@ -119,6 +154,16 @@ function fmtKPa(Pmpa) {
   return kPa >= 100 ? (kPa / 100).toPrecision(4) + " bar" : kPa >= 0.1 ? kPa.toPrecision(3) + " kPa" : (kPa * 1000).toPrecision(3) + " Pa";
 }
 const degC = (TK, d = 1) => (TK - 273.15).toFixed(d).replace("-", "−") + " °C";
+
+// the two diagrams: axis ranges (T in K, log10 of P in bar) and labels
+const VIEWS = {
+  water: { F: WATER, Tlo: 213.15, Thi: 693.15, lPlo: -5, lPhi: 4, tStep: 100,
+    triple: ["triple point", "0.01 °C, 0.0061 bar"], critical: ["critical point", "374 °C, 221 bar"],
+    regions: [["ice", 228, 30], ["liquid", 423, 1000], ["vapor", 473, 0.02]] },
+  co2: { F: CO2, Tlo: 173.15, Thi: 373.15, lPlo: -1, lPhi: 3, tStep: 50,
+    triple: ["triple point", "−56.6 °C, 5.18 bar"], critical: ["critical point", "31.0 °C, 73.8 bar"],
+    regions: [["solid", 185, 300], ["liquid", 245, 400], ["vapor", 262, 0.4]] },
+};
 
 function render({ model, el }) {
   const prev = el._wpState;
@@ -134,52 +179,67 @@ function render({ model, el }) {
   --w-accent:rgb(255,63,63); }
 .${uid} canvas { background:var(--w-panel); border:1px solid var(--w-border);
   border-radius:8px; display:block; width:100%; cursor:crosshair; touch-action:none; }
-.${uid} .w-row { display:flex; gap:12px; flex-wrap:wrap; }
-.${uid} .w-col { flex:1 1 320px; min-width:270px; color:var(--w-muted); }
-.${uid} .w-btns { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; }
-.${uid} button { font:inherit; font-size:12.5px; padding:3px 9px; border-radius:5px; cursor:pointer;
+.${uid} .w-tabs { display:flex; gap:0; margin-bottom:8px; }
+.${uid} .w-tabs button { font:inherit; font-size:13px; font-weight:600; padding:4px 16px; cursor:pointer;
+  background:var(--w-panel); color:var(--w-muted); border:1px solid var(--w-border); }
+.${uid} .w-tabs button:first-child { border-radius:6px 0 0 6px; }
+.${uid} .w-tabs button:last-child { border-radius:0 6px 6px 0; border-left:none; }
+.${uid} .w-tabs button[aria-selected=true] { color:var(--w-accent); border-color:var(--w-accent);
+  border-left:1px solid var(--w-accent); }
+.${uid} .w-row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start; }
+.${uid} .w-plot { flex:1.3 1 330px; min-width:270px; }
+.${uid} .w-side { flex:1 1 250px; min-width:240px; color:var(--w-muted); }
+.${uid} .w-btns { display:flex; gap:5px; flex-wrap:wrap; }
+.${uid} .w-btns button { font:inherit; font-size:12.5px; padding:3px 9px; border-radius:5px; cursor:pointer;
   background:var(--w-panel); color:var(--w-fg); border:1px solid var(--w-border); }
-.${uid} button.on { border-color:var(--w-accent); color:var(--w-accent); }
-.${uid} label { display:block; margin-top:8px; }
+.${uid} .w-btns button.on { border-color:var(--w-accent); color:var(--w-accent); }
+.${uid} label { display:block; margin-top:6px; }
 .${uid} label b { color:var(--w-fg); font-variant-numeric:tabular-nums; font-weight:600; }
 .${uid} input[type=range] { width:100%; accent-color:var(--w-accent); margin:2px 0 0 0; }
 .${uid} .w-box { background:var(--w-panel); border:1px solid var(--w-border); border-radius:6px;
-  padding:6px 10px; margin-top:10px; line-height:1.65; }
+  padding:5px 10px; margin-top:9px; line-height:1.6; font-size:12.5px; }
 .${uid} .w-box div { display:flex; justify-content:space-between; gap:0 10px; flex-wrap:wrap; }
 .${uid} .w-box b { color:var(--w-fg); font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
 .${uid} .w-box .w-big { color:var(--w-accent); }
+.${uid} .w-note { margin-top:8px; font-size:12.5px; line-height:1.45; }
+.${uid} sub, .${uid} sup { line-height:0; }
 `;
   const root = document.createElement("div");
   root.className = uid;
   root.innerHTML = `
+<div class="w-tabs" role="tablist" aria-label="Substance">
+  <button role="tab" data-tab="water">water</button><button role="tab" data-tab="co2">CO<sub>2</sub></button>
+</div>
 <div class="w-row">
-  <div class="w-col">
-    <canvas class="w-cw" height="340"></canvas>
-    <div class="w-btns w-bw"></div>
-    <label>pressure P <b class="w-pv"></b><input class="w-p" type="range" min="-4" max="3" step="0.01"></label>
-    <label>temperature T <b class="w-tv"></b><input class="w-t" type="range" min="-60" max="400" step="0.5"></label>
-    <label>ΔH<sub>vap</sub> for the Clausius-Clapeyron line <b class="w-hv"></b><input class="w-h" type="range" min="30" max="50" step="0.05"></label>
-    <div class="w-box">
-      <div><span>phase at the point</span><b class="w-ph w-big"></b></div>
-      <div><span>boiling point at P (NIST)</span><b class="w-tb"></b></div>
-      <div><span>boiling point, Clausius-Clapeyron</span><b class="w-tcc"></b></div>
-      <div><span>ΔH<sub>vap</sub> at the boiling point (NIST)</span><b class="w-dh"></b></div>
-      <div><span>melting point at P (IAPWS)</span><b class="w-tm"></b></div>
-      <div><span>vapor pressure at T (NIST)</span><b class="w-ps"></b></div>
-      <div><span>vapor pressure, Clausius-Clapeyron</span><b class="w-pcc"></b></div>
+  <div class="w-plot"><canvas class="w-cv" height="336"></canvas></div>
+  <div class="w-side" role="tabpanel">
+    <div class="w-pw">
+      <div class="w-btns w-bw"></div>
+      <label>pressure P <b class="w-pv"></b><input class="w-p" type="range" min="-4" max="3.3" step="0.01"></label>
+      <label>temperature T <b class="w-tv"></b><input class="w-t" type="range" min="-60" max="400" step="0.5"></label>
+      <label>ΔH<sub>vap</sub> of the dashed line <b class="w-hv"></b><input class="w-h" type="range" min="30" max="50" step="0.05"></label>
+      <div class="w-box">
+        <div><span>phase at the point</span><b class="w-ph w-big"></b></div>
+        <div><span>boiling point at P (NIST)</span><b class="w-tb"></b></div>
+        <div><span>boiling point, dashed line</span><b class="w-tcc"></b></div>
+        <div><span>ΔH<sub>vap</sub> at the boiling point</span><b class="w-dh"></b></div>
+        <div><span>melting point at P (IAPWS)</span><b class="w-tm"></b></div>
+        <div><span>vapor pressure at T (NIST)</span><b class="w-ps"></b></div>
+        <div><span>vapor pressure, dashed line</span><b class="w-pcc"></b></div>
+      </div>
     </div>
-  </div>
-  <div class="w-col">
-    <canvas class="w-cc" height="340"></canvas>
-    <div class="w-btns w-bc"></div>
-    <label>depth z <b class="w-zv"></b><input class="w-z" type="range" min="0" max="3000" step="10"></label>
-    <div class="w-box">
-      <div><span>temperature, pressure</span><b class="w-ctp"></b></div>
-      <div><span>phase</span><b class="w-cph w-big"></b></div>
-      <div><span>density (NIST)</span><b class="w-rho"></b></div>
-      <div><span>density as an ideal gas</span><b class="w-rig"></b></div>
-      <div><span>compressibility factor Z</span><b class="w-zf"></b></div>
-      <div><span>volume per tonne of CO₂</span><b class="w-vol"></b></div>
+    <div class="w-pc">
+      <div class="w-btns w-bc"></div>
+      <label>depth z <b class="w-zv"></b><input class="w-z" type="range" min="0" max="3000" step="10"></label>
+      <div class="w-box">
+        <div><span>temperature, pressure</span><b class="w-ctp"></b></div>
+        <div><span>phase</span><b class="w-cph w-big"></b></div>
+        <div><span>density (NIST)</span><b class="w-rho"></b></div>
+        <div><span>density as an ideal gas</span><b class="w-rig"></b></div>
+        <div><span>compressibility factor Z</span><b class="w-zf"></b></div>
+        <div><span>volume per tonne of CO<sub>2</sub></span><b class="w-vol"></b></div>
+      </div>
+      <div class="w-note">Along this geotherm the temperature passes the critical temperature at 639 m and the pressure passes the critical pressure at 742 m. Below 742 m the CO<sub>2</sub> is a supercritical fluid.</div>
     </div>
   </div>
 </div>`;
@@ -187,19 +247,22 @@ function render({ model, el }) {
   el.appendChild(root);
   const cap = document.createElement("div");
   cap.style.cssText = "margin:10px 2px 0 2px; font-size:13.5px; line-height:1.5; color:var(--w-muted);";
-  cap.innerHTML = "<b style='color:var(--w-fg)'>Phase diagrams of water and CO₂.</b> Pressure on a logarithmic axis against temperature. " +
-    "Blue: sublimation lines. Green: melting lines. Red: vaporization lines from NIST data, ending at the critical point. Dashed red: the Clausius-Clapeyron line through the normal boiling point of water with the chosen ΔH<sub>vap</sub>. " +
-    "Dashed gray: 1 atm. Shaded: supercritical fluid. Gold: a CO₂ storage geotherm with 15 °C at the surface, 25 °C per km, and hydrostatic pressure. Drag the point on either diagram.";
+  cap.innerHTML = "<b style='color:var(--w-fg)'>Phase diagrams of water and CO<sub>2</sub>.</b> " +
+    "Each tab shows the stable phase of one substance at each temperature and pressure, with pressure on a logarithmic axis. " +
+    "The blue line is the sublimation line, the green line is the melting line, and the red line is the vaporization line, which ends at the critical point. " +
+    "The shaded region is the supercritical fluid, and the dashed gray line is 1 atm. " +
+    "On the water diagram, the dashed red line is the Clausius-Clapeyron line through the normal boiling point with the chosen ΔH<sub>vap</sub>, and the filled red dot, open red circle, and green dot mark the measured boiling point, the Clausius-Clapeyron boiling point, and the melting point at the pressure of the large point. " +
+    "On the CO<sub>2</sub> diagram, the dashed gold line is a storage geotherm with 15 °C at the surface, 25 °C per km, and hydrostatic pressure, and the large point moves along it with depth. Drag the large point on either diagram.";
   root.appendChild(cap);
 
-  const cW = root.querySelector(".w-cw"), cC = root.querySelector(".w-cc");
+  const cv = root.querySelector(".w-cv");
   const inP = root.querySelector(".w-p"), inT = root.querySelector(".w-t"), inH = root.querySelector(".w-h"), inZ = root.querySelector(".w-z");
-  const st = prev || { lp: Math.log10(1.01325), T: 25, dH: 40.65, z: 1000 };
+  const st = prev || { tab: "water", lp: Math.log10(1.01325), T: 25, dH: 40.65, z: 1000 };
   el._wpState = st;
   const sync = () => { inP.value = st.lp; inT.value = st.T; inH.value = st.dH; inZ.value = st.z; };
   sync();
   const mk = (box, label, on) => {
-    const b = document.createElement("button"); b.textContent = label;
+    const b = document.createElement("button"); b.innerHTML = html(label);
     b.onclick = () => { on(); sync(); draw(); };
     root.querySelector(box).appendChild(b); return b;
   };
@@ -210,6 +273,15 @@ function render({ model, el }) {
     ["ΔH at 100 °C", () => st.dH === 40.65, () => { st.dH = 40.65; }],
   ].map(([n, isOn, f]) => [isOn, mk(".w-bw", n, f)]);
   const bC = [["surface", 0], ["500 m", 500], ["1 km", 1000], ["3 km", 3000]].map(([n, z]) => [z, mk(".w-bc", n, () => { st.z = z; })]);
+  const tabs = [...root.querySelectorAll("[role=tab]")];
+  for (const t of tabs) {
+    t.onclick = () => { st.tab = t.dataset.tab; draw(); };
+    t.onkeydown = e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      st.tab = st.tab === "water" ? "co2" : "water"; draw();
+      tabs.find(b => b.dataset.tab === st.tab).focus();
+    };
+  }
 
   const dark = () => document.documentElement.classList.contains("dark");
   let isD = dark();
@@ -227,46 +299,32 @@ function render({ model, el }) {
       sc: isD ? "rgba(255,63,63,0.08)" : "rgba(204,0,0,0.06)",
     };
   }
-  function setup(cv, h) {
-    const dpr = window.devicePixelRatio || 1;
-    const w = cv.clientWidth || 300;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    const g = cv.getContext("2d");
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, w, h);
-    g.font = "12px system-ui";
-    return [g, w];
-  }
-  const geo = {};
+  const H = 336;
+  let geo = null;
 
-  // one phase diagram; returns the coordinate maps
-  function diagram(cv, key, F, Tlo, Thi, lPlo, lPhi, title, k, lines) {
-    const h = 340, [g, w] = setup(cv, h), m = { l: 58, r: 12, t: 26, b: 36 };
+  // axes, regions, coexistence lines, and the triple and critical points of one substance
+  function diagram(g, w, V, k, lines) {
+    const { F, Tlo, Thi, lPlo, lPhi } = V, m = { l: 52, r: 12, t: 12, b: 36 };
     const X = T => m.l + (T - Tlo) / (Thi - Tlo) * (w - m.l - m.r);      // T in K
-    const Y = P => m.t + (lPhi - Math.log10(P * 10)) / (lPhi - lPlo) * (h - m.t - m.b);   // P in MPa
-    geo[key] = { X, Y, m, w, h, Tlo, Thi, lPlo, lPhi };
-    // grid and axes (temperature in C)
-    const tStep = (Thi - Tlo) > 300 ? 100 : 50;
+    const Y = P => m.t + (lPhi - Math.log10(P * 10)) / (lPhi - lPlo) * (H - m.t - m.b);   // P in MPa
+    geo = { X, Y, m, w, Tlo, Thi, lPlo, lPhi };
     g.strokeStyle = k.grid; g.lineWidth = 1; g.fillStyle = k.mut; g.textAlign = "center";
-    for (let t = Math.ceil((Tlo - 273.15) / tStep - 1e-9) * tStep; t <= Thi - 273.15; t += tStep) {
-      g.beginPath(); g.moveTo(X(t + 273.15), m.t); g.lineTo(X(t + 273.15), h - m.b); g.stroke();
-      g.fillText(String(t).replace("-", "−"), X(t + 273.15), h - m.b + 14);
+    for (let t = Math.ceil((Tlo - 273.15) / V.tStep - 1e-9) * V.tStep; t <= Thi - 273.15; t += V.tStep) {
+      g.beginPath(); g.moveTo(X(t + 273.15), m.t); g.lineTo(X(t + 273.15), H - m.b); g.stroke();
+      g.fillText(String(t).replace("-", "−"), X(t + 273.15), H - m.b + 14);
     }
-    g.fillText("temperature T (°C)", m.l + (w - m.l - m.r) / 2, h - 5);
+    g.fillText("temperature T (°C)", m.l + (w - m.l - m.r) / 2, H - 5);
     g.textAlign = "right";
     for (let e = Math.ceil(lPlo); e <= lPhi; e++) {
       const P = 10 ** e / 10;
       g.beginPath(); g.moveTo(m.l, Y(P)); g.lineTo(w - m.r, Y(P)); g.stroke();
-      g.fillText(e >= 0 && e <= 3 ? String(10 ** e) : "10" + sup(e), m.l - 5, Y(P) + 4);
+      rich(g, e >= 0 && e <= 3 ? String(10 ** e) : pow10(e), m.l - 5, Y(P) + 4);
     }
-    g.save(); g.translate(13, m.t + (h - m.t - m.b) / 2); g.rotate(-Math.PI / 2);
+    g.save(); g.translate(13, m.t + (H - m.t - m.b) / 2); g.rotate(-Math.PI / 2);
     g.textAlign = "center"; g.fillText("pressure P (bar)", 0, 0); g.restore();
-    g.textAlign = "left"; g.fillStyle = k.fg; g.font = "600 12px system-ui";
-    g.fillText(title, m.l, 16); g.font = "12px system-ui";
-    g.save(); g.beginPath(); g.rect(m.l, m.t, w - m.l - m.r, h - m.t - m.b); g.clip();
-    // supercritical region
+    g.textAlign = "left";
+    g.save(); g.beginPath(); g.rect(m.l, m.t, w - m.l - m.r, H - m.t - m.b); g.clip();
     g.fillStyle = k.sc; g.fillRect(X(F.Tc), m.t, w - m.r - X(F.Tc), Y(F.Pc) - m.t);
-    // 1 atm
     g.strokeStyle = k.gray; g.lineWidth = 1; g.setLineDash([5, 4]);
     g.beginPath(); g.moveTo(m.l, Y(ATM)); g.lineTo(w - m.r, Y(ATM)); g.stroke(); g.setLineDash([]);
     const poly = (pts, col, lw, dash) => {
@@ -276,99 +334,114 @@ function render({ model, el }) {
     };
     lines(poly, X, Y);
     g.restore();
-    // triple and critical points
-    for (const [T, P] of [[F.Tt, F.Pt], [F.Tc, F.Pc]]) {
-      g.fillStyle = k.fg; g.beginPath(); g.arc(X(T), Y(P), 3.5, 0, 6.283); g.fill();
+    // phase names, 1 atm, and the supercritical region
+    g.font = "12px system-ui"; g.fillStyle = k.mut;
+    for (const [name, T, Pbar] of V.regions) g.fillText(name, X(T), Y(Pbar / 10));
+    g.textAlign = "right"; g.fillText("supercritical", w - m.r - 6, m.t + 14);
+    g.font = "11px system-ui"; g.fillText("1 atm", w - m.r - 4, Y(ATM) - 4);
+    // triple point (label below right) and critical point (label above left)
+    g.fillStyle = k.fg;
+    for (const [T, P] of [[F.Tt, F.Pt], [F.Tc, F.Pc]]) { g.beginPath(); g.arc(X(T), Y(P), 3.5, 0, 6.283); g.fill(); }
+    g.fillStyle = k.mut; g.textAlign = "left";
+    g.fillText(V.triple[0], X(F.Tt) + 7, Y(F.Pt) + 14); g.fillText(V.triple[1], X(F.Tt) + 7, Y(F.Pt) + 27);
+    g.textAlign = "right";
+    g.fillText(V.critical[0], X(F.Tc) - 5, Y(F.Pc) - 19); g.fillText(V.critical[1], X(F.Tc) - 5, Y(F.Pc) - 6);
+    g.textAlign = "left"; g.font = "12px system-ui";
+    return { X, Y, m };
+  }
+  const set = (q, t) => { root.querySelector(q).innerHTML = html(t); };
+  const dot = (g, x, y, r, fill, ring) => {
+    g.beginPath(); g.arc(x, y, r, 0, 6.283);
+    if (fill) { g.fillStyle = fill; g.fill(); }
+    if (ring) { g.strokeStyle = ring; g.lineWidth = 1.5; g.stroke(); }
+  };
+
+  function drawWater(g, w, k) {
+    const P = 10 ** st.lp / 10, T = st.T + 273.15;   // MPa, K
+    const sub = [], melt = [], vap = [], cc = [];
+    for (let i = 0; i <= 80; i++) { const t = 213.15 + (WATER.Tt - 213.15) * i / 80; sub.push([t, waterSubP(t)]); }
+    for (let i = 0; i <= 80; i++) { const p = WATER.Pt * 10 ** (i / 80 * Math.log10(208.566 / WATER.Pt)); melt.push([waterMeltT(p), p]); }
+    melt[0] = [WATER.Tt, WATER.Pt];
+    WATER.sat.forEach(r => vap.push([r[0], r[1]]));
+    vap.unshift([WATER.Tt, WATER.Pt]); vap.push([WATER.Tc, WATER.Pc]);
+    for (let i = 0; i <= 120; i++) { const t = 213.15 + (693.15 - 213.15) * i / 120; cc.push([t, ccP(t, st.dH * 1000)]); }
+    const { X, Y, m } = diagram(g, w, VIEWS.water, k, poly => {
+      poly(cc, k.acc, 1.3, [5, 4]);
+      poly(sub, k.blue, 2.2); poly(melt, k.green, 2.2); poly(vap, k.acc, 2.2);
+    });
+    // boiling and melting points at P
+    g.strokeStyle = k.mut; g.lineWidth = 1; g.setLineDash([2, 3]);
+    g.beginPath(); g.moveTo(m.l, Y(P)); g.lineTo(w - m.r, Y(P)); g.stroke(); g.setLineDash([]);
+    const tb = tboil(WATER, P), tcc = ccT(P, st.dH * 1000), tm = waterMeltT(P);
+    if (tb > 0) dot(g, X(tb), Y(P), 4, k.acc);
+    if (tcc > 213 && tcc < 693) dot(g, X(tcc), Y(P), 4, null, k.acc);
+    if (tm > 0 && P <= 208.566) dot(g, X(tm), Y(P), 4, k.green);
+    dot(g, X(T), Y(P), 6, k.fg, k.panel);
+    set(".w-pv", fmtBar(P * 10)); set(".w-tv", degC(T)); set(".w-hv", st.dH.toFixed(2) + " kJ/mol");
+    set(".w-ph", phase("water", T, P));
+    set(".w-tb", tb > 0 ? degC(tb, 2) : P < WATER.Pt ? "none below the triple point" : "none above the critical point");
+    const dd = tcc - tb, ddTxt = Math.abs(dd) < 0.005 ? "0.00" : (dd > 0 ? "+" : "−") + Math.abs(dd).toFixed(2);
+    set(".w-tcc", tb > 0 || P < WATER.Pt ? degC(tcc, 2) + (tb > 0 ? " (" + ddTxt + " K)" : "") : "–");
+    const ps = T >= 274.15 && T < WATER.Tc ? W_psat(T) : T < WATER.Tt ? waterSubP(T) : NaN;
+    set(".w-ps", ps > 0 ? fmtKPa(ps) + (T < WATER.Tt ? " over ice" : "") : "–");
+    set(".w-pcc", T >= WATER.Tt && T < WATER.Tc ? fmtKPa(ccP(T, st.dH * 1000)) : "–");
+    set(".w-dh", tb > 0 ? dHvap(tb).toFixed(2) + " kJ/mol" : "–");
+    set(".w-tm", tm > 0 && P <= 208.566 ? degC(tm) : P < WATER.Pt ? "sublimes" : "–");
+    for (const [isOn, b] of bW) b.classList.toggle("on", isOn());
+  }
+
+  function drawCO2(g, w, k) {
+    const sub = [], melt = [], vap = [], geo_ = [];
+    for (let i = 0; i <= 60; i++) { const t = 173.15 + (CO2.Tt - 173.15) * i / 60; sub.push([t, co2SubP(t)]); }
+    for (let i = 0; i <= 60; i++) { const p = CO2.Pt * 10 ** (i / 60 * Math.log10(100 / CO2.Pt)); melt.push([co2MeltT(p), p]); }
+    melt[0] = [CO2.Tt, CO2.Pt];
+    CO2.sat.forEach(r => vap.push([r[0], r[1]]));
+    vap.unshift([CO2.Tt, CO2.Pt]); vap.push([CO2.Tc, CO2.Pc]);
+    for (let z = 0; z <= 3000; z += 25) { const s = geotherm(z); geo_.push([s.T, s.P]); }
+    const { X, Y, m } = diagram(g, w, VIEWS.co2, k, poly => {
+      poly(sub, k.blue, 2.2); poly(melt, k.green, 2.2); poly(vap, k.acc, 2.2);
+      poly(geo_, k.gold, 2, [6, 4]);
+    });
+    // depth ticks along the geotherm
+    g.fillStyle = k.gold; g.font = "11px system-ui";
+    for (const z of [500, 1000, 2000, 3000]) {
+      const s = geotherm(z);
+      g.beginPath(); g.arc(X(s.T), Y(s.P), 2.2, 0, 6.283); g.fill();
+      const lab = (z / 1000) + " km", tw = g.measureText(lab).width;
+      // below right of the tick, or above left where the label would leave the plot
+      if (X(s.T) + 5 + tw > w - m.r - 2) { g.textAlign = "right"; g.fillText(lab, X(s.T) - 4, Y(s.P) - 6); g.textAlign = "left"; }
+      else g.fillText(lab, X(s.T) + 5, Y(s.P) + 12);
     }
-    g.fillStyle = k.mut; g.font = "11px system-ui";
-    g.fillText("1 atm", w - m.r - 34, Y(ATM) - 4);
-    return { g, w, h, m, X, Y };
+    g.font = "12px system-ui";
+    const s = geotherm(st.z);
+    dot(g, X(s.T), Y(s.P), 6, k.fg, k.panel);
+    set(".w-zv", st.z + " m");
+    set(".w-ctp", degC(s.T) + ", " + fmtBar(s.P * 10));
+    set(".w-cph", phase("co2", s.T, s.P));
+    set(".w-rho", s.rho.toPrecision(3) + " kg/m^3");
+    set(".w-rig", s.rhoIG.toPrecision(3) + " kg/m^3");
+    set(".w-zf", s.Z.toFixed(3));
+    set(".w-vol", (s.vol >= 100 ? s.vol.toFixed(0) : s.vol.toPrecision(3)) + " m^3");
+    for (const [z, b] of bC) b.classList.toggle("on", z === st.z);
   }
 
   function draw() {
     root.classList.toggle("w-dark", isD);
-    const k = colors();
-    const P = 10 ** st.lp / 10, T = st.T + 273.15;   // MPa, K
-
-    // ---------- water ----------
-    {
-      const sub = [], melt = [], vap = [], cc = [];
-      for (let i = 0; i <= 80; i++) { const t = 213.15 + (WATER.Tt - 213.15) * i / 80; sub.push([t, waterSubP(t)]); }
-      for (let i = 0; i <= 80; i++) { const p = WATER.Pt * 10 ** (i / 80 * Math.log10(100 / WATER.Pt)); melt.push([waterMeltT(Math.min(p, 100)), p]); }
-      melt[0] = [WATER.Tt, WATER.Pt];
-      WATER.sat.forEach(r => vap.push([r[0], r[1]]));
-      vap.unshift([WATER.Tt, WATER.Pt]); vap.push([WATER.Tc, WATER.Pc]);
-      for (let i = 0; i <= 120; i++) { const t = 213.15 + (673.15 - 213.15) * i / 120; cc.push([t, ccP(t, st.dH * 1000)]); }
-      const D = diagram(cW, "w", WATER, 213.15, 673.15, -5, 3, "water", k, (poly) => {
-        poly(cc, k.acc, 1.3, [5, 4]);
-        poly(sub, k.blue, 2.2); poly(melt, k.green, 2.2); poly(vap, k.acc, 2.2);
-      });
-      const { g, X, Y, m, w, h } = D;
-      g.font = "12px system-ui"; g.fillStyle = k.mut;
-      g.fillText("ice", X(225), Y(5)); g.fillText("liquid", X(330), Y(30)); g.fillText("vapor", X(470), Y(2e-4));
-      g.textAlign = "right"; g.fillText("supercritical", w - m.r - 6, m.t + 14); g.textAlign = "left";
-      // boiling and melting points at P
-      g.strokeStyle = k.mut; g.lineWidth = 1; g.setLineDash([2, 3]);
-      g.beginPath(); g.moveTo(m.l, Y(P)); g.lineTo(w - m.r, Y(P)); g.stroke(); g.setLineDash([]);
-      const tb = tboil(WATER, P), tcc = ccT(P, st.dH * 1000), tm = waterMeltT(P);
-      if (tb > 0) { g.fillStyle = k.acc; g.beginPath(); g.arc(X(tb), Y(P), 4, 0, 6.283); g.fill(); }
-      if (tcc > 213 && tcc < 673) { g.strokeStyle = k.acc; g.lineWidth = 1.5; g.beginPath(); g.arc(X(tcc), Y(P), 4, 0, 6.283); g.stroke(); }
-      if (tm > 0 && P < 100) { g.fillStyle = k.green; g.beginPath(); g.arc(X(tm), Y(P), 4, 0, 6.283); g.fill(); }
-      g.fillStyle = k.fg; g.beginPath(); g.arc(X(T), Y(P), 6, 0, 6.283); g.fill();
-      g.strokeStyle = k.panel; g.lineWidth = 1.5; g.stroke();
-      const set = (q, t) => { root.querySelector(q).textContent = t; };
-      set(".w-pv", fmtBar(P * 10)); set(".w-tv", degC(T)); set(".w-hv", st.dH.toFixed(2) + " kJ/mol");
-      set(".w-ph", phase("water", T, P));
-      set(".w-tb", tb > 0 ? degC(tb, 2) : P < WATER.Pt ? "none below the triple point" : "none above the critical point");
-      const dd = tcc - tb, ddTxt = Math.abs(dd) < 0.005 ? "0.00" : (dd > 0 ? "+" : "−") + Math.abs(dd).toFixed(2);
-      set(".w-tcc", tb > 0 || P < WATER.Pt ? degC(tcc, 2) + (tb > 0 ? " (" + ddTxt + " K)" : "") : "–");
-      const ps = T >= 274.15 && T < WATER.Tc ? W_psat(T) : T < WATER.Tt ? waterSubP(T) : NaN;
-      set(".w-ps", ps > 0 ? fmtKPa(ps) + (T < WATER.Tt ? " over ice" : "") : "–");
-      set(".w-pcc", T >= WATER.Tt && T < WATER.Tc ? fmtKPa(ccP(T, st.dH * 1000)) : "–");
-      set(".w-dh", tb > 0 ? dHvap(tb).toFixed(2) + " kJ/mol" : "–");
-      set(".w-tm", tm > 0 && P <= 208.566 ? degC(tm) : P < WATER.Pt ? "sublimes" : "–");
+    const water = st.tab === "water";
+    for (const t of tabs) {
+      const on = t.dataset.tab === st.tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
     }
-
-    // ---------- CO2 ----------
-    {
-      const sub = [], melt = [], vap = [], geo_ = [];
-      for (let i = 0; i <= 60; i++) { const t = 173.15 + (CO2.Tt - 173.15) * i / 60; sub.push([t, co2SubP(t)]); }
-      for (let i = 0; i <= 60; i++) { const p = CO2.Pt * 10 ** (i / 60 * Math.log10(100 / CO2.Pt)); melt.push([co2MeltT(p), p]); }
-      melt[0] = [CO2.Tt, CO2.Pt];
-      CO2.sat.forEach(r => vap.push([r[0], r[1]]));
-      vap.unshift([CO2.Tt, CO2.Pt]); vap.push([CO2.Tc, CO2.Pc]);
-      for (let z = 0; z <= 3000; z += 25) { const s = geotherm(z); geo_.push([s.T, s.P]); }
-      const D = diagram(cC, "c", CO2, 173.15, 373.15, -1, 3, "CO₂", k, (poly) => {
-        poly(sub, k.blue, 2.2); poly(melt, k.green, 2.2); poly(vap, k.acc, 2.2);
-        poly(geo_, k.gold, 2, [6, 4]);
-      });
-      const { g, X, Y, m, w } = D;
-      g.font = "12px system-ui"; g.fillStyle = k.mut;
-      g.fillText("solid", X(185), Y(30)); g.fillText("liquid", X(245), Y(40)); g.fillText("vapor", X(255), Y(0.05));
-      g.textAlign = "right"; g.fillText("supercritical", w - m.r - 6, m.t + 14); g.textAlign = "left";
-      // depth ticks along the geotherm
-      g.fillStyle = k.gold; g.font = "11px system-ui";
-      for (const z of [500, 1000, 2000, 3000]) {
-        const s = geotherm(z);
-        g.beginPath(); g.arc(X(s.T), Y(s.P), 2.2, 0, 6.283); g.fill();
-        const lab = (z / 1000) + " km", tw = g.measureText(lab).width;
-        if (X(s.T) + 5 + tw > w - m.r - 2) { g.textAlign = "right"; g.fillText(lab, X(s.T) - 5, Y(s.P) + 12); g.textAlign = "left"; }
-        else g.fillText(lab, X(s.T) + 5, Y(s.P) + 12);
-      }
-      const s = geotherm(st.z);
-      g.fillStyle = k.fg; g.beginPath(); g.arc(X(s.T), Y(s.P), 6, 0, 6.283); g.fill();
-      g.strokeStyle = k.panel; g.lineWidth = 1.5; g.stroke();
-      const set = (q, t) => { root.querySelector(q).textContent = t; };
-      set(".w-zv", st.z + " m");
-      set(".w-ctp", degC(s.T) + ", " + fmtBar(s.P * 10));
-      set(".w-cph", phase("co2", s.T, s.P));
-      set(".w-rho", s.rho.toPrecision(3) + " kg/m³");
-      set(".w-rig", s.rhoIG.toPrecision(3) + " kg/m³");
-      set(".w-zf", s.Z.toFixed(3));
-      set(".w-vol", (s.vol >= 100 ? s.vol.toFixed(0) : s.vol.toPrecision(3)) + " m³");
-    }
-    for (const [isOn, b] of bW) b.classList.toggle("on", isOn());
-    for (const [z, b] of bC) b.classList.toggle("on", z === st.z);
+    root.querySelector(".w-pw").hidden = !water;
+    root.querySelector(".w-pc").hidden = water;
+    cv.setAttribute("aria-label", water ? "phase diagram of water" : "phase diagram of carbon dioxide with a storage geotherm");
+    const dpr = window.devicePixelRatio || 1, w = cv.clientWidth || 300;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(H * dpr);
+    const g = cv.getContext("2d");
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, H);
+    g.font = "12px system-ui";
+    (water ? drawWater : drawCO2)(g, w, colors());
   }
 
   inP.addEventListener("input", () => { st.lp = +inP.value; draw(); });
@@ -376,35 +449,34 @@ function render({ model, el }) {
   inH.addEventListener("input", () => { st.dH = +inH.value; draw(); });
   inZ.addEventListener("input", () => { st.z = +inZ.value; draw(); });
 
-  const drag = (cv, on) => {
-    let down = false;
-    cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); on(e); });
-    cv.addEventListener("pointermove", e => { if (down) on(e); });
-    cv.addEventListener("pointerup", () => { down = false; });
-  };
-  drag(cW, e => {
-    const G = geo.w, r = cW.getBoundingClientRect();
-    const fx = (e.clientX - r.left - G.m.l) / (G.w - G.m.l - G.m.r), fy = (e.clientY - r.top - G.m.t) / (G.h - G.m.t - G.m.b);
-    st.T = Math.round(Math.min(400, Math.max(-60, G.Tlo + fx * (G.Thi - G.Tlo) - 273.15)) * 2) / 2;
-    st.lp = Math.round(Math.min(3, Math.max(-4, G.lPhi - fy * (G.lPhi - G.lPlo))) * 100) / 100;
-    sync(); draw();
-  });
-  drag(cC, e => {
-    const G = geo.c, r = cC.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-    let best = st.z, bd = Infinity;
-    for (let z = 0; z <= 3000; z += 10) {
-      const s = geotherm(z), d = (G.X(s.T) - px) ** 2 + (G.Y(s.P) - py) ** 2;
-      if (d < bd) { bd = d; best = z; }
+  // water: the point goes where the pointer is; CO2: the nearest depth on the geotherm
+  function point(e) {
+    const G = geo, r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (st.tab === "water") {
+      const fx = (px - G.m.l) / (G.w - G.m.l - G.m.r), fy = (py - G.m.t) / (H - G.m.t - G.m.b);
+      st.T = Math.round(Math.min(400, Math.max(-60, G.Tlo + fx * (G.Thi - G.Tlo) - 273.15)) * 2) / 2;
+      st.lp = Math.round(Math.min(3.3, Math.max(-4, G.lPhi - fy * (G.lPhi - G.lPlo))) * 100) / 100;
+    } else {
+      let best = st.z, bd = Infinity;
+      for (let z = 0; z <= 3000; z += 10) {
+        const s = geotherm(z), d = (G.X(s.T) - px) ** 2 + (G.Y(s.P) - py) ** 2;
+        if (d < bd) { bd = d; best = z; }
+      }
+      st.z = best;
     }
-    st.z = best; sync(); draw();
-  });
+    sync(); draw();
+  }
+  let down = false;
+  cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); point(e); });
+  cv.addEventListener("pointermove", e => { if (down) point(e); });
+  cv.addEventListener("pointerup", () => { down = false; });
 
   const ro = new ResizeObserver(() => draw());
-  ro.observe(cW);
+  ro.observe(cv);
   draw();
   const cleanup = () => { obs.disconnect(); ro.disconnect(); };
   el._wpCleanup = cleanup;
   return cleanup;
 }
 
-export default { render, psat, tboil, ccP, ccT, dHvap, waterMeltP, waterSubP, waterMeltT, co2MeltP, co2SubP, co2MeltT, phase, geotherm, WATER, CO2 };
+export default { render, psat, tboil, ccP, ccT, dHvap, waterMeltP, waterSubP, waterMeltT, co2MeltP, co2SubP, co2MeltT, phase, geotherm, fmtBar, WATER, CO2, VIEWS };

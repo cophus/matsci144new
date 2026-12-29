@@ -11,7 +11,7 @@ A **heat engine** is a device that runs in a cycle. In each cycle it absorbs hea
 :alt: a heat engine between a hot and a cold reservoir, with heat in, heat out, and work out
 :width: 50%
 
-**Energy flows in a heat engine.** Heat $Q_H$ (red) flows from the hot reservoir into the engine, heat $Q_C$ (blue) flows from the engine into the cold reservoir, and the difference leaves as work $W$ (gold).
+**Energy flows in a heat engine.** The engine takes heat $Q_H$ from the hot reservoir, rejects heat $Q_C$ to the cold reservoir, and delivers the difference as work $W = Q_H - Q_C$. The heat from the hot reservoir is red, the heat to the cold reservoir is blue, and work is gold.
 :::
 
 A steam power plant is a heat engine of this kind ([](#fig-steam-power-plant)). Its boiler takes in $Q_H$ from burning fuel or from a hot fluid, its turbine drives a generator that delivers $W$, its condenser rejects $Q_C$ to cooling water, and a feed pump returns the condensed water to the boiler to begin the cycle again.
@@ -21,7 +21,7 @@ A steam power plant is a heat engine of this kind ([](#fig-steam-power-plant)). 
 :alt: a steam power plant with boiler, turbine and generator, condenser, feed pump, and cooling tower
 :width: 100%
 
-**A steam power plant as a heat engine.** The boiler takes in heat $Q_H$ (red), steam (gold) drives the turbine and generator to deliver work $W$ (gold), and the condenser rejects $Q_C$ (blue) through cooling water (blue) to the cooling tower.
+**A steam power plant as a heat engine.** The boiler takes in heat $Q_H$ from burning fuel, and the steam drives the turbine and generator to deliver work $W$. The condenser rejects heat $Q_C$ to cooling water from the cooling tower, and a pump returns the condensed water to the boiler with a small work input $W_{\mathrm{pump}}$. The heat into the boiler is red, steam and work are gold, and the heat rejected and the cooling water are blue.
 :::
 
 In this module $Q_H$ and $Q_C$ denote the **magnitudes** of the heat absorbed from the hot reservoir and the heat rejected to the cold reservoir in one cycle. Both are positive numbers. The net heat added to the working substance is $Q_H - Q_C$. The work $W$ is the net work done by the engine per cycle, with the sign convention of the [conventions page](../../conventions.md#heat-and-work). Internal energy is a state function, and the working substance returns to its initial state, which means $\Delta U = 0$ over a cycle. The first law, $\Delta U = Q - W$, then gives
@@ -44,7 +44,7 @@ The Carnot cycle is built from two kinds of reversible step: isothermal steps, a
 
 ### Isothermal steps
 
-The internal energy of an ideal gas depends only on its temperature, as shown on the [CO2 problem page](../entropy/co2-problem.md#temperature). At constant temperature $\Delta U = 0$, and the first law gives $Q = W$. The work of a quasistatic isothermal change from volume $V_1$ to $V_2$ was found on the [first law page](../entropy/first-law.md#isothermal-compression-of-co2),
+The internal energy of an ideal gas depends only on its temperature, as shown on the [{chem}`CO2` problem page](../entropy/co2-problem.md#temperature). At constant temperature $\Delta U = 0$, and the first law gives $Q = W$. The work of a quasistatic isothermal change from volume $V_1$ to $V_2$ was found on the [first law page](../entropy/first-law.md#isothermal-compression-of-co2),
 
 $$
 Q = W = nRT \ln\!\left(\frac{V_2}{V_1}\right),
@@ -72,7 +72,7 @@ P V^{\gamma} &= \text{constant},
 \end{aligned}
 $$ (eq-adiabat)
 
-where the second form follows from substituting $T = PV/nR$ into the first. For a monatomic gas $\gamma = \frac{5}{2}R / \frac{3}{2}R = \frac{5}{3}$, and for a diatomic gas such as N2 or air $\gamma = \frac{7}{2}R/\frac{5}{2}R = 1.4$. The work done by the gas equals its loss of internal energy,
+where the second form follows from substituting $T = PV/nR$ into the first. For a monatomic gas $\gamma = \frac{5}{2}R / \frac{3}{2}R = \frac{5}{3}$, and for a diatomic gas such as {chem}`N2` or air $\gamma = \frac{7}{2}R/\frac{5}{2}R = 1.4$. The work done by the gas equals its loss of internal energy,
 
 $$
 W = -\Delta U = n\bar{C}_V (T_1 - T_2).
@@ -94,7 +94,7 @@ Sadi Carnot described this cycle in 1824 [@carnot1824]. Its four reversible step
 :alt: the four steps of the Carnot cycle on a piston and cylinder, on the hot reservoir, an insulating stand, the cold reservoir, and the insulating stand again
 :width: 100%
 
-**The four steps of the Carnot cycle.** Isothermal expansion on the hot reservoir (red), adiabatic expansion on an insulating stand (tan), isothermal compression on the cold reservoir (blue), and adiabatic compression; heat arrows are red and blue and work arrows gold.
+**The four steps of the Carnot cycle.** From state 1 to 2, the gas expands at $T_H$ on the hot reservoir and takes in heat $Q_H$. From 2 to 3, it expands adiabatically on an insulating stand and cools to $T_C$. From 3 to 4, it is compressed at $T_C$ on the cold reservoir and rejects heat $Q_C$, and from 4 to 1 it is compressed adiabatically back to $T_H$. The hot reservoir is red, the cold reservoir is blue, the insulating stand is tan, and work is gold.
 :::
 
 Every heat exchange happens at a temperature equal to that of the reservoir, which is what makes the cycle reversible. From Eq. [](#eq-isothermal-work), the heat absorbed in step 1 to 2 and the magnitude of the heat rejected in step 3 to 4 are
@@ -163,7 +163,7 @@ The efficiency is $1152.6/2881.6 = 0.400$, equal to $1 - 300/500$. The internal 
 :alt: Carnot cycle on pressure-volume and temperature-entropy diagrams
 :width: 100%
 
-**The Carnot cycle of the worked example.** (a) P-V diagram with the isotherm at $T_H$ (red), the isotherm at $T_C$ (blue), and the two adiabats (gold); the shaded area is the net work. (b) T-S diagram of the same cycle, a rectangle whose gray area is the net work $W$ and whose blue area is the heat rejected $Q_C$.
+**The Carnot cycle of the worked example.** Panel (a) shows the cycle on a P-V diagram, where the shaded area enclosed by the cycle is the net work. The isotherm at $T_H$ is red, the isotherm at $T_C$ is blue, and the two adiabats are gold. Panel (b) shows the same cycle on a T-S diagram, where it is a rectangle. The gray area is the net work $W$, and the blue area below it is the heat rejected $Q_C$.
 :::
 
 On a temperature-entropy (T-S) diagram, the heat of each reversible step is the area under its curve, because $\delta Q_{\mathrm{rev}} = T\,\dd S$ from Eq. [](#eq-clausius-entropy). The fundamental relation $\dd U = T\,\dd S - P\,\dd V$ from the [Gibbs free energy page](../fuel-cells/gibbs-energy.md#the-fundamental-relation), integrated around a cycle, gives $\oint T\,\dd S = \oint P\,\dd V$, because $\oint \dd U = 0$ for any state function. The area enclosed on the T-S diagram therefore also equals the net work.

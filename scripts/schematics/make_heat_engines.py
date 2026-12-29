@@ -18,6 +18,12 @@ STEAM = GOLD
 CONDENSATE = BLUE
 COOLING = lighten(BLUE, 0.25)
 REINJECT = mix(ACCENT, BLUE, 0.45)
+# flat fills for the ground layers
+RES_ROCK = mix(ROCK, ACCENT, 0.32)          # hydrothermal reservoir
+DEEP_HOT = mix(HOT_ROCK, ROCK, 0.2)         # hot rock below it
+MAGMA = mix(HOT_ROCK, "#f08a3c", 0.5)
+FIREBOX = "#efa06a"                          # hot gas inside a furnace
+RED_TEXT = "#d4473f"                         # red for labels, readable on both themes
 
 
 def wavy(x0, x1, y, amp, seed, n=9):
@@ -29,9 +35,9 @@ def wavy(x0, x1, y, amp, seed, n=9):
 
 def wellhead(dr, x, ground, fluid):
     """Casing stub, two valve bodies, and a handwheel."""
-    dr.rect(x - 12, ground - 56, 24, 56, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(x - 12, ground - 56, 24, 56, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     for y in (ground - 46, ground - 22):
-        dr.rect(x - 17, y, 34, 12, fill=dr.cyl_v(darken(STEEL, 0.1)), stroke=darken(STEEL, 0.5), sw=1, rx=2)
+        dr.rect(x - 17, y, 34, 12, fill=darken(STEEL, 0.1), stroke=darken(STEEL, 0.5), sw=1, rx=2)
     dr.line(x + 17, ground - 40, x + 30, ground - 40, stroke=darken(STEEL, 0.3), sw=2.4)
     dr.circle(x + 33, ground - 40, 7, fill="none", stroke=darken(STEEL, 0.2), sw=2.4)
     dr.rect(x - 22, ground - 4, 44, 6, fill=CONCRETE, stroke=darken(CONCRETE, 0.4), sw=0.8)
@@ -42,7 +48,7 @@ def vessel_v(dr, x, y, w, h, color=STEEL):
     r = w / 2
     d = (f"M{x},{y + r * 0.55}A{r},{r * 0.55} 0 0 1 {x + w},{y + r * 0.55}"
          f"V{y + h - r * 0.55}A{r},{r * 0.55} 0 0 1 {x},{y + h - r * 0.55}Z")
-    dr.path(d, fill=dr.cyl_v(color), stroke=darken(color, 0.45), sw=1.1)
+    dr.path(d, fill=color, stroke=darken(color, 0.45), sw=1.1)
 
 
 def geothermal_flash_plant():
@@ -65,13 +71,11 @@ def geothermal_flash_plant():
              + rev[rev.index("C"):] + "Z")
         dr.path(d, fill=fill, stroke=stroke, sw=1.0)
 
-    band(top_line, b_soil, dr.linear([(0, lighten(SOIL, 0.08)), (1, darken(SOIL, 0.08))], 0, 0, 0, 1))
-    band(b_soil, b_cap_top, dr.linear([(0, ROCK), (1, darken(ROCK, 0.12))], 0, 0, 0, 1))
-    band(b_cap_top, b_cap_bot, dr.linear([(0, CAPROCK), (1, darken(CAPROCK, 0.15))], 0, 0, 0, 1),
-         stroke=darken(CAPROCK, 0.4))
-    res_fill = dr.linear([(0, mix(ROCK, ACCENT, 0.22)), (1, mix(ROCK, ACCENT, 0.42))], 0, 0, 0, 1)
-    band(b_cap_bot, b_hot, res_fill)
-    band(b_hot, bottom, dr.linear([(0, mix(ROCK, HOT_ROCK, 0.6)), (1, mix(HOT_ROCK, "#e07a2a", 0.5))], 0, 0, 0, 1))
+    band(top_line, b_soil, SOIL)
+    band(b_soil, b_cap_top, ROCK)
+    band(b_cap_top, b_cap_bot, CAPROCK, stroke=darken(CAPROCK, 0.4))
+    band(b_cap_bot, b_hot, RES_ROCK)
+    band(b_hot, bottom, DEEP_HOT)
 
     # strata lines in the overburden and cap rock
     for k, y in enumerate((395, 430)):
@@ -87,10 +91,7 @@ def geothermal_flash_plant():
             x += rng.uniform(-22, 22)
             y += rng.uniform(4, 14)
             pts.append((x, min(y, 682)))
-        dr.polyline(pts, stroke=darken(mix(ROCK, ACCENT, 0.3), 0.35), sw=1.1, opacity=0.8)
-    for _ in range(140):
-        x, y = rng.uniform(10, W - 10), rng.uniform(545, 680)
-        dr.circle(x, y, rng.uniform(1.4, 2.6), fill=lighten(mix(ROCK, ACCENT, 0.3), 0.35), opacity=0.7)
+        dr.polyline(pts, stroke=darken(RES_ROCK, 0.35), sw=1.2)
 
     # heat rising from the hot rock
     for x in np.linspace(90, W - 90, 9):
@@ -149,9 +150,6 @@ def geothermal_flash_plant():
     dr.chevrons(brine_pts[1:], lighten(BRINE, 0.6), every=90, size=4)
     dr.text("separated brine", 560, G + 44, size=16, color="#ffffff")
 
-    # grass line
-    dr.line(0, G, W, G, stroke=mix(GREEN, SOIL, 0.35), sw=4, cap="butt")
-
     # ------------------------------------------------------------- surface
     wellhead(dr, PW, G, BRINE)
     wellhead(dr, IW, G, REINJECT)
@@ -181,20 +179,20 @@ def geothermal_flash_plant():
 
     # turbine on a deck, generator beside it
     deck_y = 230
-    dr.rect(tx0 - 8, deck_y, 250, 14, fill=dr.cyl_h(CONCRETE), stroke=darken(CONCRETE, 0.4), sw=1)
+    dr.rect(tx0 - 8, deck_y, 250, 14, fill=CONCRETE, stroke=darken(CONCRETE, 0.4), sw=1)
     for x in (tx0, tx0 + 110, tx0 + 222):
-        dr.rect(x, deck_y + 14, 12, G - deck_y - 14, fill=dr.cyl_v(CONCRETE), stroke=darken(CONCRETE, 0.4), sw=0.8)
+        dr.rect(x, deck_y + 14, 12, G - deck_y - 14, fill=CONCRETE, stroke=darken(CONCRETE, 0.4), sw=0.8)
     turb = [(tx0, ty - 24), (tx1, ty - 50), (tx1, ty + 50), (tx0, ty + 24)]
-    dr.polygon(turb, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1.2)
+    dr.polygon(turb, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1.2)
     for k, x in enumerate(np.linspace(tx0 + 12, tx1 - 10, 7)):
         hh = 18 + (x - tx0) / (tx1 - tx0) * 26
         dr.line(x, ty - hh, x, ty + hh, stroke=lighten(STEEL, 0.5), sw=3, cap="butt", opacity=0.85)
     dr.rect(tx0 + 4, ty - 3, tx1 - tx0 - 8, 6, fill=darken(STEEL, 0.35))
     # shaft and generator
     GEN = mix(GREEN, GRAY, 0.25)
-    dr.rect(tx1, ty - 5, 34, 10, fill=dr.cyl_h(darken(STEEL, 0.1)), stroke=darken(STEEL, 0.5), sw=0.8)
+    dr.rect(tx1, ty - 5, 34, 10, fill=darken(STEEL, 0.1), stroke=darken(STEEL, 0.5), sw=0.8)
     gx0, gx1 = tx1 + 34, tx1 + 126
-    dr.rect(gx0, ty - 44, gx1 - gx0, 88, rx=10, fill=dr.cyl_h(GEN), stroke=darken(GEN, 0.45), sw=1.2)
+    dr.rect(gx0, ty - 44, gx1 - gx0, 88, rx=10, fill=GEN, stroke=darken(GEN, 0.45), sw=1.2)
     for x in np.arange(gx0 + 12, gx1 - 6, 10):
         dr.line(x, ty - 40, x, ty + 40, stroke=darken(GEN, 0.25), sw=1.2, opacity=0.7)
     # electrical output
@@ -206,7 +204,7 @@ def geothermal_flash_plant():
     dr.pipe([(tx1 - 30, ty + 40), (tx1 - 30, cy0 + 4)], STEAM, width=16)
     for x in (cx0 + 14, cx1 - 18):
         dr.rect(x, cy1 - 2, 5, G - cy1 + 2, fill=darken(STEEL, 0.25))
-    dr.rect(cx0, cy0, cx1 - cx0, cy1 - cy0, rx=22, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1.1)
+    dr.rect(cx0, cy0, cx1 - cx0, cy1 - cy0, rx=22, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1.1)
 
     # cooling tower (mechanical draft) and its water loop
     kx0, kx1, ky0 = 652, 787, 196
@@ -215,17 +213,13 @@ def geothermal_flash_plant():
     dr.pipe([(kx0 + 2, 312), (cx1 - 2, 312)], COOLING, width=10)
     dr.chevrons(warm, lighten(COOLING, 0.6), every=55, size=4, offset=0.6)
     dr.chevrons([(kx0 + 2, 312), (cx1 - 2, 312)], lighten(COOLING, 0.6), every=55, size=4, offset=0.5)
-    # plume
-    for (px, py, rx, ry) in ((690, 128, 34, 18), (727, 108, 40, 22), (767, 128, 36, 19), (715, 82, 30, 16), (760, 92, 28, 15)):
-        dr.ellipse(px, py, rx, ry, fill="#d8dadc", opacity=0.45)
     # body with louvers
-    dr.rect(kx0, ky0, kx1 - kx0, G - ky0, fill=dr.cyl_h(CONCRETE), stroke=darken(CONCRETE, 0.45), sw=1.2)
+    dr.rect(kx0, ky0, kx1 - kx0, G - ky0, fill=CONCRETE, stroke=darken(CONCRETE, 0.45), sw=1.2)
     for y in np.arange(ky0 + 64, G - 8, 9):
         dr.line(kx0 + 10, y, kx1 - 10, y + 4, stroke=darken(CONCRETE, 0.35), sw=2, cap="butt")
     dr.rect(kx0 + 6, ky0 + 10, kx1 - kx0 - 12, 40, fill=darken(CONCRETE, 0.12), stroke=darken(CONCRETE, 0.4), sw=0.8)
     for fx in (kx0 + 40, kx1 - 40):
-        dr.rect(fx - 26, ky0 - 22, 52, 24, fill=dr.cyl_v(CONCRETE), stroke=darken(CONCRETE, 0.45), sw=1)
-        dr.ellipse(fx, ky0 - 22, 26, 6, fill=darken(CONCRETE, 0.3), stroke=darken(CONCRETE, 0.45), sw=1)
+        dr.rect(fx - 26, ky0 - 22, 52, 24, fill=CONCRETE, stroke=darken(CONCRETE, 0.4), sw=1.2)
 
     # excess condensate from the basin, through the pump, to the injection well
     PX, PY = 838, G - 18
@@ -233,8 +227,8 @@ def geothermal_flash_plant():
     dr.pipe(cond, CONDENSATE, width=10)
     cond2 = [(PX + 14, PY), (880, PY), (880, G - 66), (IW, G - 66), (IW, G - 56)]
     dr.pipe(cond2, CONDENSATE, width=10)
-    dr.circle(PX, PY, 15, fill=dr.sphere(STEEL), stroke=darken(STEEL, 0.5), sw=1.1)
-    dr.rect(PX - 9, PY - 30, 18, 14, fill=dr.cyl_v(GRAY), stroke=darken(GRAY, 0.4), sw=0.8, rx=2)
+    dr.circle(PX, PY, 15, fill=STEEL, stroke=darken(STEEL, 0.5), sw=1.1)
+    dr.rect(PX - 9, PY - 30, 18, 14, fill=GRAY, stroke=darken(GRAY, 0.4), sw=0.8, rx=2)
 
     # ------------------------------------------------------------- labels
     dr.text("production\nwell", PW, 222)
@@ -269,21 +263,13 @@ def reservoir(dr, x, y, w, h, color, label, sub=None, size=19):
         dr.text(label, x + w / 2, y + h / 2, color="#ffffff", size=size)
 
 
-def engine_icon(dr, cx, cy, s=1.0):
-    """A small engine: cylinder block, connecting rod, and flywheel."""
-    bw, bh = 70 * s, 96 * s
-    dr.rect(cx - bw / 2 - 30 * s, cy - bh / 2, bw, bh, rx=8 * s, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1.2)
-    for k in range(4):
-        y = cy - bh / 2 + 14 * s + k * 9 * s
-        dr.line(cx - bw / 2 - 26 * s, y, cx + bw / 2 - 34 * s, y, stroke=darken(STEEL, 0.3), sw=2 * s)
-    fx, fy, R = cx + 38 * s, cy + 10 * s, 34 * s
-    dr.line(cx - 30 * s, cy + 12 * s, fx + 16 * s, fy - 14 * s, stroke=darken(STEEL, 0.4), sw=6 * s)
-    dr.circle(fx, fy, R, fill=dr.sphere(darken(STEEL, 0.1)), stroke=darken(STEEL, 0.5), sw=1.4)
-    dr.circle(fx, fy, R * 0.72, fill=darken(STEEL, 0.25), stroke=darken(STEEL, 0.5), sw=1)
-    for a in np.linspace(0, 2 * np.pi, 6, endpoint=False):
-        dr.line(fx, fy, fx + R * 0.72 * np.cos(a + 0.3), fy + R * 0.72 * np.sin(a + 0.3), stroke=darken(STEEL, 0.05), sw=4 * s)
-    dr.circle(fx, fy, 6 * s, fill=dr.sphere(STEEL), stroke=darken(STEEL, 0.5), sw=0.8)
-    return fx, fy, R
+def engine_icon(dr, cx, cy, s=1.0, label="engine"):
+    """The engine as a plain labeled circle centered at (cx, cy)."""
+    R = 56 * s
+    dr.circle(cx, cy, R, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1.4)
+    if label:
+        dr.text(label, cx, cy, color="#ffffff", size=18)
+    return cx, cy, R
 
 
 def turbine(dr, tx0, tx1, ty, h0=48, h1=100):
@@ -296,21 +282,18 @@ def turbine(dr, tx0, tx1, ty, h0=48, h1=100):
 
 def generator(dr, gx0, ty, w=92, h=88):
     GEN = mix(GREEN, GRAY, 0.25)
-    dr.rect(gx0, ty - h / 2, w, h, rx=10, fill=dr.cyl_h(GEN), stroke=darken(GEN, 0.45), sw=1.2)
+    dr.rect(gx0, ty - h / 2, w, h, rx=10, fill=GEN, stroke=darken(GEN, 0.45), sw=1.2)
     for x in np.arange(gx0 + 12, gx0 + w - 6, 10):
         dr.line(x, ty - h / 2 + 4, x, ty + h / 2 - 4, stroke=darken(GEN, 0.25), sw=1.2, opacity=0.7)
 
 
 def cooling_tower(dr, kx0, kx1, ky0, G):
-    for (px, py, rx, ry) in ((kx0 + 30, ky0 - 60, 34, 18), (kx0 + 70, ky0 - 80, 40, 22), (kx0 + 110, ky0 - 62, 36, 19)):
-        dr.ellipse(px, py, rx, ry, fill="#d8dadc", opacity=0.45)
-    dr.rect(kx0, ky0, kx1 - kx0, G - ky0, fill=dr.cyl_h(CONCRETE), stroke=darken(CONCRETE, 0.45), sw=1.2)
+    dr.rect(kx0, ky0, kx1 - kx0, G - ky0, fill=CONCRETE, stroke=darken(CONCRETE, 0.45), sw=1.2)
     for y in np.arange(ky0 + 64, G - 8, 9):
         dr.line(kx0 + 10, y, kx1 - 10, y + 4, stroke=darken(CONCRETE, 0.35), sw=2, cap="butt")
     dr.rect(kx0 + 6, ky0 + 10, kx1 - kx0 - 12, 40, fill=darken(CONCRETE, 0.12), stroke=darken(CONCRETE, 0.4), sw=0.8)
     for fx in (kx0 + (kx1 - kx0) * 0.3, kx1 - (kx1 - kx0) * 0.3):
-        dr.rect(fx - 22, ky0 - 20, 44, 22, fill=dr.cyl_v(CONCRETE), stroke=darken(CONCRETE, 0.45), sw=1)
-        dr.ellipse(fx, ky0 - 20, 22, 5, fill=darken(CONCRETE, 0.3), stroke=darken(CONCRETE, 0.45), sw=1)
+        dr.rect(fx - 22, ky0 - 20, 44, 22, fill=CONCRETE, stroke=darken(CONCRETE, 0.4), sw=1.2)
 
 
 def flow(dr, pts, color, width=11, every=60, offset=0.5):
@@ -324,14 +307,13 @@ def heat_engine():
     dr = Drawing(W, H, font_size=20)
     reservoir(dr, 120, 30, 340, 90, HOTRES, "hot reservoir", "at $T_H$")
     reservoir(dr, 120, 470, 340, 90, COLDRES, "cold reservoir", "at $T_C$")
-    fx, fy, R = engine_icon(dr, 290, 300, 1.15)
+    fx, fy, R = engine_icon(dr, 250, 300, 1.15)
     dr.block_arrow((250, 128), (250, 236), ACCENT, shaft=26, head=52, head_len=30)
     dr.text("$Q_H$", 218, 180, color=ACCENT, size=24, anchor="end")
     dr.block_arrow((250, 368), (250, 462), QC, shaft=18, head=40, head_len=26)
     dr.text("$Q_C$", 218, 416, color=QC, size=24, anchor="end")
     dr.block_arrow((fx + R + 6, fy), (fx + R + 120, fy), GOLD, shaft=16, head=38, head_len=24)
     dr.text("$W = Q_H - Q_C$", fx + R + 30, fy - 40, color=GOLD, size=22, anchor="start")
-    dr.text("engine", 200, 300, anchor="end", size=19)
     dr.save("heat-engine.svg")
 
 
@@ -343,7 +325,7 @@ def steam_power_plant():
     dr.rect(0, G, W, 10, fill=CONCRETE, opacity=0.6)
     # boiler: furnace with water tubes and a drum
     bx0, bx1, by0 = 130, 310, 190
-    dr.rect(bx0, by0, bx1 - bx0, G - by0, fill=dr.linear([(0, "#f7b25a"), (0.6, "#e9763a"), (1, "#c8502f")], 0, 0, 0, 1))
+    dr.rect(bx0, by0, bx1 - bx0, G - by0, fill=FIREBOX)
     for x in np.linspace(bx0 + 14, bx1 - 14, 9):
         dr.line(x, by0 - 30, x, G - 60, stroke=lighten(STEEL, 0.2), sw=5, cap="butt")
     for k, x in enumerate(np.linspace(bx0 + 40, bx1 - 40, 3)):
@@ -356,7 +338,7 @@ def steam_power_plant():
     tx0, tx1, ty = 430, 550, 200
     flow(dr, [((bx0 + bx1) / 2, by0 - 72), ((bx0 + bx1) / 2, 70), (370, 70), (370, ty), (tx0 + 2, ty)], STEAM, width=14)
     turbine(dr, tx0, tx1, ty)
-    dr.rect(tx1, ty - 5, 36, 10, fill=dr.cyl_h(darken(STEEL, 0.1)), stroke=darken(STEEL, 0.5), sw=0.8)
+    dr.rect(tx1, ty - 5, 36, 10, fill=darken(STEEL, 0.1), stroke=darken(STEEL, 0.5), sw=0.8)
     generator(dr, tx1 + 36, ty)
     gx = tx1 + 36 + 46
     dr.block_arrow((gx, ty - 48), (gx, 70), GOLD, shaft=16, head=34, head_len=22)
@@ -377,8 +359,8 @@ def steam_power_plant():
     # energy arrows
     dr.block_arrow((bx0 - 92, 420), (bx0 - 24, 420), ACCENT, shaft=16, head=34, head_len=20)
     dr.text("$Q_H$", bx0 - 60, 386, color=ACCENT, size=24)
-    dr.block_arrow((880, ky0 - 90), (880, ky0 - 170), QC, shaft=16, head=34, head_len=20)
-    dr.text("$Q_C$", 906, ky0 - 140, color=QC, size=24, anchor="start")
+    dr.block_arrow((880, ky0 - 30), (880, ky0 - 110), QC, shaft=16, head=34, head_len=20)
+    dr.text("$Q_C$", 906, ky0 - 80, color=QC, size=24, anchor="start")
     dr.block_arrow((PX, PY + 72), (PX, PY + 20), GOLD, shaft=10, head=24, head_len=14)
     dr.text("$W_{\\mathrm{pump}}$", PX + 22, PY + 56, color=GOLD, size=19, anchor="start")
     # labels
@@ -412,10 +394,10 @@ def carnot_steps():
         for p in dr.scatter_points(cx - bore / 2 + 2, g + 2, cx + bore / 2 - 2, base - 2, n, 9, seed=k + 3):
             dr.molecule(*p, 5.5, BLUE)
         for x in (cx - bore / 2 - 10, cx + bore / 2):
-            dr.rect(x, top, 10, base - top, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=1)
-        dr.rect(cx - bore / 2 + 1, g - 16, bore - 2, 16, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.4), sw=1, rx=2)
+            dr.rect(x, top, 10, base - top, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1)
+        dr.rect(cx - bore / 2 + 1, g - 16, bore - 2, 16, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1, rx=2)
         dr.rect(cx - bore / 2 + 1, base - h0 - 16, bore - 2, 16, stroke=GRAY, sw=1.3, stroke_dasharray="5 4")
-        dr.rect(cx - 5, g - 50, 10, 34, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=0.8)
+        dr.rect(cx - 5, g - 50, 10, 34, fill=STEEL, stroke=darken(STEEL, 0.4), sw=0.8)
         # what the cylinder stands on
         sy0, sy1 = base, base + 40
         if stands[k] == "hot":
@@ -456,7 +438,7 @@ def kelvin_clausius():
     dr = Drawing(W, H, font_size=18)
     # (a) Kelvin-Planck
     reservoir(dr, 70, 70, 280, 80, HOTRES, "reservoir at $T$")
-    fx, fy, R = engine_icon(dr, 200, 290, 1.0)
+    fx, fy, R = engine_icon(dr, 170, 290, 1.0)
     dr.block_arrow((170, 158), (170, 236), ACCENT, shaft=20, head=44, head_len=24)
     dr.text("$Q$", 144, 196, color=ACCENT, size=22, anchor="end")
     dr.block_arrow((fx + R + 4, fy), (fx + R + 96, fy), GOLD, shaft=20, head=44, head_len=24)
@@ -472,7 +454,7 @@ def kelvin_clausius():
     dr.text("$Q$", 644, 300, color=QC, size=22, anchor="end")
     dr.block_arrow((670, 202), (670, 148), ACCENT, shaft=18, head=40, head_len=20)
     dr.text("$Q$", 644, 172, color=ACCENT, size=22, anchor="end")
-    dr.circle(670, 236, 42, fill=dr.sphere(STEEL), stroke=darken(STEEL, 0.5), sw=1.2)
+    dr.circle(670, 236, 42, fill=STEEL, stroke=darken(STEEL, 0.5), sw=1.2)
     dr.text("device", 614, 236, size=17, anchor="end")
     dr.text("no work in", 730, 236, size=17, color=GRAY, anchor="start")
     big_x(dr, 680, 236, 120)
@@ -486,10 +468,9 @@ WATER_L = mix(BLUE, "#6f9fd8", 0.5)
 
 
 def small_burner(dr, cx, y, seed=0):
-    dr.rect(cx - 26, y + 34, 52, 10, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=0.8, rx=2)
-    dr.rect(cx - 8, y + 14, 16, 22, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
-    for k, dx in enumerate((-24, 0, 24)):
-        dr.flame(cx + dx, y + 16, 22, 40 if dx == 0 else 30, seed=seed + k)
+    dr.rect(cx - 26, y + 34, 52, 10, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8, rx=2)
+    dr.rect(cx - 8, y + 14, 16, 22, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
+    dr.flame(cx, y + 16, 30, 40, seed=seed)
 
 
 def boiling_cylinder():
@@ -501,22 +482,23 @@ def boiling_cylinder():
     temps = ("$T < T_{\\mathrm{sat}}$", "$T = T_{\\mathrm{sat}}$ while it boils", "$T > T_{\\mathrm{sat}}$")
     for k, (cx, (pb, lvl)) in enumerate(zip((150, 450, 750), states)):
         if k == 0:
-            dr.rect(cx - bore / 2, pb, bore, base - pb, fill=dr.linear([(0, lighten(WATER_L, 0.1)), (1, darken(WATER_L, 0.15))], 0, 0, 0, 1))
+            dr.rect(cx - bore / 2, pb, bore, base - pb, fill=WATER_L)
         else:
             dr.rect(cx - bore / 2, pb, bore, base - pb, fill=GOLD, opacity=0.10)
             ly = lvl if lvl else base
             if lvl:
-                dr.rect(cx - bore / 2, lvl, bore, base - lvl, fill=dr.linear([(0, lighten(WATER_L, 0.1)), (1, darken(WATER_L, 0.15))], 0, 0, 0, 1))
+                dr.rect(cx - bore / 2, lvl, bore, base - lvl, fill=WATER_L)
                 g = np.random.default_rng(k)
                 for _ in range(12):
-                    dr.circle(g.uniform(cx - 55, cx + 55), g.uniform(lvl + 8, base - 6), g.uniform(2.5, 5), fill="#ffffff", opacity=0.55)
+                    dr.circle(g.uniform(cx - 55, cx + 55), g.uniform(lvl + 8, base - 6), g.uniform(2.5, 5),
+                              fill=lighten(WATER_L, 0.7), stroke=darken(WATER_L, 0.2), sw=0.8)
             rng = np.random.default_rng(k + 4)
             for p in dr.scatter_points(cx - bore / 2 + 4, pb + 4, cx + bore / 2 - 4, ly - 6, 7 if lvl else 9, 13, seed=k + 7):
                 dr.water(*p, 6, color=WATER_L, angle=rng.uniform(0, 6))
         for x in (cx - bore / 2 - 11, cx + bore / 2):
-            dr.rect(x, top, 11, base - top, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.4), sw=1)
-        dr.rect(cx - bore / 2 - 11, base, bore + 22, 10, fill=dr.cyl_h("#b07850"), stroke=darken("#b07850", 0.4), sw=1)
-        dr.rect(cx - bore / 2 + 1, pb - 18, bore - 2, 18, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.4), sw=1, rx=2)
+            dr.rect(x, top, 11, base - top, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1)
+        dr.rect(cx - bore / 2 - 11, base, bore + 22, 10, fill="#b07850", stroke=darken("#b07850", 0.4), sw=1)
+        dr.rect(cx - bore / 2 + 1, pb - 18, bore - 2, 18, fill=STEEL, stroke=darken(STEEL, 0.4), sw=1, rx=2)
         dr.box3d(cx - 40, pb - 58, 80, 40, 14, darken(STEEL, 0.15))
         small_burner(dr, cx, base + 10, seed=3 * k)
         dr.block_arrow((cx - 58, base + 62), (cx - 58, base + 14), ACCENT, shaft=12, head=26, head_len=14)
@@ -549,7 +531,7 @@ def vdw_molecules():
     # (b) attraction at the wall
     x0, y0, x1, y1 = 490, 80, 840, 380
     dr.rect(x0, y0, x1 - x0, y1 - y0, fill=MOL, opacity=0.05)
-    dr.rect(x1, y0 - 10, 14, y1 - y0 + 20, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(x1, y0 - 10, 14, y1 - y0 + 20, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     bulk = np.array([600, 170])
     wallm = np.array([x1 - r - 6, 300])
     others = [np.array(q) for q in ((540, 120), (650, 120), (520, 236), (684, 236), (720, 170), (580, 300), (740, 352), (760, 260), (520, 350), (790, 365))]
@@ -580,17 +562,9 @@ def co2_storage_depth():
     bnd = [np.array([[gx0, S], [W, S]])] + [wavy(gx0, W, y(km), 5, k) for k, km in enumerate((0.15, 1.0, 1.25, 2.3))] \
         + [np.array([[gx0, y(3.05)], [W, y(3.05)]])]
     AQ = mix(CERAMIC, BLUE, 0.35)
-    fills = [dr.linear([(0, lighten(SOIL, 0.05)), (1, darken(SOIL, 0.1))], 0, 0, 0, 1),
-             dr.linear([(0, ROCK), (1, darken(ROCK, 0.15))], 0, 0, 0, 1),
-             dr.linear([(0, CAPROCK), (1, darken(CAPROCK, 0.15))], 0, 0, 0, 1),
-             dr.linear([(0, AQ), (1, darken(AQ, 0.15))], 0, 0, 0, 1),
-             dr.linear([(0, darken(ROCK, 0.1)), (1, darken(ROCK, 0.25))], 0, 0, 0, 1)]
+    fills = [SOIL, ROCK, CAPROCK, AQ, darken(ROCK, 0.18)]
     for k in range(5):
         band(dr, bnd[k], bnd[k + 1], fills[k])
-    g = np.random.default_rng(2)
-    for _ in range(260):
-        dr.circle(g.uniform(gx0 + 4, W - 4), g.uniform(y(1.28), y(2.27)), g.uniform(1.4, 2.6), fill=lighten(AQ, 0.4), opacity=0.7)
-    dr.line(gx0, S, W, S, stroke=mix(GREEN, SOIL, 0.35), sw=4, cap="butt")
     # supercritical region and the two critical depths
     dr.rect(gx0, y(0.742), W - gx0, y(3.05) - y(0.742), fill="#ffffff", opacity=0.07)
     for km, txt in ((0.639, "$T > T_c$ below 639 m"), (0.742, "$P > P_c$ below 742 m")):
@@ -605,9 +579,9 @@ def co2_storage_depth():
     dr.path(plume, fill=ACCENT, opacity=0.45, stroke=ACCENT, sw=1)
     dr.pipe([(wx, S - 40), (wx, y(1.6))], ACCENT, width=14)
     dr.chevrons([(wx, S + 10), (wx, y(1.6))], lighten(ACCENT, 0.6), every=70, size=5)
-    dr.rect(wx - 18, S - 50, 36, 50, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(wx - 18, S - 50, 36, 50, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     dr.pipe([(wx - 120, S - 30), (wx - 18, S - 30)], ACCENT, width=12)
-    dr.text("CO$_2$ from capture", wx - 26, S - 54, anchor="end", size=16, color=ACCENT)
+    dr.text("CO$_2$ from capture", wx - 26, S - 54, anchor="end", size=16, color=RED_TEXT)
     dr.text("injection well", wx + 16, S + 60, anchor="start", color="#ffffff", size=16)
     dr.text("cap rock", 470, y(1.12), color="#ffffff")
     dr.text("saline aquifer", 470, y(1.85), color="#ffffff")
@@ -623,12 +597,12 @@ def co2_storage_depth():
     for km, V in ((0, 534), (0.5, 7.83), (1, 1.61), (2, 1.46), (3, 1.43)):
         s = 110 * (V / 534) ** (1 / 3)
         yb = y(km) if km else S
-        dr.box3d(cx - s / 2, yb - s / 2 if km else yb - s, s, s, 0.6 * s, mix(ACCENT, "#ffffff", 0.25))
+        dr.box3d(cx - s / 2, yb - s / 2 if km else yb - s, s, s, 0, mix(ACCENT, "#ffffff", 0.25))
         lbl = f"{V:g} m$^3$"
         if km == 0:
             dr.text(lbl, cx, yb - s / 2, color="#ffffff", size=18)
         else:
-            dr.text(lbl, cx + s / 2 + 0.5 * s + 10, yb, anchor="start", color="#ffffff", size=16)
+            dr.text(lbl, cx + s / 2 + 10, yb, anchor="start", color="#ffffff", size=16)
     dr.save("co2-storage-depth.svg")
 
 
@@ -655,11 +629,10 @@ def house(dr, x0, x1, ytop, G, roof_h=130, wall=14):
     """House in cross-section: walls, floor, roof; returns the interior box."""
     dr.rect(x0 + wall, ytop, x1 - x0 - 2 * wall, G - ytop, fill=ACCENT, opacity=0.06)
     for x in (x0, x1 - wall):
-        dr.rect(x, ytop, wall, G - ytop, fill=dr.cyl_v(mix(CONCRETE, CERAMIC, 0.4)), stroke=darken(CONCRETE, 0.45), sw=1)
+        dr.rect(x, ytop, wall, G - ytop, fill=mix(CONCRETE, CERAMIC, 0.4), stroke=darken(CONCRETE, 0.45), sw=1)
     dr.polygon([(x0 - 26, ytop + 4), ((x0 + x1) / 2, ytop - roof_h), (x1 + 26, ytop + 4)],
-               fill=dr.linear([(0, mix(ACCENT, ROCK, 0.6)), (1, darken(mix(ACCENT, ROCK, 0.6), 0.25))], 0, 0, 0, 1),
-               stroke=darken(ROCK, 0.45), sw=1.2)
-    dr.rect(x0, ytop - 2, x1 - x0, 10, fill=dr.cyl_h(mix(CONCRETE, CERAMIC, 0.4)), stroke=darken(CONCRETE, 0.45), sw=1)
+               fill=mix(ACCENT, ROCK, 0.6), stroke=darken(ROCK, 0.45), sw=1.2)
+    dr.rect(x0, ytop - 2, x1 - x0, 10, fill=mix(CONCRETE, CERAMIC, 0.4), stroke=darken(CONCRETE, 0.45), sw=1)
     return x0 + wall, ytop + 8, x1 - wall, G
 
 
@@ -667,8 +640,7 @@ def heat_pump_house():
     W, H = 1060, 640
     dr = Drawing(W, H, font_size=18)
     G = 560
-    dr.rect(0, G, W, 18, fill=dr.linear([(0, SOIL), (1, darken(SOIL, 0.2))], 0, 0, 0, 1))
-    dr.line(0, G, W, G, stroke=mix(GREEN, SOIL, 0.35), sw=4, cap="butt")
+    dr.rect(0, G, W, 18, fill=SOIL, stroke=darken(SOIL, 0.4), sw=1.2)
     ix0, iy0, ix1, _ = house(dr, 100, 560, 250, G)
     dr.line(ix0, 410, ix1, 410, stroke=darken(CONCRETE, 0.3), sw=8, cap="butt")
     # indoor unit and the heat it delivers
@@ -681,7 +653,7 @@ def heat_pump_house():
     for k, x in enumerate((200, 300)):
         pts = [(x + 6 * np.sin(t * 2), 424 + 12 * t) for t in np.linspace(0, 4.5, 20)]
         dr.arrow(pts, color=ACCENT, sw=2.4, head=10)
-    dr.text("$Q_H$ to the rooms", 330, 470, color=ACCENT, size=19, anchor="start")
+    dr.text("$Q_H$ to the rooms", 330, 470, color=RED_TEXT, size=19, anchor="start")
     # refrigerant lines through the wall, expansion valve outside
     liq = [(320 + 12, 322), (600, 322), (600, 470), (690, 470)]
     hot = [(320 + 12, 304), (620, 304), (620, 430), (720, 430), (720, 452)]
@@ -692,9 +664,9 @@ def heat_pump_house():
     ux0, uy0, uw, uh = 690, 440, 210, 120
     ux0 += 0
     dr.box3d(ux0, uy0, uw, uh, 40, mix(STEEL, "#ffffff", 0.2))
-    for k in range(12):
-        x = ux0 + uw + 3 + k * 2.4
-        dr.line(x, uy0 - k * 1.6 + 2, x, uy0 + uh - k * 1.6 - 2, stroke=darken(STEEL, 0.25), sw=1)
+    # evaporator coil on the side of the unit
+    dr.rect(ux0 + uw, uy0 + 4, 22, uh - 8, fill=dr.hatch(darken(STEEL, 0.35), spacing=4, width=1.1, angle=0, bg=lighten(STEEL, 0.25)),
+            stroke=darken(STEEL, 0.4), sw=1.2)
     dr.fan(ux0 + 70, uy0 + 60, 44)
     dr.rect(ux0 + 126, uy0 + 16, 72, 92, fill=darken(STEEL, 0.4))
     dr.vessel_v(ux0 + 144, uy0 + 34, 36, 70, color=mix(STEEL, GREEN, 0.15))
@@ -732,12 +704,12 @@ def steady_flow_devices():
         dr.chevrons([(cx + 60, cy), (cx + 190, cy)], lighten(col, 0.6), every=40, size=4)
         if k == 0:
             dr.compressor(cx - 55, cy, 110, 90)
-            dr.rect(cx - 5, cy + 30, 10, 40, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
+            dr.rect(cx - 5, cy + 30, 10, 40, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
             dr.block_arrow((cx, cy + 118), (cx, cy + 72), GOLD, shaft=12, head=26, head_len=14)
             dr.text("$w_{\\mathrm{in}}$", cx + 18, cy + 104, color=GOLD, anchor="start")
         elif k == 1:
             turbine(dr, cx - 55, cx + 55, cy, h0=40, h1=90)
-            dr.rect(cx - 5, cy + 30, 10, 40, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
+            dr.rect(cx - 5, cy + 30, 10, 40, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
             dr.block_arrow((cx, cy + 72), (cx, cy + 118), GOLD, shaft=12, head=26, head_len=14)
             dr.text("$w_s$", cx + 18, cy + 104, color=GOLD, anchor="start")
         elif k == 2:
@@ -748,7 +720,7 @@ def steady_flow_devices():
             dr.block_arrow((cx, cy - 104), (cx, cy - 38), ACCENT, shaft=12, head=26, head_len=14)
             dr.text("$q$", cx + 18, cy - 80, color=ACCENT, anchor="start")
         else:
-            dr.rect(cx - 50, cy - 9, 100, 18, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+            dr.rect(cx - 50, cy - 9, 100, 18, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
             dr.valve(cx, cy, 20)
         cv_box(dr, cx - 110, cy - 70 if k != 2 else cy - 60, cx + 110, cy + 70 if k < 2 else cy + 56)
         dr.text("1", cx - 150, cy - 24, size=17)
@@ -764,7 +736,7 @@ def steady_flow_devices():
 
 
 def coil_box(dr, x0, y0, x1, y1):
-    dr.rect(x0, y0, x1 - x0, y1 - y0, rx=6, fill=dr.cyl_h(mix(STEEL, "#ffffff", 0.25)), stroke=darken(STEEL, 0.45), sw=1.2)
+    dr.rect(x0, y0, x1 - x0, y1 - y0, rx=6, fill=mix(STEEL, "#ffffff", 0.25), stroke=darken(STEEL, 0.45), sw=1.2)
     for x in np.arange(x0 + 8, x1 - 4, 6):
         dr.line(x, y0 + 4, x, y1 - 4, stroke=darken(STEEL, 0.2), sw=1, opacity=0.7)
 
@@ -793,14 +765,14 @@ def vapor_compression_parts():
     dr.valve(LX, 310, 16, vertical=True)
     # compressor: hermetic shell with its motor
     dr.vessel_v(RX - 36, 250, 72, 140, color=mix(STEEL, GREEN, 0.12))
-    dr.rect(RX + 36, 300, 40, 40, fill=dr.cyl_h(GRAY), stroke=darken(GRAY, 0.4), sw=1, rx=4)
+    dr.rect(RX + 36, 300, 40, 40, fill=GRAY, stroke=darken(GRAY, 0.4), sw=1, rx=4)
     dr.block_arrow((W - 10, 320), (RX + 80, 320), GOLD, shaft=14, head=30, head_len=16)
     dr.text("$W_{\\mathrm{in}}$", W - 10, 290, color=GOLD, anchor="end", size=20)
     # heat in and out
     for x in (340, 445, 550):
         dr.block_arrow((x, BY + 110), (x, BY + 46), BLUE, shaft=12, head=26, head_len=14)
         dr.block_arrow((x, TY - 46), (x, TY - 110), ACCENT, shaft=12, head=26, head_len=14)
-    dr.text("$Q_H$ to the house", 600, 34, color=ACCENT, anchor="start", size=19)
+    dr.text("$Q_H$ to the house", 600, 34, color=RED_TEXT, anchor="start", size=19)
     dr.text("$Q_C$ from the air or ground", 600, 620, color=BLUE, anchor="start", size=19)
     # state numbers
     for n, (x, y) in (("1", (RX + 26, 450)), ("2", (RX + 26, 200)), ("3", (LX - 26, 200)), ("4", (LX - 26, 450))):
@@ -827,12 +799,11 @@ def ground_source_loop():
     W, H = 900, 700
     dr = Drawing(W, H, font_size=18)
     G = 260
-    dr.rect(0, G, W, H - G, fill=dr.linear([(0, SOIL), (0.25, ROCK), (1, darken(ROCK, 0.2))], 0, 0, 0, 1))
-    dr.line(0, G, W, G, stroke=mix(GREEN, SOIL, 0.35), sw=4, cap="butt")
+    dr.rect(0, G, W, 60, fill=SOIL)
+    dr.rect(0, G + 60, W, H - G - 60, fill=ROCK)
     # house with a basement
     ix0, iy0, ix1, _ = house(dr, 80, 380, 140, G, roof_h=90)
-    dr.rect(96, G, 268, 100, fill=dr.linear([(0, CONCRETE), (1, darken(CONCRETE, 0.2))], 0, 0, 0, 1),
-            stroke=darken(CONCRETE, 0.45), sw=1)
+    dr.rect(96, G, 268, 100, fill=CONCRETE, stroke=darken(CONCRETE, 0.4), sw=1.2)
     dr.rect(110, G + 10, 240, 80, fill="#ffffff", opacity=0.12)
     # heat pump in the basement
     dr.box3d(150, G + 30, 90, 56, 12, UNIT)
@@ -879,7 +850,7 @@ def irreversibility_sources():
     dr = Drawing(W, H, font_size=18)
     # (a) friction
     cx, cy = 225, 150
-    dr.rect(40, cy + 40, 370, 26, fill=dr.linear([(0, CONCRETE), (1, darken(CONCRETE, 0.25))], 0, 0, 0, 1))
+    dr.rect(40, cy + 40, 370, 26, fill=CONCRETE)
     teeth = "M40," + str(cy + 40) + "".join(f"L{x + 5},{cy + 34} L{x + 10},{cy + 40}" for x in range(40, 410, 10))
     dr.path(teeth + f"L410,{cy + 66} L40,{cy + 66}Z", fill=darken(CONCRETE, 0.1), stroke=darken(CONCRETE, 0.45), sw=0.8)
     dr.box3d(cx - 60, cy - 30, 120, 64, 22, mix(STEEL, CERAMIC, 0.3))
@@ -895,7 +866,7 @@ def irreversibility_sources():
     dr.box3d(760, 110, 100, 90, 22, COLDRES)
     dr.text("$T_H$", 550, 155, color="#ffffff", size=22)
     dr.text("$T_C$", 810, 155, color="#ffffff", size=22)
-    dr.rect(600, 140, 160, 30, fill=dr.linear([(0, mix(COPPER, ACCENT, 0.35)), (1, mix(COPPER, BLUE, 0.45))]), stroke=darken(COPPER, 0.4), sw=1)
+    dr.rect(600, 140, 160, 30, fill=COPPER, stroke=darken(COPPER, 0.4), sw=1.2)
     dr.block_arrow((620, 96), (740, 96), ACCENT, shaft=12, head=26, head_len=14)
     dr.text("$Q$", 680, 72, color=ACCENT, size=20)
     dr.text("heat flow across a\ntemperature difference", cx, 36, size=20)
@@ -904,9 +875,9 @@ def irreversibility_sources():
     cx, cy = 225, 450
     dr.rect(40, cy - 40, 370, 80, fill=BLUE, opacity=0.06)
     for y in (cy - 46, cy + 40):
-        dr.rect(40, y, 370, 6, fill=dr.cyl_h(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
-    dr.rect(cx - 6, cy - 40, 12, 30, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
-    dr.rect(cx - 6, cy + 10, 12, 30, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=0.8)
+        dr.rect(40, y, 370, 6, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
+    dr.rect(cx - 6, cy - 40, 12, 30, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
+    dr.rect(cx - 6, cy + 10, 12, 30, fill=STEEL, stroke=darken(STEEL, 0.45), sw=0.8)
     for p in dr.scatter_points(44, cy - 38, cx - 10, cy + 38, 16, 8.5, seed=4):
         dr.molecule(*p, 5.5, BLUE)
     for p in dr.scatter_points(cx + 10, cy - 38, 406, cy + 38, 6, 12, seed=5):
@@ -936,7 +907,7 @@ def irreversibility_sources():
 
 
 def hx_block(dr, x, y, w, h, label):
-    dr.rect(x, y, w, h, rx=4, fill=dr.cyl_h(mix(COPPER, STEEL, 0.4)), stroke=darken(COPPER, 0.45), sw=1)
+    dr.rect(x, y, w, h, rx=4, fill=mix(COPPER, STEEL, 0.4), stroke=darken(COPPER, 0.45), sw=1)
     for xx in np.arange(x + 8, x + w - 4, 8):
         dr.line(xx, y + 3, xx, y + h - 3, stroke=darken(COPPER, 0.35), sw=1.2)
     dr.text(label, x + w + 14, y + h / 2, anchor="start", size=18)
@@ -947,7 +918,7 @@ def endoreversible_engine():
     dr = Drawing(W, H, font_size=18)
     reservoir(dr, 80, 30, 300, 70, HOTRES, "hot reservoir at $T_H$")
     hx_block(dr, 150, 150, 160, 34, "heat exchanger, $K_H$\n$\\dot{Q}_H = K_H(T_H - T_1)$")
-    fx, fy, R = engine_icon(dr, 220, 320, 1.0)
+    fx, fy, R = engine_icon(dr, 230, 319, 1.0)
     hx_block(dr, 150, 450, 160, 34, "heat exchanger, $K_C$\n$\\dot{Q}_C = K_C(T_2 - T_C)$")
     reservoir(dr, 80, 540, 300, 70, COLDRES, "cold reservoir at $T_C$")
     dr.block_arrow((230, 104), (230, 146), ACCENT, shaft=18, head=36, head_len=16)
@@ -980,18 +951,9 @@ def ground_bands(dr, W, G, H, cap=(380, 450), res_bot=600, seed=0):
     """Soil, overburden, cap rock, reservoir, and hot rock between shared boundaries."""
     lines = [np.array([[0, G], [W, G]]), wavy(0, W, G + 34, 4, seed + 1), wavy(0, W, cap[0], 8, seed + 2),
              wavy(0, W, cap[1], 8, seed + 3), wavy(0, W, res_bot, 10, seed + 4), np.array([[0, H], [W, H]])]
-    fills = [dr.linear([(0, lighten(SOIL, 0.08)), (1, darken(SOIL, 0.08))], 0, 0, 0, 1),
-             dr.linear([(0, ROCK), (1, darken(ROCK, 0.12))], 0, 0, 0, 1),
-             dr.linear([(0, CAPROCK), (1, darken(CAPROCK, 0.15))], 0, 0, 0, 1),
-             dr.linear([(0, mix(ROCK, ACCENT, 0.22)), (1, mix(ROCK, ACCENT, 0.42))], 0, 0, 0, 1),
-             dr.linear([(0, mix(ROCK, HOT_ROCK, 0.6)), (1, mix(HOT_ROCK, "#e07a2a", 0.5))], 0, 0, 0, 1)]
+    fills = [SOIL, ROCK, CAPROCK, RES_ROCK, DEEP_HOT]
     for k in range(5):
         band(dr, lines[k], lines[k + 1], fills[k])
-    rng = np.random.default_rng(seed + 7)
-    for _ in range(120):
-        dr.circle(rng.uniform(5, W - 5), rng.uniform(cap[1] + 8, res_bot - 8), rng.uniform(1.3, 2.5),
-                  fill=lighten(mix(ROCK, ACCENT, 0.3), 0.35), opacity=0.7)
-    dr.line(0, G, W, G, stroke=mix(GREEN, SOIL, 0.35), sw=4, cap="butt")
 
 
 def hydrothermal_reservoir():
@@ -1000,7 +962,7 @@ def hydrothermal_reservoir():
     G = 200
     ground_bands(dr, W, G, H, cap=(380, 450), res_bot=640, seed=10)
     # magma body at depth
-    dr.ellipse(500, 735, 260, 90, fill=dr.radial([(0, "#ffd08a"), (0.5, "#f08a3c"), (1, HOT_ROCK, 0.0)], cx=0.5, cy=0.3, r=0.6))
+    dr.ellipse(500, 760, 220, 70, fill=MAGMA, stroke=darken(MAGMA, 0.3), sw=1.2)
     for x in np.linspace(330, 670, 6):
         pts = [(x + 6 * np.sin(t), 700 - 14 * t) for t in np.linspace(0, 3.6, 12)]
         dr.arrow(pts, color=mix("#f0a050", "#ffffff", 0.2), sw=2.0, head=9)
@@ -1013,7 +975,7 @@ def hydrothermal_reservoir():
             dr.arrow([(x0 + (12 if xa < xb else -12), y0), (x1 + (12 if xa < xb else -12), y1)], color=lighten(BLUE, 0.2), sw=2.6, head=11)
     # cloud and rain
     for (cx, cy, rx, ry) in ((120, 70, 60, 26), (170, 56, 54, 30), (220, 74, 50, 24)):
-        dr.ellipse(cx, cy, rx, ry, fill="#c9cdd2", opacity=0.75)
+        dr.ellipse(cx, cy, rx, ry, fill="#c9cdd2")
     for x in np.linspace(90, 250, 9):
         dr.line(x, 104, x - 10, 140, stroke=lighten(BLUE, 0.15), sw=1.8)
     # convection in the reservoir: rising over the heat source, sinking at the sides
@@ -1037,8 +999,6 @@ def hydrothermal_reservoir():
     dr.pipe([(570, G - 30), (660, G - 30)], mix(ACCENT, BLUE, 0.45), width=10)
     # hot spring
     dr.ellipse(860, G + 2, 46, 8, fill=lighten(BLUE, 0.25))
-    for k, (dx, dy, r) in enumerate(((0, -20, 12), (10, -40, 16), (-6, -64, 20))):
-        dr.ellipse(860 + dx, G + dy, r * 1.4, r, fill="#d8dadc", opacity=0.5)
     # labels
     dr.text("rain", 258, 96, anchor="start")
     dr.text("recharge\nalong faults", 70, 300, color="#ffffff", size=17)
@@ -1048,7 +1008,7 @@ def hydrothermal_reservoir():
     dr.text("production\nwell", 348, G - 50, anchor="end", size=17)
     dr.text("injection\nwell", 672, G - 50, anchor="start", size=17)
     dr.text("power plant", 510, G - 108, size=17)
-    dr.text("hot spring", 860, G - 100, size=17)
+    dr.text("hot spring", 860, G - 24, size=17)
     dx = 966
     dr.line(dx, G + 6, dx, 600, stroke="#ffffff", sw=1.4, opacity=0.85)
     for y in (G + 6, 600):
@@ -1064,7 +1024,7 @@ def acc(dr, x0, x1, top, bot):
         dr.polygon([(xm - 6 if xa < xm else xm + 6, top), (xm + 6 if xa < xm else xm - 6, top), (xa + (16 if xa < xm else -16), bot), (xa, bot)],
                    fill=dr.hatch(darken(STEEL, 0.3), spacing=5, width=1, angle=90 if xa < xm else 90, bg=lighten(STEEL, 0.15)),
                    stroke=darken(STEEL, 0.45), sw=1)
-    dr.rect(x0 - 10, bot, x1 - x0 + 20, 26, fill=dr.cyl_h(CONCRETE), stroke=darken(CONCRETE, 0.45), sw=1)
+    dr.rect(x0 - 10, bot, x1 - x0 + 20, 26, fill=CONCRETE, stroke=darken(CONCRETE, 0.45), sw=1)
     for fx in (x0 + (x1 - x0) * 0.3, x0 + (x1 - x0) * 0.7):
         dr.ellipse(fx, bot + 13, 28, 8, fill=darken(STEEL, 0.4), stroke=darken(STEEL, 0.55), sw=1)
 
@@ -1099,7 +1059,7 @@ def geothermal_binary_plant():
     dr.vessel_h(VX0, VY0, VX1 - VX0, VY1 - VY0)
     dr.polyline([(VX0 + 10, 244), (VX1 - 30, 244), (VX1 - 30, 270), (VX0 + 10, 270)], stroke=ACCENT, sw=4)
     turbine(dr, tx0, tx1, ty, h0=44, h1=92)
-    dr.rect(tx1, ty - 5, 36, 10, fill=dr.cyl_h(darken(STEEL, 0.1)), stroke=darken(STEEL, 0.5), sw=0.8)
+    dr.rect(tx1, ty - 5, 36, 10, fill=darken(STEEL, 0.1), stroke=darken(STEEL, 0.5), sw=0.8)
     generator(dr, tx1 + 36, ty, w=80, h=80)
     dr.block_arrow((tx1 + 76, ty - 44), (tx1 + 76, 40), GOLD, shaft=14, head=30, head_len=18)
     dr.text("$W$", tx1 + 98, 56, color=GOLD, size=22, anchor="start")
@@ -1116,7 +1076,7 @@ def geothermal_binary_plant():
     dr.text("air-cooled condenser", 812, 30, size=17)
     dr.text("pump", 620, 274, size=17)
     dr.text("working fluid,\nclosed loop", 410, 120, size=17, color=darken(WF, 0.05), anchor="end")
-    dr.text("brine", 140, 226, size=17, color=ACCENT, anchor="end")
+    dr.text("brine", 140, 226, size=17, color=RED_TEXT, anchor="end")
     dr.text("cap rock", 500, 510, color="#ffffff", size=18)
     dr.text("hydrothermal reservoir", 500, 604, color="#ffffff", size=18)
     dr.save("geothermal-binary-plant.svg")
@@ -1131,11 +1091,9 @@ def carbfix():
     dr = Drawing(W, H, font_size=19)
     G = 300
     lines = [np.array([[0, G], [W, G]]), wavy(0, W, G + 40, 4, 31), wavy(0, W, H, 4, 32)]
-    band(dr, lines[0], lines[1], dr.linear([(0, lighten(SOIL, 0.05)), (1, darken(SOIL, 0.1))], 0, 0, 0, 1))
-    band(dr, lines[1], lines[2], dr.linear([(0, BASALT), (1, darken(BASALT, 0.25))], 0, 0, 0, 1))
+    band(dr, lines[0], lines[1], SOIL)
+    band(dr, lines[1], lines[2], BASALT)
     rng = np.random.default_rng(5)
-    for _ in range(260):
-        dr.circle(rng.uniform(4, W - 4), rng.uniform(G + 46, H - 4), rng.uniform(1.5, 4), fill=darken(BASALT, 0.35), opacity=0.8)
     for _ in range(16):
         x, y = rng.uniform(20, W - 20), rng.uniform(G + 60, H - 40)
         pts = [(x, y)]
@@ -1144,7 +1102,6 @@ def carbfix():
             y += rng.uniform(8, 22)
             pts.append((x, y))
         dr.polyline(pts, stroke=darken(BASALT, 0.45), sw=1.4)
-    dr.line(0, G, W, G, stroke=mix(GREEN, SOIL, 0.35), sw=4, cap="butt")
     # plant, gas line, dissolution tower, injection well
     dr.box3d(50, G - 100, 170, 100, 26, mix(CONCRETE, GRAY, 0.2))
     dr.text("geothermal\npower plant", 135, G - 50, color="#ffffff", size=17)
@@ -1156,7 +1113,7 @@ def carbfix():
     for k in range(8):
         dr.circle(380 + (k * 9) % 40, G - 196 + (k * 13) % 50, 2.2, fill=lighten(BLUE, 0.2))
     flow(dr, [(400, G - 12), (400, G - 30), (560, G - 30), (560, 560)], MIXW, width=14, every=60)
-    dr.rect(542, G - 50, 36, 50, fill=dr.cyl_v(STEEL), stroke=darken(STEEL, 0.45), sw=1)
+    dr.rect(542, G - 50, 36, 50, fill=STEEL, stroke=darken(STEEL, 0.45), sw=1)
     plume = f"M548,470 C470,470 430,520 450,580 C470,640 650,650 680,590 C700,540 640,470 572,470 Z"
     dr.path(plume, fill=MIXW, opacity=0.4, stroke=MIXW, sw=1)
     # inset: carbonate minerals growing in a pore of the basalt
@@ -1171,14 +1128,14 @@ def carbfix():
         wall = [(x, icy + side * (52 + 8 * np.sin(x / 19 + side))) for x in xs]
         far = [(icx + R + 10, icy + side * (R + 20)), (icx - R - 10, icy + side * (R + 20))]
         d = smooth_open_d(wall) + "".join(f"L{p[0]:.1f},{p[1]:.1f}" for p in far) + "Z"
-        dr.path(d, fill=dr.linear([(0, lighten(BASALT, 0.15)), (1, darken(BASALT, 0.2))], 0, 0, 0, 1), stroke=darken(BASALT, 0.4), sw=1)
+        dr.path(d, fill=lighten(BASALT, 0.1), stroke=darken(BASALT, 0.4), sw=1.2)
         for k, (x, y) in enumerate(wall[1:-1]):
             if k % 3 == 2:
                 continue
             s = 9 + 4 * (k % 2)
             yy = y - side * s * 0.6
             dr.polygon([(x - s, yy), (x - s * 0.3, yy - side * s * 0.9), (x + s, yy - side * s * 0.4), (x + s * 0.3, yy + side * s * 0.4)],
-                       fill=dr.linear([(0, "#ffffff"), (1, CALCITE)], 0, 0, 1, 1), stroke=darken(CALCITE, 0.35), sw=0.8)
+                       fill=CALCITE, stroke=darken(CALCITE, 0.35), sw=0.9)
     for k, p in enumerate(((icx - 50, icy - 4), (icx + 10, icy + 10), (icx + 60, icy - 8))):
         dr.triatomic(*p, 6, ACCENT, center=darken(GRAY, 0.25), angle=0.4 * k)
     dr.close_group()

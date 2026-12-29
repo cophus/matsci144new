@@ -15,7 +15,7 @@
 // passing the course URL as "base" in the widget's JSON config.
 
 const MODS = [
-  { n: 1, title: "CO₂ and entropy", href: "modules/entropy/co2-problem" },
+  { n: 1, title: "CO<sub>2</sub> and entropy", href: "modules/entropy/co2-problem" },
   { n: 2, title: "Fuel cells and chemical equilibria", href: "modules/fuel-cells/fuel-cells" },
   { n: 3, title: "Geothermal energy and heat engines", href: "modules/heat-engines/carnot-cycle" },
   { n: 4, title: "Batteries and solid phase transformations", href: "modules/batteries/energy-storage" },
@@ -83,7 +83,7 @@ function dot(g, x, y, r) { g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
 // One machine, centered at cx with its base at y0, at time t (s). ground(x)
 // is the seat height at x, for the parts that stand apart on the slope.
 function drawScene(g, i, cx, y0, t, p, ground = () => y0) {
-  const cream = p.cream, shade = hexA(INK, 0.18);
+  const cream = p.cream;
   if (i === 0) {
     // direct air capture: air (blue) with CO2 (rose) drawn in by two fans;
     // the CO2 is piped to a storage tank
@@ -94,7 +94,6 @@ function drawScene(g, i, cx, y0, t, p, ground = () => y0) {
       dot(g, bx - 46 + u * 46, by + 6 + ((k * 23) % 40), co2 ? 3.6 : 2.8);
     }
     g.fillStyle = cream; rr(g, bx, by, 62, 50, 4);
-    g.fillStyle = shade; rr(g, bx, by + 40, 62, 10, 3);
     for (let j = 0; j < 2; j++) {
       const fx = bx + 17 + j * 28, fy = by + 20;
       g.fillStyle = hexA(p.lake, 0.45); dot(g, fx, fy, 11);
@@ -107,7 +106,6 @@ function drawScene(g, i, cx, y0, t, p, ground = () => y0) {
     g.strokeStyle = cream; g.lineWidth = 4; g.lineJoin = "round";
     g.beginPath(); g.moveTo(bx + 62, by + 10); g.lineTo(px, by + 10); g.lineTo(px, yt - 40); g.stroke();
     g.fillStyle = cream; rr(g, px - 13, yt - 40, 26, 36, 9);
-    g.fillStyle = shade; rr(g, px - 13, yt - 12, 26, 8, 3);
     const run = px - bx - 62, drop = yt - 40 - by - 10;
     for (let k = 0; k < 3; k++) {
       const d = ((t * 0.35 + k / 3) % 1) * (run + drop);
@@ -124,13 +122,12 @@ function drawScene(g, i, cx, y0, t, p, ground = () => y0) {
       g.fillStyle = hexA(p.rose, 0.95 * (1 - u)); dot(g, x0 + 86 - u * 24, yy, 3.4);
     }
     [p.lake, cream, p.rose].forEach((c, j) => { g.fillStyle = c; rr(g, x0 + j * 20, yb, 18, h, 3); });
-    g.fillStyle = shade; rr(g, x0 - 4, y0 - 8, 68, 6, 3);
     g.strokeStyle = hexA(p.plum, 0.6); g.lineWidth = 1.6; g.lineJoin = "round";
     g.beginPath(); g.moveTo(x0 + 9, yb); g.lineTo(x0 + 9, ly); g.lineTo(x0 + 49, ly); g.lineTo(x0 + 49, yb); g.stroke();
+    // the lamp's light: two flat halos that brighten and dim with the current
     const glow = 0.65 + 0.35 * Math.sin(t * 2.4);
-    const lg = g.createRadialGradient(cx - 1, ly, 2, cx - 1, ly, 22);
-    lg.addColorStop(0, hexA(p.gold, 0.8 * glow)); lg.addColorStop(1, hexA(p.gold, 0));
-    g.fillStyle = lg; dot(g, cx - 1, ly, 22);
+    g.fillStyle = hexA(p.gold, 0.22 * glow); dot(g, cx - 1, ly, 17);
+    g.fillStyle = hexA(p.gold, 0.4 * glow); dot(g, cx - 1, ly, 10.5);
     g.fillStyle = p.gold; dot(g, cx - 1, ly, 5.5);
     g.fillStyle = hexA(p.plum, 0.8);
     for (let k = 0; k < 4; k++) {
@@ -151,9 +148,6 @@ function drawScene(g, i, cx, y0, t, p, ground = () => y0) {
     g.fillStyle = cream; g.beginPath();
     g.moveTo(tx - 20, tb); g.quadraticCurveTo(tx - 9, tm, tx - 13, tt);
     g.lineTo(tx + 13, tt); g.quadraticCurveTo(tx + 9, tm, tx + 20, tb); g.fill();
-    g.fillStyle = shade; g.beginPath();
-    g.moveTo(tx + 4, tb); g.quadraticCurveTo(tx + 10, tm, tx + 7, tt);
-    g.lineTo(tx + 13, tt); g.quadraticCurveTo(tx + 9, tm, tx + 20, tb); g.fill();
     const wx = cx + 28, wy = Math.max(y0, ground(wx)) - 30;
     g.fillStyle = cream; rr(g, wx - 22, wy, 44, 26, 4);
     g.fillStyle = hexA(p.orange, 0.4); dot(g, wx, wy, 17);
@@ -168,7 +162,6 @@ function drawScene(g, i, cx, y0, t, p, ground = () => y0) {
     // electrodes as the cell charges and discharges
     const bw = 96, bh = 52, bx = cx - bw / 2 - 3, by = y0 - bh - 6;
     g.fillStyle = cream; rr(g, bx, by, bw, bh, 8); rr(g, bx + bw, by + 18, 6, 16, 2);
-    g.fillStyle = shade; rr(g, bx, by + bh - 9, bw, 9, 4);
     const fill = 0.5 + 0.42 * Math.sin(t * 0.55), toLeft = Math.cos(t * 0.55) > 0;
     for (let r = 0; r < 4; r++) {
       const yy = by + 9 + r * 9;
@@ -195,7 +188,8 @@ function drawRow(g, wd, n, r, ids, t, p, isDark, hov = []) {
     g.lineTo(x, 84 - 30 * Math.abs(Math.sin(X / 150 + 0.4)) - 8 * Math.sin(X / 41));
   }
   g.lineTo(wd, HD); g.closePath(); g.fill();
-  // middle ridge
+  // middle ridge; the ridges and hills shift in hue from lavender to orange
+  // across the four modules, as in the splash painting (a hue ramp, not shading)
   const gm = g.createLinearGradient(0, 0, wd, 0);
   gm.addColorStop(0, hexA(mix(p.rose, p.peach, a), 0.45)); gm.addColorStop(1, hexA(mix(p.rose, p.peach, b), 0.5));
   g.fillStyle = gm; g.beginPath(); g.moveTo(0, HD);
@@ -217,15 +211,13 @@ function drawRow(g, wd, n, r, ids, t, p, isDark, hov = []) {
     g.fillStyle = s < 0.5 ? hexA(p.orange, 0.22) : hexA(p.cream, 0.28);
     dot(g, x, top + 4 + v * (HD - top - 4), 1 + 2.2 * s);
   }
-  // machines, with a soft glow behind the one under the pointer
+  // machines, with a flat halo behind the one under the pointer
   const sw = wd / n;
   ids.forEach((i, j) => {
     const cx = (j + 0.5) * sw, y0 = seat(j, wd, n, xo), h = hov[i] || 0;
     if (h > 0.005) {
-      const hg = g.createRadialGradient(cx, y0 - 30, 4, cx, y0 - 30, 88);
-      hg.addColorStop(0, hexA(isDark ? p.gold : p.cream, (isDark ? 0.3 : 0.75) * h));
-      hg.addColorStop(1, hexA(isDark ? p.gold : p.cream, 0));
-      g.fillStyle = hg; dot(g, cx, y0 - 30, 88);
+      g.fillStyle = isDark ? hexA(p.gold, 0.16 * h) : hexA(p.plum, 0.14 * h);
+      dot(g, cx, y0 - 30, 62);
     }
     drawScene(g, i, cx, y0, t, p, x => hillY(x, wd, n, xo) + 9);
   });
@@ -271,6 +263,7 @@ function render({ model, el }) {
   font-size:13.5px; font-weight:600; line-height:1.3; }
 .${uid} .h-num { display:block; font-size:11.5px; font-weight:700; letter-spacing:0.08em;
   text-transform:uppercase; opacity:0.7; }
+.${uid} .h-t sub { font-size:0.75em; line-height:0; }
 .${uid} a:hover .h-t, .${uid} a:focus-visible .h-t { color:var(--h-acc);
   text-decoration:underline; text-underline-offset:3px; }
 `;
@@ -307,7 +300,7 @@ function render({ model, el }) {
         ids.push(i);
         const a = document.createElement("a");
         a.href = hrefs[i];
-        a.setAttribute("aria-label", `Module ${m.n}: ${m.title}`);
+        a.setAttribute("aria-label", `Module ${m.n}: ${m.title.replace(/<[^>]+>/g, "")}`);
         a.innerHTML = `<span class="h-sp"></span><span class="h-lab"><span class="h-num">Module ${m.n}</span>` +
           `<span class="h-t">${m.title}</span></span>`;
         const on = v => () => { hovT[i] = v; if (still.matches) { hov[i] = v; draw(); } };

@@ -46,12 +46,12 @@ ax.set_xlim(-0.15, 1.35)
 ax.set_ylim(-0.25, 1.12)
 ax.set_aspect("equal")
 ax.add_patch(Rectangle((0, 0), 1, 1, fill=False, ec=st.GRAY, lw=1.6))
-ax.add_patch(Rectangle((1, 0), 0.04, 1, color=st.GRAY, alpha=0.6))
+ax.add_patch(Rectangle((1, 0), 0.04, 1, color=st.GRAY, lw=0))
 for _ in range(40):
     p = rng.uniform(0.07, 0.93, 2)
     if 0.3 < p[1] < 0.95 and p[0] > 0.3:
         continue  # keep the labeled trajectory clear
-    ax.add_patch(Circle(p, 0.018, color=st.GRAY, alpha=0.55))
+    ax.add_patch(Circle(p, 0.018, color=st.GRAY, lw=0))
 # one tracked molecule approaching the wall and leaving
 ax.add_patch(Circle((0.93, 0.58), 0.03, color=st.ACCENT))
 arrow(ax, (0.55, 0.42), (0.90, 0.565), st.ACCENT)

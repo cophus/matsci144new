@@ -1,6 +1,6 @@
 # The First Law
 
-The first law of thermodynamics is the conservation of energy, written for systems that exchange energy with their surroundings as heat and as work. This page defines systems, states, work, and heat, states the first law, and introduces the two energy functions used in the rest of the course: the internal energy $U$ and the enthalpy $H$. It closes with the work needed to compress CO2 at constant temperature, the first separation-related calculation of the module. The sign conventions used here are listed on the [notation and conventions](../../conventions.md) page.
+The first law of thermodynamics is the conservation of energy, written for systems that exchange energy with their surroundings as heat and as work. This page defines systems, states, work, and heat, states the first law, and introduces the two energy functions used in the rest of the course: the internal energy $U$ and the enthalpy $H$. It closes with the work needed to compress {chem}`CO2` at constant temperature, the first separation-related calculation of the module. The sign conventions used here are listed on the [notation and conventions](../../conventions.md) page.
 
 ## Systems and states
 
@@ -10,14 +10,14 @@ A **system** is the part of the world we choose to analyze, such as the gas insi
 | --- | --- | --- | --- |
 | isolated | no | no | an ideal sealed and insulated container |
 | closed | yes | no | gas in a cylinder with a piston |
-| open | yes | yes | a power plant turbine, a CO2 absorber column |
+| open | yes | yes | a power plant turbine, a {chem}`CO2` absorber column |
 
 :::{figure} ../../assets/schematics/system-types.svg
 :label: fig-system-types
 :alt: an insulated sealed flask, gas in a cylinder with a piston taking in heat and doing work, and a steam turbine with steam flowing through, each with a dashed boundary
 :width: 100%
 
-**Isolated, closed, and open systems.** A sealed vacuum flask, gas under a piston, and a steam turbine, each with its boundary dashed in green; heat $Q$ is red, and work $W$ and steam are gold.
+**Isolated, closed, and open systems.** An isolated system, such as a sealed vacuum flask, exchanges neither energy nor matter with its surroundings. A closed system, such as a gas under a piston, exchanges energy but not matter. An open system, such as a steam turbine, exchanges both. The system boundary is the green dashed line, heat $Q$ is red, and work $W$ and steam are gold.
 :::
 
 A system at **equilibrium** has properties that do not change with time and are uniform throughout each of its phases. Its **state** is then fixed by a small number of variables. For a fixed amount of a pure gas, two variables such as $T$ and $V$ fix the state, and every other property, including $P$, follows from the equation of state. Properties that depend only on the state are called **state functions**: temperature, pressure, volume, internal energy, enthalpy, and entropy are examples. The change in a state function between two states does not depend on how the system got from one to the other.
@@ -43,7 +43,7 @@ the area under the curve $P(V)$ in a pressure-volume (P-V) diagram, from the ini
 :alt: gas in a cylinder pushing a piston of area A a distance dx against an external pressure
 :width: 100%
 
-**Expansion work.** Gas at pressure $P$ (blue molecules and arrows) pushes a piston of area $A$ a distance $\dd x$ against the external pressure $P_{\mathrm{ext}}$ (gray arrows), sweeping the volume $\dd V = A\,\dd x$ (shaded).
+**Expansion work.** Gas at pressure $P$ pushes a piston of area $A$ a distance $\dd x$ against the external pressure $P_{\mathrm{ext}}$, and the piston sweeps out the volume $\dd V = A\,\dd x$. The gas molecules and the push of the gas are blue, the external pressure is shown by gray arrows, and the swept volume is shaded.
 :::
 
 ### Path dependence of work
@@ -55,7 +55,7 @@ Equation [](#eq-pv-work) only has a value once the path $P(V)$ is specified. [](
 :alt: three paths between the same two states on a P-V diagram, with the work shaded
 :width: 100%
 
-**Work along three paths.** The same 1 mol of ideal gas goes from state 1 to state 2 along an isotherm at 298 K (red), at constant pressure then constant volume (blue), and at constant volume then constant pressure (gold); the shaded area under each path is the work done by the gas.
+**Work along three paths.** One mole of ideal gas goes from state 1 to state 2 along three different paths, and the shaded area under each path is the work done by the gas. The red path is an isotherm at 298 K, the blue path runs first at constant pressure and then at constant volume, and the gold path runs first at constant volume and then at constant pressure.
 :::
 
 Along the isotherm, $P = nRT/V$ and the [integral of $1/V$](../review/math-review.md#integrals) gives
@@ -107,15 +107,15 @@ $$ (eq-cv)
 
 where $C_V$ is the heat capacity at constant volume. We write $\bar{C}_V = C_V / n$ for the molar heat capacity.
 
-For a monatomic ideal gas, Eq. [](#eq-monatomic-u) gives $U = \frac{3}{2}nRT$, so $\bar{C}_V = \frac{3}{2}R = 12.47$ J/(mol K). Molecules with more than one atom can also rotate. By the equipartition theorem, each independent way of storing kinetic energy adds $\frac{1}{2}k_B T$ per molecule. A linear molecule such as N2, O2, or CO2 can rotate about two axes perpendicular to its length, which adds $\frac{2}{2}k_B T = k_B T$ and gives $\bar{C}_V = \frac{5}{2}R = 20.79$ J/(mol K). Molecules can also vibrate, but a vibration only absorbs energy once $k_B T$ approaches the energy of its first quantum level. For N2 that level lies about 0.29 eV above the ground state, eleven times $k_B T$ at room temperature, and N2 therefore barely vibrates at 298 K. The bending vibration of CO2 lies at only 0.083 eV, about $3k_BT$, and is partly excited at room temperature, which is why the measured heat capacity of CO2 exceeds the rigid linear-molecule value.
+For a monatomic ideal gas, Eq. [](#eq-monatomic-u) gives $U = \frac{3}{2}nRT$, so $\bar{C}_V = \frac{3}{2}R = 12.47$ J/(mol K). Molecules with more than one atom can also rotate. By the equipartition theorem, each independent way of storing kinetic energy adds $\frac{1}{2}k_B T$ per molecule. A linear molecule such as {chem}`N2`, {chem}`O2`, or {chem}`CO2` can rotate about two axes perpendicular to its length, which adds $\frac{2}{2}k_B T = k_B T$ and gives $\bar{C}_V = \frac{5}{2}R = 20.79$ J/(mol K). Molecules can also vibrate, but a vibration only absorbs energy once $k_B T$ approaches the energy of its first quantum level. For {chem}`N2` that level lies about 0.29 eV above the ground state, eleven times $k_B T$ at room temperature, and {chem}`N2` therefore barely vibrates at 298 K. The bending vibration of {chem}`CO2` lies at only 0.083 eV, about $3k_BT$, and is partly excited at room temperature, which is why the measured heat capacity of {chem}`CO2` exceeds the rigid linear-molecule value.
 
 | Substance at 298 K | $\bar{C}_P$ measured, J/(mol K) [@doi.org/10.18434/T4D303] | ideal gas model |
 | --- | --- | --- |
 | Ar | 20.79 | $\frac{5}{2}R = 20.79$ (monatomic) |
-| N2 | 29.12 | $\frac{7}{2}R = 29.10$ (rigid linear molecule) |
-| O2 | 29.38 | $\frac{7}{2}R = 29.10$ (rigid linear molecule) |
-| CO2 | 37.12 | above $\frac{7}{2}R$ (bending vibration partly excited) |
-| H2O, liquid | 75.38 | not an ideal gas |
+| {chem}`N2` | 29.12 | $\frac{7}{2}R = 29.10$ (rigid linear molecule) |
+| {chem}`O2` | 29.38 | $\frac{7}{2}R = 29.10$ (rigid linear molecule) |
+| {chem}`CO2` | 37.12 | above $\frac{7}{2}R$ (bending vibration partly excited) |
+| {chem}`H2O`, liquid | 75.38 | not an ideal gas |
 
 The table lists the heat capacity at constant pressure, $\bar{C}_P$, which is the quantity usually measured, and which is related to $\bar{C}_V$ in the next section.
 
@@ -152,12 +152,12 @@ so $\bar{C}_P = \frac{5}{2}R$ for a monatomic gas and $\frac{7}{2}R$ for a rigid
 :alt: the same gas heated in a rigid container and under a free piston carrying a weight, which rises by Delta V
 :width: 100%
 
-**Heating at constant volume and at constant pressure.** The same gas heated by the same $\Delta T$ in a rigid container (a) and under a weighted free piston (b); heat is red and the work of lifting the weight is gold.
+**Heating at constant volume and at constant pressure.** The same gas is heated through the same temperature rise $\Delta T$ in two ways. In panel (a) the gas is held in a rigid container, so all of the heat $Q_V$ raises its internal energy. In panel (b) the gas lifts a weighted free piston, so part of the heat $Q_P$ goes into the work of lifting the weight, and $Q_P > Q_V$. Heat is red and work is gold.
 :::
 
 ### Worked example: heating nitrogen
 
-Heat 1 mol of N2 from 298 K to 398 K, first at constant volume and then at constant pressure, using the rigid-molecule heat capacities. At constant volume,
+Heat 1 mol of {chem}`N2` from 298 K to 398 K, first at constant volume and then at constant pressure, using the rigid-molecule heat capacities. At constant volume,
 
 $$
 \begin{aligned}
@@ -181,7 +181,7 @@ The internal energy rises by 2079 J in both cases, because it depends only on te
 
 ### Enthalpy of reaction
 
-The enthalpy change of a chemical reaction at constant pressure, $\Delta_r H$, is the heat it releases or absorbs. Burning methane to CO2 and liquid water at 298 K,
+The enthalpy change of a chemical reaction at constant pressure, $\Delta_r H$, is the heat it releases or absorbs. Burning methane to {chem}`CO2` and liquid water at 298 K,
 
 $$
 \begin{gathered}
@@ -201,7 +201,7 @@ $$
 \end{aligned}
 $$
 
-The difference is about 0.6%, which is typical for reactions: $U$ and $H$ differ by $RT$ per mole of gas, while reaction energies are hundreds of times larger. The same numbers set the carbon intensity of natural gas heat, one mole of CO2 (44.01 g) per 890 kJ, or 49 g of CO2 per megajoule. Module 2 shows how reaction enthalpies are computed from tabulated data.
+The difference is about 0.6%, which is typical for reactions: $U$ and $H$ differ by $RT$ per mole of gas, while reaction energies are hundreds of times larger. The same numbers set the carbon intensity of natural gas heat, one mole of {chem}`CO2` (44.01 g) per 890 kJ, or 49 g of {chem}`CO2` per megajoule. Module 2 shows how reaction enthalpies are computed from tabulated data.
 
 ### Kirchhoff's law
 
@@ -218,7 +218,7 @@ $$ (eq-kirchhoff)
 
 where $C_{P,\mathrm{reactants}}$ and $C_{P,\mathrm{products}}$ are the total heat capacities of the reactants and products, and $\Delta_r C_P = \sum_i \nu_i \bar{C}_{P,i}$ is their difference per mole of reaction, with the stoichiometric coefficients $\nu_i$ defined on the [conventions page](../../conventions.md#reactions). Equation [](#eq-kirchhoff) is **Kirchhoff's law**, and its differential form is $\dd(\Delta_r H)/\dd T = \Delta_r C_P$.
 
-For the formation of water vapor, $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O(g)}$, the reaction enthalpy at 298.15 K is $-241.83$ kJ/mol [@doi.org/10.18434/T4D303]. With the heat capacities at 298 K of 33.58 J/(mol K) for H2O(g), 28.84 for H2, and 29.38 for O2,
+For the formation of water vapor, $\mathrm{H_2} + \frac{1}{2}\mathrm{O_2} \rightarrow \mathrm{H_2O(g)}$, the reaction enthalpy at 298.15 K is $-241.83$ kJ/mol [@doi.org/10.18434/T4D303]. With the heat capacities at 298 K of 33.58 J/(mol K) for {chem}`H2O`(g), 28.84 for {chem}`H2`, and 29.38 for {chem}`O2`,
 
 $$
 \begin{aligned}
@@ -239,21 +239,21 @@ $$
 
 The tabulated value at 1000 K is $-247.86$ kJ/mol [@chase1998]; the remaining difference of 0.4% comes from the temperature dependence of the heat capacities, which the constant-$\Delta_r C_P$ estimate ignores. Over 700 K the reaction enthalpy changes by less than 3%, because $\Delta_r C_P$ is a small difference between the heat capacities of products and reactants. Module 2 uses this to treat $\Delta_r H$ as roughly constant when drawing Ellingham diagrams, and module 3 uses heat capacities to follow a cooling geothermal brine.
 
-## Isothermal compression of CO2
+## Isothermal compression of {chem}`CO2`
 
-Captured CO2 is compressed to around 100 bar for pipeline transport and underground storage. The least work this takes, for an ideal gas compressed quasistatically at constant temperature, follows from Eq. [](#eq-pv-work). With $P = nRT/V$ and $V_2/V_1 = P_1/P_2$ at constant temperature, the work done by the gas is
+Captured {chem}`CO2` is compressed to around 100 bar for pipeline transport and underground storage. The least work this takes, for an ideal gas compressed quasistatically at constant temperature, follows from Eq. [](#eq-pv-work). With $P = nRT/V$ and $V_2/V_1 = P_1/P_2$ at constant temperature, the work done by the gas is
 
 $$
 W = nRT \ln\!\left(\frac{V_2}{V_1}\right) = nRT \ln\!\left(\frac{P_1}{P_2}\right).
 $$
 
-Compressing 1 mol of CO2 from $P_1 = 1$ bar to $P_2 = 100$ bar at 298.15 K gives
+Compressing 1 mol of {chem}`CO2` from $P_1 = 1$ bar to $P_2 = 100$ bar at 298.15 K gives
 
 $$
 W = (2479\ \text{J}) \ln\!\left(\frac{1}{100}\right) = -11.4\ \text{kJ},
 $$
 
-so the compressor must supply a work input $W_{\mathrm{in}} = -W = 11.4$ kJ per mole of CO2, or $11.4/44.01 = 0.259$ GJ per tonne. Because the temperature is constant, $\Delta U = 0$ and the first law gives $Q = W = -11.4$ kJ: all of the work supplied leaves the gas as heat to the surroundings. The gas ends with the same internal energy it started with, and the quantity that the compression changed is its entropy, introduced on the [second law page](second-law.md). The ideal gas estimate is only approximate near 100 bar, where CO2 is a supercritical fluid far from ideal (see the [phase equilibria page](../heat-engines/phase-equilibria.md)), and real compressors are not quasistatic, so this number is a lower bound for an ideal gas rather than a design value.
+so the compressor must supply a work input $W_{\mathrm{in}} = -W = 11.4$ kJ per mole of {chem}`CO2`, or $11.4/44.01 = 0.259$ GJ per tonne. Because the temperature is constant, $\Delta U = 0$ and the first law gives $Q = W = -11.4$ kJ: all of the work supplied leaves the gas as heat to the surroundings. The gas ends with the same internal energy it started with, and the quantity that the compression changed is its entropy, introduced on the [second law page](second-law.md). The ideal gas estimate is only approximate near 100 bar, where {chem}`CO2` is a supercritical fluid far from ideal (see the [phase equilibria page](../heat-engines/phase-equilibria.md)), and real compressors are not quasistatic, so this number is a lower bound for an ideal gas rather than a design value.
 
 % TODO (Colin): verify the heat capacities and the methane combustion enthalpy
 % against the NIST WebBook, and the water formation enthalpy at 1000 K against JANAF.

@@ -1,6 +1,6 @@
 # Chemical Equilibrium
 
-A reaction mixture left to itself at constant temperature and pressure moves toward the composition that minimizes its Gibbs free energy. This page turns that statement into a working tool. It defines the reaction Gibbs energy, introduces activities and the reaction quotient, derives the law of mass action and the equilibrium constant, and shows how the equilibrium constant changes with temperature. The examples are reactions that matter for a hydrogen economy: steam methane reforming, which makes most of today's hydrogen, the water-gas shift, ammonia synthesis, and the decomposition of limestone used in one route for capturing CO2 from air.
+A reaction mixture left to itself at constant temperature and pressure moves toward the composition that minimizes its Gibbs free energy. This page turns that statement into a working tool. It defines the reaction Gibbs energy, introduces activities and the reaction quotient, derives the law of mass action and the equilibrium constant, and shows how the equilibrium constant changes with temperature. The examples are reactions that matter for a hydrogen economy: steam methane reforming, which makes most of today's hydrogen, the water-gas shift, ammonia synthesis, and the decomposition of limestone used in one route for capturing {chem}`CO2` from air.
 
 ## Reaction Gibbs energy
 
@@ -81,7 +81,7 @@ If the reaction Gibbs energy did not depend on composition, $G(\xi)$ would be a 
 :alt: Gibbs free energy of a steam methane reforming mixture against extent of reaction at 900 K
 :width: 75%
 
-**Gibbs free energy against extent of reaction** for 1 mol CH$_4$ and 1 mol H$_2$O at 900 K and 1 bar: the sum of pure-species values (gray dashed), the mixing term (blue), and their total (red), whose minimum at $\xi = 0.373$ mol is the equilibrium composition (gold dot).
+**Gibbs free energy against extent of reaction.** The reacting mixture starts from 1 mol of {chem}`CH4` and 1 mol of {chem}`H2O` at 900 K and 1 bar. Its Gibbs free energy is the sum of the pure-species values and a mixing term, and the minimum of this total at $\xi = 0.373$ mol gives the equilibrium composition. The pure-species sum is the gray dashed line, the mixing term is blue, the total is red, and the gold dot marks the minimum.
 :::
 
 :::{anywidget} ../../widgets/reaction-gibbs.js
@@ -102,7 +102,7 @@ From the [data tables](../../appendix/data-tables.md), Eq. [](#eq-hess) gives $\
 :alt: a steam methane reformer with catalyst-filled tubes in a fired furnace, methane and steam in at the top and the product gas out at the bottom
 :width: 100%
 
-**A steam methane reformer.** Methane and steam (gold) flow down nickel-catalyst tubes in a furnace whose burners take fuel and air (brown) and supply heat $Q$ (red); the product gas (blue) leaves at the bottom and the flue gas (gray) at the side.
+**A steam methane reformer.** Methane and steam flow down tubes filled with nickel catalyst inside a furnace, where burners supply the heat $Q$ that the endothermic reaction needs. The product gas leaves at the bottom and the flue gas leaves at the side. The methane and steam feed is gold, the fuel and air for the burners are brown, heat is red, the product gas is blue, and the flue gas is gray.
 :::
 
 At 900 K, $\Delta_r G^\circ = 206.17 - (900)(0.21462) = 13.01$ kJ/mol, and
@@ -114,7 +114,7 @@ K &= \exp\!\left(-\frac{13{,}010\ \text{J/mol}}{(8.314\ \text{J/(mol K)})(900\ \
 \end{aligned}
 $$
 
-Starting from 1 mol of CH4 and 1 mol of H2O, at extent $\xi$ the mixture holds $1-\xi$ mol each of CH4 and H2O, $\xi$ mol of CO, and $3\xi$ mol of H2, for a total of $2 + 2\xi$ mol. With $\Delta\nu = +2$, Eq. [](#eq-k-pressure) at total pressure $P$ becomes
+Starting from 1 mol of {chem}`CH4` and 1 mol of {chem}`H2O`, at extent $\xi$ the mixture holds $1-\xi$ mol each of {chem}`CH4` and {chem}`H2O`, $\xi$ mol of CO, and $3\xi$ mol of {chem}`H2`, for a total of $2 + 2\xi$ mol. With $\Delta\nu = +2$, Eq. [](#eq-k-pressure) at total pressure $P$ becomes
 
 $$
 \begin{aligned}
@@ -123,7 +123,7 @@ K &= \frac{x_{\mathrm{CO}}\, x_{\mathrm{H_2}}^3}{x_{\mathrm{CH_4}}\, x_{\mathrm{
 \end{aligned}
 $$
 
-Solving numerically at $P = 1$ bar gives $\xi = 0.373$ mol: 37% of the methane reacts, and the equilibrium gas is 41% H2 and 23% CH4 by mole. At 10 bar the same equation gives $\xi = 0.126$, because the reaction makes more gas molecules than it consumes and pressure pushes it back. At 1100 K, where $K = 26.3$, it gives $\xi = 0.815$ at 1 bar. Industrial reformers therefore run hot and use excess steam, and the CO is converted to more hydrogen by the water-gas shift reaction, $\mathrm{CO} + \mathrm{H_2O} \rightleftharpoons \mathrm{CO_2} + \mathrm{H_2}$, which is exothermic ($\Delta_r H^\circ = -41.15$ kJ/mol) and favored at lower temperature. The two reactions together give $\mathrm{CH_4} + 2\mathrm{H_2O} \rightarrow \mathrm{CO_2} + 4\mathrm{H_2}$, one mole of CO2 for every four of H2, or $44.01/(4 \times 2.016) = 5.46$ kg of CO2 per kg of hydrogen from the stoichiometry alone, before counting the methane burned to heat the reformer.
+Solving numerically at $P = 1$ bar gives $\xi = 0.373$ mol: 37% of the methane reacts, and the equilibrium gas is 41% {chem}`H2` and 23% {chem}`CH4` by mole. At 10 bar the same equation gives $\xi = 0.126$, because the reaction makes more gas molecules than it consumes and pressure pushes it back. At 1100 K, where $K = 26.3$, it gives $\xi = 0.815$ at 1 bar. Industrial reformers therefore run hot and use excess steam, and the CO is converted to more hydrogen by the water-gas shift reaction, $\mathrm{CO} + \mathrm{H_2O} \rightleftharpoons \mathrm{CO_2} + \mathrm{H_2}$, which is exothermic ($\Delta_r H^\circ = -41.15$ kJ/mol) and favored at lower temperature. The two reactions together give $\mathrm{CH_4} + 2\mathrm{H_2O} \rightarrow \mathrm{CO_2} + 4\mathrm{H_2}$, one mole of {chem}`CO2` for every four of {chem}`H2`, or $44.01/(4 \times 2.016) = 5.46$ kg of {chem}`CO2` per kg of hydrogen from the stoichiometry alone, before counting the methane burned to heat the reformer.
 
 ## Temperature dependence of K
 
@@ -146,24 +146,24 @@ so a plot of $\ln K$ against $1/T$ is a straight line with slope $-\Delta_r H^\c
 :alt: logarithm of the equilibrium constant against inverse temperature for three reactions
 :width: 75%
 
-**Van 't Hoff plot** of $\ln K$ against $1000/T$ for steam methane reforming (red, endothermic), the water-gas shift (blue, mildly exothermic), and ammonia synthesis $\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}$ (gold, exothermic), with constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$ from 298 K data; the dotted line marks $K = 1$.
+**Van 't Hoff plot for three reactions.** The plot shows $\ln K$ against $1000/T$, calculated with constant $\Delta_r H^\circ$ and $\Delta_r S^\circ$ from 298 K data. The red line is steam methane reforming, which is endothermic. The blue line is the water-gas shift, which is mildly exothermic, and the gold line is ammonia synthesis, $\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}$, which is exothermic. The dotted line marks $K = 1$.
 :::
 
 ### Ammonia synthesis
 
-Ammonia, made from nitrogen and hydrogen, is the basis of nitrogen fertilizer and a candidate carrier for hydrogen. Its synthesis shows how temperature and pressure compete. For $\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}$, the data tables give $\Delta_r H^\circ = -91.88$ kJ/mol and $\Delta_r S^\circ = -198.11$ J/(mol K), and $K = 5.6 \times 10^5$ at 298 K. The equilibrium strongly favors ammonia at room temperature, but no catalyst makes the reaction fast there. At 700 K, where iron catalysts work, $K$ has fallen to $3.2 \times 10^{-4}$, and a stoichiometric 1:3 mixture of N2 and H2 at 1 bar reaches only 0.6% ammonia at equilibrium. The reaction consumes gas, $\Delta\nu = -2$, so Eq. [](#eq-k-pressure) says pressure helps: at 200 bar the same calculation gives 41% ammonia. This estimate treats the gases as ideal, which is only approximate at 200 bar, but it shows why ammonia plants run at high pressure and moderate temperature, a compromise between equilibrium and rate. Each pass through the converter turns only part of the gas into ammonia, so plants condense the ammonia out and recycle the unreacted N2 and H2 ([](#fig-ammonia-loop)).
+Ammonia, made from nitrogen and hydrogen, is the basis of nitrogen fertilizer and a candidate carrier for hydrogen. Its synthesis shows how temperature and pressure compete. For $\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}$, the data tables give $\Delta_r H^\circ = -91.88$ kJ/mol and $\Delta_r S^\circ = -198.11$ J/(mol K), and $K = 5.6 \times 10^5$ at 298 K. The equilibrium strongly favors ammonia at room temperature, but no catalyst makes the reaction fast there. At 700 K, where iron catalysts work, $K$ has fallen to $3.2 \times 10^{-4}$, and a stoichiometric 1:3 mixture of {chem}`N2` and {chem}`H2` at 1 bar reaches only 0.6% ammonia at equilibrium. The reaction consumes gas, $\Delta\nu = -2$, so Eq. [](#eq-k-pressure) says pressure helps: at 200 bar the same calculation gives 41% ammonia. This estimate treats the gases as ideal, which is only approximate at 200 bar, but it shows why ammonia plants run at high pressure and moderate temperature, a compromise between equilibrium and rate. Each pass through the converter turns only part of the gas into ammonia, so plants condense the ammonia out and recycle the unreacted {chem}`N2` and {chem}`H2` ([](#fig-ammonia-loop)).
 
 :::{figure} ../../assets/schematics/ammonia-loop.svg
 :label: fig-ammonia-loop
 :alt: the ammonia synthesis loop with compressor, catalytic converter, condenser, separator, and recycle compressor
 :width: 100%
 
-**The ammonia synthesis loop.** Compressed N2 and H2 (blue) react over an iron catalyst in the converter, the condenser and separator remove liquid NH3 (green) from the outlet gas (teal), and the unreacted gas returns through the recycle compressor.
+**The ammonia synthesis loop.** Compressed {chem}`N2` and {chem}`H2` react over an iron catalyst in the converter, but only part of the gas reacts in one pass. The condenser and the separator remove liquid {chem}`NH3` from the outlet gas, and the recycle compressor returns the unreacted gas to the converter. The feed and recycle gas are blue, the converter outlet gas is teal, and the liquid ammonia is green.
 :::
 
 ## Equilibria with pure solids
 
-When pure solids or liquids take part in a reaction, their activities are one and they drop out of $Q$ and $K$. Heating limestone releases CO2,
+When pure solids or liquids take part in a reaction, their activities are one and they drop out of $Q$ and $K$. Heating limestone releases {chem}`CO2`,
 
 $$
 \begin{gathered}
@@ -172,14 +172,14 @@ K = \frac{p_{\mathrm{CO_2}}}{P^\circ},
 \end{gathered}
 $$
 
-so the equilibrium constant is the CO2 pressure in equilibrium with the two solids. With $\Delta_r H^\circ = 179.17$ kJ/mol and $\Delta_r S^\circ = 160.19$ J/(mol K) from the data tables, the equilibrium CO2 pressure reaches 1 bar at $T = 179{,}170/160.19 = 1119$ K, or 846 °C, in the constant-$\Delta_r H^\circ$ approximation. Below this temperature, CaO takes up CO2 from any gas whose CO2 partial pressure exceeds the equilibrium value, and above it, CaCO3 releases pure CO2. Lime kilns run this reaction at industrial scale ([](#fig-lime-kiln)), and their CO2 leaves mixed with the combustion gas of the fuel that heats the stone. This reaction is the calcium loop in the direct air capture process described on the [separations page](../entropy/separations.md#capture-from-air), where the calcination step needs heat at high temperature. The same kind of equilibrium between a metal, its oxide, and oxygen gas is the subject of the [next page](ellingham.md).
+so the equilibrium constant is the {chem}`CO2` pressure in equilibrium with the two solids. With $\Delta_r H^\circ = 179.17$ kJ/mol and $\Delta_r S^\circ = 160.19$ J/(mol K) from the data tables, the equilibrium {chem}`CO2` pressure reaches 1 bar at $T = 179{,}170/160.19 = 1119$ K, or 846 °C, in the constant-$\Delta_r H^\circ$ approximation. Below this temperature, CaO takes up {chem}`CO2` from any gas whose {chem}`CO2` partial pressure exceeds the equilibrium value, and above it, {chem}`CaCO3` releases pure {chem}`CO2`. Lime kilns run this reaction at industrial scale ([](#fig-lime-kiln)), and their {chem}`CO2` leaves mixed with the combustion gas of the fuel that heats the stone. This reaction is the calcium loop in the direct air capture process described on the [separations page](../entropy/separations.md#capture-from-air), where the calcination step needs heat at high temperature. The same kind of equilibrium between a metal, its oxide, and oxygen gas is the subject of the [next page](ellingham.md).
 
 :::{figure} ../../assets/schematics/lime-kiln.svg
 :label: fig-lime-kiln
 :alt: a vertical lime kiln with limestone fed at the top, preheating, burning, and cooling zones, and CaO out at the bottom
 :width: 75%
 
-**A lime kiln.** Limestone fed at the top is preheated, calcined where fuel burns with air (blue arrows), and cooled before CaO leaves at the bottom; CO2 leaves with the combustion gas (red pipe).
+**A lime kiln.** Limestone enters at the top and is preheated, then decomposes into CaO and {chem}`CO2` in the zone where fuel burns with air, and is cooled before the CaO leaves at the bottom. The {chem}`CO2` leaves at the top with the combustion gas. The limestone is tan, the charge in the burning zone is orange, and the lime below it is off-white. Air is blue, and the pipe that carries the {chem}`CO2` and combustion gas is red.
 :::
 
 % TODO (Colin): the SMR, NH3, and CaCO3 numbers use constant dH and dS from

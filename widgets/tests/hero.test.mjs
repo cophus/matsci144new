@@ -13,15 +13,19 @@ const { MODS, PALETTE, HD, SW, T_STILL } = H;
 
 // links: each module page exists and the landing page lists it under the same title
 const index = readFileSync(join(repo, "index.md"), "utf8");
+const plainIndex = index.replace(/\{(?:chem|sub)\}`([^`]*)`/g, "$1");
 ok(MODS.length === 4 && MODS.map(m => m.n).join() === "1,2,3,4", "four modules, numbered 1 to 4");
 for (const m of MODS) {
   ok(existsSync(join(repo, m.href + ".md")), `${m.href}.md exists`);
-  const title = m.title.replace("₂", "2");
-  ok(index.includes(`${m.n}. [${title}](${m.href}.md)`), `index.md lists module ${m.n} as "${title}" at ${m.href}.md`);
+  // the landing page may write CO2 with a MyST role ({chem}`CO2`, CO{sub}`2`) or plainly
+  const title = m.title.replace(/<sub>(.*?)<\/sub>/g, "$1");
+  ok(plainIndex.includes(`${m.n}. [${title}](${m.href}.md)`), `index.md lists module ${m.n} as "${title}" at ${m.href}.md`);
 }
 const src = readFileSync(join(here, "..", "hero.js"), "utf8");
 ok(!/localhost|127\.0\.0\.1/.test(src), "no localhost URL in hero.js");
 ok(!src.includes("—"), "no em dash in hero.js");
+ok(!/createRadialGradient/.test(src), "no radial glows or glossy highlights in hero.js");
+ok(!/shade/.test(src), "no shading bands on the machines");
 
 // link resolution
 const R = H.resolveHref;

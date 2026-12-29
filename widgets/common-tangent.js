@@ -59,10 +59,44 @@ function equilibrium(x, T, W) {
   return { two: false, V: voltage(x, T, W), G: dGmix(x, T, W) };
 }
 
+// Formulas and powers are written with _ for a subscript and ^ for a
+// superscript, each taking a run of digits, one sign, or a {group}:
+// "Cr_2O_3", "10^{−20}". html() escapes the text and turns them into <sub>
+// and <sup>; rich() draws them on a canvas with a smaller, shifted glyph.
+const TOK = /([_^])(\{[^}]*\}|[0-9]+|[+\-−])/g;
+const html = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(TOK, (_, k, t) => {
+  const tag = k === "_" ? "sub" : "sup";
+  return `<${tag}>${t.replace(/^\{|\}$/g, "")}</${tag}>`;
+});
+function rich(g, s, x, y, measureOnly = false) {
+  s = String(s);
+  const font = g.font, fm = /([\d.]+)px/.exec(font), px = fm ? +fm[1] : 12;
+  const small = font.replace(/[\d.]+px/, (px * 0.74).toFixed(1) + "px");
+  const segs = [];
+  let i = 0;
+  s.replace(TOK, (all, k, t, at) => {
+    if (at > i) segs.push([s.slice(i, at), 0]);
+    segs.push([t.replace(/^\{|\}$/g, ""), k === "_" ? 0.3 * px : -0.4 * px]);
+    i = at + all.length;
+    return all;
+  });
+  if (i < s.length) segs.push([s.slice(i), 0]);
+  let tw = 0;
+  for (const [t, dy] of segs) { g.font = dy ? small : font; tw += g.measureText(t).width; }
+  g.font = font;
+  if (measureOnly) return tw;
+  const al = g.textAlign;
+  let tx = al === "center" ? x - tw / 2 : al === "right" || al === "end" ? x - tw : x;
+  g.textAlign = "left";
+  for (const [t, dy] of segs) { g.font = dy ? small : font; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
+  g.font = font; g.textAlign = al;
+  return tw;
+}
+
 const PRESETS = [
   { name: "ideal, Ω = 0", W: 0, T: 298 },
   { name: "Ω = 6 kJ/mol", W: 6000, T: 298 },
-  { name: "LiFePO₄-like, Ω = 11 kJ/mol", W: 11000, T: 298 },
+  { name: "LiFePO_4-like, Ω = 11 kJ/mol", W: 11000, T: 298 },
 ];
 
 function render({ model, el }) {
@@ -126,7 +160,7 @@ function render({ model, el }) {
   el.appendChild(root);
   const cap = document.createElement("div");
   cap.style.cssText = "margin:10px 2px 0 2px; font-size:13.5px; line-height:1.5; color:var(--w-muted);";
-  cap.innerHTML = "<b style='color:var(--w-fg)'>Common tangent and phase diagram.</b> Regular-solution model of Li on the sites of a host, with the voltage scale set so the plateau sits at 3.43 V (LiFePO₄). " +
+  cap.innerHTML = "<b style='color:var(--w-fg)'>Common tangent and phase diagram.</b> Regular-solution model of Li on the sites of a host, with the voltage scale set so the plateau sits at 3.43 V (LiFePO<sub>4</sub>). " +
     "Gray: the single-phase free energy and voltage, and the spinodal (dashed). Red: the equilibrium state, the common tangent, the plateau, and the binodal that bounds the two-phase region. " +
     "Blue: the Li-poor phase; dark red: the Li-rich phase. Click or drag on any panel to move the state.";
   root.appendChild(cap);
@@ -140,7 +174,7 @@ function render({ model, el }) {
   syncInputs();
   const btns = PRESETS.map(p => {
     const b = document.createElement("button");
-    b.textContent = p.name;
+    b.innerHTML = html(p.name);
     b.onclick = () => { st.W = p.W; st.T = p.T; syncInputs(); draw(); };
     btnBox.appendChild(b);
     return [p, b];
@@ -172,31 +206,17 @@ function render({ model, el }) {
     g.font = "12px system-ui";
     return [g, w];
   }
-  // canvas text with subscripts written as _{...}
-  function parts(g, txt, x, y, align) {
-    g.textAlign = "left";
-    const segs = [];
-    txt.split(/(_\{[^}]*\})/).forEach(t => {
-      if (!t) return;
-      if (t.startsWith("_{")) segs.push([t.slice(2, -1), 9, 3]); else segs.push([t, 12, 0]);
-    });
-    let tw = 0;
-    for (const [t, fs] of segs) { g.font = fs + "px system-ui"; tw += g.measureText(t).width; }
-    let tx = align === "center" ? x - tw / 2 : align === "right" ? x - tw : x;
-    for (const [t, fs, dy] of segs) { g.font = fs + "px system-ui"; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
-    g.font = "12px system-ui";
-  }
   function axes(g, w, h, m, X, Y, xt, yt, yfmt, xlab, ylab, k) {
     g.strokeStyle = k.grid; g.lineWidth = 1;
     for (const t of xt) { g.beginPath(); g.moveTo(X(t), m.t); g.lineTo(X(t), h - m.b); g.stroke(); }
     for (const t of yt) { g.beginPath(); g.moveTo(m.l, Y(t)); g.lineTo(w - m.r, Y(t)); g.stroke(); }
     g.fillStyle = k.mut; g.textAlign = "center";
     for (const t of xt) g.fillText(String(t), X(t), h - m.b + 14);
-    if (xlab) parts(g, xlab, m.l + (w - m.l - m.r) / 2, h - 4, "center");
+    if (xlab) rich(g, xlab, m.l + (w - m.l - m.r) / 2, h - 4);
     g.textAlign = "right";
     for (const t of yt) g.fillText(yfmt(t), m.l - 5, Y(t) + 4);
     g.save(); g.translate(11, m.t + (h - m.t - m.b) / 2); g.rotate(-Math.PI / 2);
-    parts(g, ylab, 0, 0, "center"); g.restore();
+    g.textAlign = "center"; rich(g, ylab, 0, 0); g.restore();
     g.textAlign = "left";
   }
   const curve = (g, f, X, Y, x0, x1, n) => {
@@ -328,7 +348,7 @@ function render({ model, el }) {
         g.stroke(); g.setLineDash([]);
         if (Tc < TMAX) {
           g.fillStyle = k.acc; g.beginPath(); g.arc(X(0.5), Y(Tc), 3.5, 0, 6.283); g.fill();
-          parts(g, "T_{c} = " + Tc.toFixed(0) + " K", X(0.5) + 7, Y(Tc) - 6, "left");
+          g.textAlign = "left"; rich(g, "T_{c} = " + Tc.toFixed(0) + " K", X(0.5) + 7, Y(Tc) - 6);
         }
         g.fillStyle = k.mut;
         if (Tc > 300) {
@@ -358,7 +378,7 @@ function render({ model, el }) {
     }
 
     // ---------- readouts ----------
-    const set = (q, t) => { root.querySelector(q).textContent = t; };
+    const set = (q, t) => { root.querySelector(q).innerHTML = html(t); };
     set(".w-xv", x.toFixed(3)); set(".w-tv", T + " K");
     set(".w-wv", (W / 1000).toFixed(2) + " kJ/mol");
     set(".w-v", eq.V.toFixed(3) + " V");
@@ -368,7 +388,13 @@ function render({ model, el }) {
     set(".w-phi", eq.two ? (100 * eq.phi).toFixed(0) + "%" : "–");
     for (const [p, bt] of btns) bt.classList.toggle("on", p.W === W && p.T === T);
   }
-  const fmtX = v => (v < 0.001 || v > 0.999 ? v.toExponential(1).replace("e-", "×10⁻") : v.toFixed(3));
+  // a phase boundary near 0 or 1 in powers of ten: 3.2 × 10^-5, or 1 − 3.2 × 10^-5
+  const small = v => {
+    let e = Math.floor(Math.log10(v));
+    if (+(v / 10 ** e).toFixed(1) >= 10) e += 1;
+    return (v / 10 ** e).toFixed(1) + " × 10^{" + String(e).replace("-", "−") + "}";
+  };
+  const fmtX = v => (v < 0.001 ? small(v) : v > 0.999 ? "1 − " + small(1 - v) : v.toFixed(3));
 
   inX.addEventListener("input", () => { st.x = +inX.value; draw(); });
   inT.addEventListener("input", () => { st.T = +inT.value; draw(); });

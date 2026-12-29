@@ -17,7 +17,7 @@ The same device is called a **refrigerator** when the purpose is to remove $Q_C$
 :alt: an air-source heat pump with an outdoor unit, refrigerant lines, and an indoor condenser heating a house
 :width: 100%
 
-**An air-source heat pump heating a house.** The outdoor unit takes heat $Q_C$ (blue) from the air and work $W$ (gold) from the grid, and the indoor condenser delivers $Q_H$ (red) to the rooms; the refrigerant lines are green.
+**An air-source heat pump heating a house.** The outdoor unit takes heat $Q_C$ from the outdoor air and work $W$ from the grid, and the indoor condenser delivers heat $Q_H$ to the rooms. The heat taken from the outdoor air is blue, work is gold, the heat delivered is red, and the refrigerant lines are green.
 :::
 
 ## Coefficient of performance
@@ -108,7 +108,7 @@ where $h_{2s}$ is the outlet enthalpy of an isentropic compressor, at the outlet
 :alt: control volumes around a compressor, a turbine, a heat exchanger, and a throttling valve, with the inlet and outlet enthalpies
 :width: 100%
 
-**Four steady-flow devices.** A compressor, a turbine, a heat exchanger, and a throttling valve, each inside a dashed control volume with fluid (green) entering at state 1 and leaving at state 2; work is gold and heat red.
+**Four steady-flow devices.** A compressor, a turbine, a heat exchanger, and a throttling valve are each drawn inside a dashed control volume, with the fluid entering at state 1 and leaving at state 2. Each panel gives the energy balance of its device per unit mass of fluid. The fluid is green, work is gold, and heat is red.
 :::
 
 ## The vapor-compression cycle
@@ -120,7 +120,7 @@ where $h_{2s}$ is the outlet enthalpy of an isentropic compressor, at the outlet
 :alt: vapor-compression heat pump with evaporator, compressor, condenser, and expansion valve, with the refrigerant shaded by phase
 :width: 100%
 
-**The vapor-compression loop.** The refrigerant, shaded by phase from liquid (dark green) through liquid and vapor to vapor (light green), absorbs heat $Q_C$ (blue) in the evaporator, takes in work $W_{\mathrm{in}}$ (gold) in the compressor, rejects heat $Q_H$ (red) in the condenser, and returns through the expansion valve; numbers mark the four states.
+**The vapor-compression loop.** The refrigerant absorbs heat $Q_C$ in the evaporator, takes in work $W_{\mathrm{in}}$ in the compressor, rejects heat $Q_H$ in the condenser, and returns to the evaporator through the expansion valve, and the numbers 1 to 4 mark the four states of the cycle. The refrigerant is shaded by phase, from dark green for liquid, through the liquid-vapor mixture, to light green for vapor. The heat taken in is blue, work is gold, and the heat rejected is red.
 :::
 
 1. **Evaporator, 4 to 1.** A cold mixture of liquid and vapor at low pressure boils as it absorbs heat from the outdoor air or the ground, and leaves as saturated vapor. Eq. [](#eq-steady-flow) with no work gives $q_C = h_1 - h_4$.
@@ -161,7 +161,7 @@ The heat pump delivers 3.64 J of heat for each joule of work. The Carnot COP bet
 :alt: vapor-compression cycle of R-134a on temperature-entropy and pressure-enthalpy diagrams
 :width: 100%
 
-**The R-134a heat pump cycle of the worked example.** Evaporation (blue), compression (gold), cooling and condensation (red), and throttling (dashed) on (a) a T-s diagram with the outdoor air and house temperatures dotted and the isentropic outlet state 2s marked, and (b) a P-h diagram. The gray curve is the saturation dome from NIST data [@lemmonfluid].
+**The R-134a heat pump cycle of the worked example.** Panel (a) shows the cycle on a T-s diagram, with the outdoor air and house temperatures dotted and the isentropic compressor outlet state 2s marked. Panel (b) shows the same cycle on a P-h diagram. In both panels, evaporation is blue, compression is gold, cooling and condensation are red, throttling is dashed, and the gray curve is the saturation dome from NIST data [@lemmonfluid].
 :::
 
 On the P-h diagram, each device is a straight line. The evaporator and condenser are horizontal lines at constant pressure, the valve is a vertical line at constant enthalpy, and the lengths of the lines along the enthalpy axis are $q_C$, $q_H$, and $w_{\mathrm{in}}$. Engineers use this diagram to read a cycle off at a glance.
@@ -202,7 +202,7 @@ The COP falls as the outdoor air gets colder, because the compressor must lift t
 :alt: a ground-source heat pump with a closed loop in two vertical boreholes beneath a house
 :width: 100%
 
-**A ground-source heat pump.** A fluid (blue) circulating in a closed loop through vertical boreholes takes heat $Q_C$ (blue arrows) from the ground, and the heat pump uses work $W$ (gold) to deliver $Q_H$ (red) to the house.
+**A ground-source heat pump.** A fluid circulates in a closed loop through vertical boreholes and takes heat $Q_C$ from the ground, which stays near the annual mean air temperature all year. The heat pump uses work $W$ to deliver heat $Q_H$ to the house. The loop fluid and the heat from the ground are blue, work is gold, and the heat delivered is red.
 :::
 
 The COP also sets the fuel saved. If the electricity comes from a natural gas power plant that converts 50% of the fuel's heat of combustion into electricity, a heat pump with a COP of 3.64 delivers $0.50 \times 3.64 = 1.8$ J of heat per joule of fuel, against at most 1 J for a gas furnace. Both numbers are assumed for the comparison.
@@ -211,16 +211,16 @@ The COP also sets the fuel saved. If the electricity comes from a natural gas po
 
 The same cycle with propane (R-290) in place of R-134a, evaporating at −10 °C and condensing at 45 °C with the same compressor efficiency, gives a COP of 3.59, almost the same [@lemmonfluid]. The COP depends mainly on the temperatures, as Eq. [](#eq-carnot-cop) suggests. A refrigerant is chosen for other properties. Its vapor pressure should stay above atmospheric pressure in the evaporator, which keeps air from leaking in, and not be so high in the condenser that the equipment becomes heavy. Its critical temperature should lie well above the condensing temperature. It should be stable, have a large latent heat, and be safe to handle, and it should do little harm to the atmosphere when it leaks.
 
-The last requirement has changed the refrigerants in use twice. Chlorofluorocarbons such as R-12 destroy stratospheric ozone and were phased out under the Montreal Protocol of 1987. Their main replacements, hydrofluorocarbons (HFCs) such as R-134a and R-410A, a blend of R-32 and R-125, contain no chlorine and spare the ozone layer. HFCs are strong greenhouse gases, and the Kigali Amendment of 2016 commits countries to phase them down. The table compares common refrigerants by their normal boiling point (at 1 atm), critical temperature, global warming potential (GWP) over 100 years relative to CO2, and safety class, where A means lower toxicity and B higher toxicity, and 1, 2L, and 3 mean no flame spread, lower flammability, and higher flammability [@forster2007; @ashrae34].
+The last requirement has changed the refrigerants in use twice. Chlorofluorocarbons such as R-12 destroy stratospheric ozone and were phased out under the Montreal Protocol of 1987. Their main replacements, hydrofluorocarbons (HFCs) such as R-134a and R-410A, a blend of R-32 and R-125, contain no chlorine and spare the ozone layer. HFCs are strong greenhouse gases, and the Kigali Amendment of 2016 commits countries to phase them down. The table compares common refrigerants by their normal boiling point (at 1 atm), critical temperature, global warming potential (GWP) over 100 years relative to {chem}`CO2`, and safety class, where A means lower toxicity and B higher toxicity, and 1, 2L, and 3 mean no flame spread, lower flammability, and higher flammability [@forster2007; @ashrae34].
 
 | Refrigerant | Normal boiling point (°C) | Critical temperature (°C) | GWP (100 years) | Safety class |
 | --- | --- | --- | --- | --- |
-| R-134a, CH2FCF3 | −26.1 | 101.1 | 1430 | A1 |
-| R-32, CH2F2 | −51.7 | 78.1 | 675 | A2L |
+| R-134a, {chem}`CH2FCF3` | −26.1 | 101.1 | 1430 | A1 |
+| R-32, {chem}`CH2F2` | −51.7 | 78.1 | 675 | A2L |
 | R-290, propane | −42.1 | 96.7 | about 3 | A3 |
 | R-717, ammonia | −33.3 | 132.3 | 0 | B2L |
-| R-744, CO2 | sublimes at −78.5 | 31.0 | 1 | A1 |
+| R-744, {chem}`CO2` | sublimes at −78.5 | 31.0 | 1 | A1 |
 
-CO2 has the lowest GWP of the nonflammable options, but its critical temperature of 31.0 °C lies below the temperature at which a heat pump must reject heat. A CO2 heat pump cannot condense its refrigerant. It cools the supercritical gas instead, over a range of temperatures, in a device called a gas cooler. The cycle is called transcritical. A gas whose temperature falls as it gives up heat matches water being heated from cold to hot, which suits CO2 heat pumps to water heating. The [geothermal page](geothermal.md#binary-plants) finds the same matching problem in the heat exchanger of a binary plant.
+{chem}`CO2` has the lowest GWP of the nonflammable options, but its critical temperature of 31.0 °C lies below the temperature at which a heat pump must reject heat. A {chem}`CO2` heat pump cannot condense its refrigerant. It cools the supercritical gas instead, over a range of temperatures, in a device called a gas cooler. The cycle is called transcritical. A gas whose temperature falls as it gives up heat matches water being heated from cold to hot, which suits {chem}`CO2` heat pumps to water heating. The [geothermal page](geothermal.md#binary-plants) finds the same matching problem in the heat exchanger of a binary plant.
 
 % TODO (Colin): check the refrigerant table (boiling and critical temperatures, GWP of propane, safety classes).

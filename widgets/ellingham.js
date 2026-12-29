@@ -35,19 +35,19 @@ const DATA = {
 // every reaction is written per mole of O2; tmax is where the line stops
 // (magnesium boils at 1363 K)
 const LINES = [
-  { id: "Ag2O", lab: "Ag₂O", rxn: "4Ag + O₂ → 2Ag₂O", metal: "Ag", nu: { Ag: -4, O2: -1, Ag2O: 2 }, kind: "ox" },
-  { id: "Cu2O", lab: "Cu₂O", rxn: "4Cu + O₂ → 2Cu₂O", metal: "Cu", nu: { Cu: -4, O2: -1, Cu2O: 2 }, kind: "ox" },
-  { id: "NiO", lab: "NiO", rxn: "2Ni + O₂ → 2NiO", metal: "Ni", nu: { Ni: -2, O2: -1, NiO: 2 }, kind: "ox" },
-  { id: "FeO", lab: "FeO", rxn: "2Fe + O₂ → 2FeO", metal: "Fe", nu: { Fe: -2, O2: -1, FeO: 2 }, kind: "fe" },
-  { id: "Cr2O3", lab: "Cr₂O₃", rxn: "4/3 Cr + O₂ → 2/3 Cr₂O₃", metal: "Cr", nu: { Cr: -4 / 3, O2: -1, Cr2O3: 2 / 3 }, kind: "ox" },
-  { id: "SiO2", lab: "SiO₂", rxn: "Si + O₂ → SiO₂", metal: "Si", nu: { Si: -1, O2: -1, SiO2: 1 }, kind: "ox" },
-  { id: "TiO2", lab: "TiO₂", rxn: "Ti + O₂ → TiO₂", metal: "Ti", nu: { Ti: -1, O2: -1, TiO2: 1 }, kind: "ox" },
-  { id: "Al2O3", lab: "Al₂O₃", rxn: "4/3 Al + O₂ → 2/3 Al₂O₃", metal: "Al", nu: { Al: -4 / 3, O2: -1, Al2O3: 2 / 3 }, kind: "ox" },
-  { id: "MgO", lab: "MgO", rxn: "2Mg + O₂ → 2MgO", metal: "Mg", nu: { Mg: -2, O2: -1, MgO: 2 }, kind: "ox", tmax: 1363 },
-  { id: "CaO", lab: "CaO", rxn: "2Ca + O₂ → 2CaO", metal: "Ca", nu: { Ca: -2, O2: -1, CaO: 2 }, kind: "ox" },
-  { id: "H2O", lab: "H₂O", rxn: "2H₂ + O₂ → 2H₂O", nu: { H2: -2, O2: -1, "H2O(g)": 2 }, kind: "h" },
-  { id: "CO2", lab: "CO₂", rxn: "C + O₂ → CO₂", nu: { C: -1, O2: -1, CO2: 1 }, kind: "c" },
-  { id: "CO", lab: "CO", rxn: "2C + O₂ → 2CO", nu: { C: -2, O2: -1, CO: 2 }, kind: "c" },
+  { id: "Ag2O", lab: "Ag_2O", rxn: "4Ag + O_2 → 2Ag_2O", metal: "Ag", nu: { Ag: -4, O2: -1, Ag2O: 2 }, kind: "ox" },
+  { id: "Cu2O", lab: "Cu_2O", rxn: "4Cu + O_2 → 2Cu_2O", metal: "Cu", nu: { Cu: -4, O2: -1, Cu2O: 2 }, kind: "ox" },
+  { id: "NiO", lab: "NiO", rxn: "2Ni + O_2 → 2NiO", metal: "Ni", nu: { Ni: -2, O2: -1, NiO: 2 }, kind: "ox" },
+  { id: "FeO", lab: "FeO", rxn: "2Fe + O_2 → 2FeO", metal: "Fe", nu: { Fe: -2, O2: -1, FeO: 2 }, kind: "fe" },
+  { id: "Cr2O3", lab: "Cr_2O_3", rxn: "4/3 Cr + O_2 → 2/3 Cr_2O_3", metal: "Cr", nu: { Cr: -4 / 3, O2: -1, Cr2O3: 2 / 3 }, kind: "ox" },
+  { id: "SiO2", lab: "SiO_2", rxn: "Si + O_2 → SiO_2", metal: "Si", nu: { Si: -1, O2: -1, SiO2: 1 }, kind: "ox" },
+  { id: "TiO2", lab: "TiO_2", rxn: "Ti + O_2 → TiO_2", metal: "Ti", nu: { Ti: -1, O2: -1, TiO2: 1 }, kind: "ox" },
+  { id: "Al2O3", lab: "Al_2O_3", rxn: "4/3 Al + O_2 → 2/3 Al_2O_3", metal: "Al", nu: { Al: -4 / 3, O2: -1, Al2O3: 2 / 3 }, kind: "ox" },
+  { id: "MgO", lab: "MgO", rxn: "2Mg + O_2 → 2MgO", metal: "Mg", nu: { Mg: -2, O2: -1, MgO: 2 }, kind: "ox", tmax: 1363 },
+  { id: "CaO", lab: "CaO", rxn: "2Ca + O_2 → 2CaO", metal: "Ca", nu: { Ca: -2, O2: -1, CaO: 2 }, kind: "ox" },
+  { id: "H2O", lab: "H_2O", rxn: "2H_2 + O_2 → 2H_2O", nu: { H2: -2, O2: -1, "H2O(g)": 2 }, kind: "h" },
+  { id: "CO2", lab: "CO_2", rxn: "C + O_2 → CO_2", nu: { C: -1, O2: -1, CO2: 1 }, kind: "c" },
+  { id: "CO", lab: "CO", rxn: "2C + O_2 → 2CO", nu: { C: -2, O2: -1, CO: 2 }, kind: "c" },
 ];
 // the CO-CO2 buffer, used for the CO atmosphere (not drawn as its own line)
 const COCO2 = { nu: { CO: -2, O2: -1, CO2: 2 } };
@@ -91,14 +91,46 @@ function crossing(a, b) {
   return (A.dH - B.dH) * 1000 / (A.dS - B.dS);
 }
 
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = s => String(s).split("").map(c => SUP[c] ?? c).join("");
+// Formulas and powers are written with _ for a subscript and ^ for a
+// superscript, each taking a run of digits, one sign, or a {group}:
+// "Cr_2O_3", "10^{−20}". html() escapes the text and turns them into <sub>
+// and <sup>; rich() draws them on a canvas with a smaller, shifted glyph.
+const TOK = /([_^])(\{[^}]*\}|[0-9]+|[+\-−])/g;
+const html = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(TOK, (_, k, t) => {
+  const tag = k === "_" ? "sub" : "sup";
+  return `<${tag}>${t.replace(/^\{|\}$/g, "")}</${tag}>`;
+});
+function rich(g, s, x, y, measureOnly = false) {
+  s = String(s);
+  const font = g.font, fm = /([\d.]+)px/.exec(font), px = fm ? +fm[1] : 12;
+  const small = font.replace(/[\d.]+px/, (px * 0.74).toFixed(1) + "px");
+  const segs = [];
+  let i = 0;
+  s.replace(TOK, (all, k, t, at) => {
+    if (at > i) segs.push([s.slice(i, at), 0]);
+    segs.push([t.replace(/^\{|\}$/g, ""), k === "_" ? 0.3 * px : -0.4 * px]);
+    i = at + all.length;
+    return all;
+  });
+  if (i < s.length) segs.push([s.slice(i), 0]);
+  let tw = 0;
+  for (const [t, dy] of segs) { g.font = dy ? small : font; tw += g.measureText(t).width; }
+  g.font = font;
+  if (measureOnly) return tw;
+  const al = g.textAlign;
+  let tx = al === "center" ? x - tw / 2 : al === "right" || al === "end" ? x - tw : x;
+  g.textAlign = "left";
+  for (const [t, dy] of segs) { g.font = dy ? small : font; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
+  g.font = font; g.textAlign = al;
+  return tw;
+}
 function sci(v, d = 2) {
   if (!(v > 0)) return "0";
   const e = Math.floor(Math.log10(v));
   if (e >= -2 && e <= 3) return v.toPrecision(d + 1).replace(/\.?0+$/, m => (m.startsWith(".") ? "" : m));
-  const m = v / Math.pow(10, e);
-  return m.toFixed(d - 1) + " × 10" + sup(e);
+  let m = v / Math.pow(10, e), ee = e;
+  if (+m.toFixed(d - 1) >= 10) { m /= 10; ee += 1; }   // 9.99 rounds up to 1.0 × 10^(e+1), not 10.0 × 10^e
+  return m.toFixed(d - 1) + " × 10^{" + String(ee).replace("-", "−") + "}";
 }
 function pct(f) {
   const p = 100 * f;
@@ -111,9 +143,9 @@ function pct(f) {
 const ratioFmt = r => (r >= 1e4 || r < 1e-2 ? sci(r, 2) : r.toPrecision(3));
 
 const GASES = {
-  O2: { name: "O₂ gas", lo: -40, hi: 0, step: 0.5, def: -20 },
-  H2: { name: "H₂ + H₂O", lo: -3, hi: 7, step: 0.05, def: Math.log10(3) },
-  CO: { name: "CO + CO₂", lo: -3, hi: 7, step: 0.05, def: Math.log10(3) },
+  O2: { name: "O_2 gas", lo: -40, hi: 0, step: 0.5, def: -20 },
+  H2: { name: "H_2 + H_2O", lo: -3, hi: 7, step: 0.05, def: Math.log10(3) },
+  CO: { name: "CO + CO_2", lo: -3, hi: 7, step: 0.05, def: Math.log10(3) },
 };
 
 function render({ model, el }) {
@@ -145,7 +177,7 @@ function render({ model, el }) {
   padding:6px 10px; margin-top:10px; line-height:1.65; }
 .${uid} .w-box div { display:flex; justify-content:space-between; gap:10px; }
 .${uid} .w-box b { color:var(--w-fg); font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
-.${uid} .w-verdict { color:var(--w-accent); font-weight:600; font-size:14px; margin-top:3px; }
+.${uid} .w-box .w-verdict { display:block; color:var(--w-accent); font-weight:600; font-size:14px; margin-top:3px; }
 `;
   const root = document.createElement("div");
   root.className = uid;
@@ -163,10 +195,10 @@ function render({ model, el }) {
     <div class="w-box">
       <div><span>reaction</span><b class="w-rx"></b></div>
       <div><span>ΔG° = ΔH° − TΔS°</span><b class="w-dg"></b></div>
-      <div><span>equilibrium p<sub>O₂</sub></span><b class="w-pe"></b></div>
-      <div><span>gas p<sub>O₂</sub></span><b class="w-pg"></b></div>
-      <div><span>minimum H₂ in H₂-H₂O</span><b class="w-fh"></b></div>
-      <div><span>minimum CO in CO-CO₂</span><b class="w-fc"></b></div>
+      <div><span>equilibrium p<sub>O<sub>2</sub></sub></span><b class="w-pe"></b></div>
+      <div><span>gas p<sub>O<sub>2</sub></sub></span><b class="w-pg"></b></div>
+      <div><span>minimum H<sub>2</sub> in H<sub>2</sub>-H<sub>2</sub>O</span><b class="w-fh"></b></div>
+      <div><span>minimum CO in CO-CO<sub>2</sub></span><b class="w-fc"></b></div>
       <div class="w-verdict"></div>
     </div>
   </div>
@@ -175,10 +207,10 @@ function render({ model, el }) {
   el.appendChild(root);
   const cap = document.createElement("div");
   cap.style.cssText = "margin:10px 2px 0 2px; font-size:13.5px; line-height:1.5; color:var(--w-muted);";
-  cap.innerHTML = "<b style='color:var(--w-fg)'>Ellingham diagram with a reducing gas.</b> Standard Gibbs energy of oxidation per mole of O₂ from 298 K data with constant ΔH° and ΔS°. " +
-    "Gray: metal oxides, with the selected oxide drawn thick. Gold: iron to wüstite. Blue: hydrogen to water vapor. Red: carbon to CO₂ and to CO. Dotted: constant oxygen pressure. " +
+  cap.innerHTML = "<b style='color:var(--w-fg)'>Ellingham diagram with a reducing gas.</b> Standard Gibbs energy of oxidation per mole of O<sub>2</sub> from 298 K data with constant ΔH° and ΔS°. " +
+    "Gray: metal oxides, with the selected oxide drawn thick. Gold: iron to wüstite. Blue: hydrogen to water vapor. Red: carbon to CO<sub>2</sub> and to CO. Dotted: constant oxygen pressure. " +
     "Dashed: the oxygen pressure set by the chosen gas; oxides in the tinted region above it are reduced, metals below it oxidize. " +
-    "Lower panel: the minimum H₂ fraction (blue) and CO fraction (red) that reduce the selected oxide. Click a line or drag across either panel.";
+    "Lower panel: the minimum H<sub>2</sub> fraction (blue) and CO fraction (red) that reduce the selected oxide. Click a line or drag across either panel.";
   root.appendChild(cap);
 
   const cm = root.querySelector(".w-cm"), cf = root.querySelector(".w-cf");
@@ -188,14 +220,14 @@ function render({ model, el }) {
 
   const oxBtns = LINES.filter(L => L.metal).map(L => {
     const b = document.createElement("button");
-    b.textContent = L.lab;
+    b.innerHTML = html(L.lab);
     b.onclick = () => { st.sel = L.id; draw(); };
     root.querySelector(".w-ox").appendChild(b);
     return [L.id, b];
   });
   const gasBtns = Object.entries(GASES).map(([key, G]) => {
     const b = document.createElement("button");
-    b.textContent = G.name;
+    b.innerHTML = html(G.name);
     b.onclick = () => { st.mode = key; syncInputs(); draw(); };
     root.querySelector(".w-gas").appendChild(b);
     return [key, b];
@@ -236,31 +268,17 @@ function render({ model, el }) {
     g.font = "12px system-ui";
     return [g, w];
   }
-  // canvas text with subscripts written as _{...}
-  function parts(g, txt, x, y, align) {
-    g.textAlign = "left";
-    const segs = [];
-    txt.split(/(_\{[^}]*\})/).forEach(t => {
-      if (!t) return;
-      if (t.startsWith("_{")) segs.push([t.slice(2, -1), 9, 3]); else segs.push([t, 12, 0]);
-    });
-    let tw = 0;
-    for (const [t, fs] of segs) { g.font = fs + "px system-ui"; tw += g.measureText(t).width; }
-    let tx = align === "center" ? x - tw / 2 : align === "right" ? x - tw : x;
-    for (const [t, fs, dy] of segs) { g.font = fs + "px system-ui"; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
-    g.font = "12px system-ui";
-  }
   function axes(g, w, h, m, X, Y, xt, yt, yfmt, xlab, ylab, k) {
     g.strokeStyle = k.grid; g.lineWidth = 1;
     for (const t of xt) { g.beginPath(); g.moveTo(X(t), m.t); g.lineTo(X(t), h - m.b); g.stroke(); }
     for (const t of yt) { g.beginPath(); g.moveTo(m.l, Y(t)); g.lineTo(w - m.r, Y(t)); g.stroke(); }
     g.fillStyle = k.mut; g.textAlign = "center";
     for (const t of xt) g.fillText(String(t), X(t), h - m.b + 14);
-    if (xlab) parts(g, xlab, m.l + (w - m.l - m.r) / 2, h - 5, "center");
+    if (xlab) rich(g, xlab, m.l + (w - m.l - m.r) / 2, h - 5);
     g.textAlign = "right";
     for (const t of yt) g.fillText(yfmt(t), m.l - 5, Y(t) + 4);
     g.save(); g.translate(12, m.t + (h - m.t - m.b) / 2); g.rotate(-Math.PI / 2);
-    parts(g, ylab, 0, 0, "center"); g.restore();
+    g.textAlign = "center"; rich(g, ylab, 0, 0); g.restore();
     g.textAlign = "left";
   }
   const geo = {};
@@ -285,7 +303,7 @@ function render({ model, el }) {
       const xt = [];
       for (let t = 0; t <= TMAX; t += pw < 420 ? 400 : 200) xt.push(t);
       axes(g, w, h, m, X, Y, xt, [-1200, -1000, -800, -600, -400, -200, 0, 200], t => String(t),
-        "temperature T (K)", "ΔG° (kJ per mol O_{2})", k);
+        "temperature T (K)", "ΔG° (kJ per mol O_2)", k);
       g.save(); g.beginPath(); g.rect(m.l, m.t, pw, h - m.t - m.b); g.clip();
       // region above the gas line: oxides there are reduced
       const gy = TT => gasPotential(mode, lr, TT);
@@ -341,10 +359,10 @@ function render({ model, el }) {
           if (gap > bg) { bg = gap; best = TT; }
         }
         if (best === null) continue;
-        const txt = "10" + sup(e) + " bar", tw = g.measureText(txt).width;
+        const txt = "10^{−" + -e + "} bar", tw = rich(g, txt, 0, 0, true);
         const lx = X(best), ly = Y(s * best);
-        g.fillStyle = k.panel; g.fillRect(lx - tw / 2 - 2, ly - 7, tw + 4, 13);
-        g.fillStyle = k.mut; g.fillText(txt, lx, ly + 4);
+        g.fillStyle = k.panel; g.fillRect(lx - tw / 2 - 2, ly - 9, tw + 4, 15);
+        g.fillStyle = k.mut; rich(g, txt, lx, ly + 4);
       }
       g.font = "12px system-ui"; g.textAlign = "left";
       // right-hand labels, spread so they do not overlap
@@ -360,7 +378,7 @@ function render({ model, el }) {
         g.beginPath(); g.moveTo(X(e.t1), e.y); g.lineTo(w - m.r + 4, ys[i]); g.stroke(); g.globalAlpha = 1;
         g.fillStyle = c;
         g.font = (e.L.id === sel ? "600 " : "") + "12px system-ui";
-        g.fillText(e.L.lab, w - m.r + 7, ys[i] + 4);
+        rich(g, e.L.lab, w - m.r + 7, ys[i] + 4);
         geo.labels.push([e.L.id, ys[i]]);
       });
       g.font = "12px system-ui";
@@ -394,8 +412,8 @@ function render({ model, el }) {
     {
       const h = 262, [g, w] = setup(cf, h);
       g.font = "12px system-ui";
-      const title = "gas needed to reduce " + S.lab, legH = "H₂ in H₂-H₂O", legC = "CO in CO-CO₂";
-      const wide = g.measureText(title + legH + legC).width + 80 < w;
+      const title = "gas needed to reduce " + S.lab, legH = "H_2 in H_2-H_2O", legC = "CO in CO-CO_2";
+      const wide = rich(g, title + legH + legC, 0, 0, true) + 80 < w;
       const m = { l: 48, r: 12, t: wide ? 26 : 42, b: 36 };
       const X = v => m.l + (v - 300) / (T_HI - 300) * (w - m.l - m.r);
       const Y = v => m.t + (1 - v) * (h - m.t - m.b);
@@ -405,7 +423,7 @@ function render({ model, el }) {
       axes(g, w, h, m, X, Y, xt, [0, 0.25, 0.5, 0.75, 1], t => (100 * t).toFixed(0) + "%",
         "temperature T (K)", "reducing gas fraction", k);
       g.fillStyle = k.fg; g.textAlign = "left";
-      g.fillText(title, m.l, 15);
+      rich(g, title, m.l, 15);
       const t1 = S.tmax || T_HI;
       const n = 200;
       for (const [gas, col] of [["H2", k.blue], ["CO", k.acc]]) {
@@ -422,9 +440,8 @@ function render({ model, el }) {
       const lgx = w - m.r - 6;
       g.textAlign = "right";
       const ly = wide ? 15 : 31;
-      g.fillStyle = k.acc; g.fillText(legC, lgx, ly);
-      const wCO = g.measureText(legC).width;
-      g.fillStyle = k.blue; g.fillText(legH, lgx - wCO - 14, ly);
+      g.fillStyle = k.acc; const wCO = rich(g, legC, lgx, ly);
+      g.fillStyle = k.blue; rich(g, legH, lgx - wCO - 14, ly);
       g.textAlign = "left";
       // cursor and the current gas
       g.strokeStyle = k.mut; g.lineWidth = 1; g.setLineDash([3, 3]);
@@ -445,13 +462,13 @@ function render({ model, el }) {
     }
 
     // ---------- readouts ----------
-    const set = (q, t) => { root.querySelector(q).textContent = t; };
-    const G = GASES[st.mode];
-    root.querySelector(".w-gl").innerHTML = mode === "O2" ? "oxygen pressure p<sub>O₂</sub>"
-      : mode === "H2" ? "ratio p<sub>H₂</sub>/p<sub>H₂O</sub>" : "ratio p<sub>CO</sub>/p<sub>CO₂</sub>";
+    const set = (q, t) => { root.querySelector(q).innerHTML = html(t); };
+    root.querySelector(".w-gl").innerHTML = mode === "O2" ? "oxygen pressure p<sub>O<sub>2</sub></sub>"
+      : mode === "H2" ? "ratio p<sub>H<sub>2</sub></sub>/p<sub>H<sub>2</sub>O</sub>" : "ratio p<sub>CO</sub>/p<sub>CO<sub>2</sub></sub>";
     const r = Math.pow(10, lr);
-    set(".w-gv", mode === "O2" ? "10" + sup(Math.round(lr * 2) / 2 === Math.round(lr) ? Math.round(lr) : lr.toFixed(1)) + " bar"
-      : ratioFmt(r) + " (" + pct(r / (1 + r)) + (mode === "H2" ? " H₂)" : " CO)"));
+    const ex = Math.round(lr * 2) / 2 === Math.round(lr) ? String(Math.round(lr)) : lr.toFixed(1);
+    set(".w-gv", mode === "O2" ? "10^{" + ex.replace("-", "−") + "} bar"
+      : ratioFmt(r) + " (" + pct(r / (1 + r)) + (mode === "H2" ? " H_2)" : " CO)"));
     set(".w-tv", T + " K");
     set(".w-rx", S.rxn);
     const past = T > (S.tmax || T_HI);
@@ -463,7 +480,7 @@ function render({ model, el }) {
     set(".w-fc", past ? "–" : pct(fc) + " (ratio " + ratioFmt(minRatio(sel, "CO", T)) + ")");
     const ox = S.lab, met = S.metal;
     set(".w-verdict", past ? "Above 1363 K the line needs Mg vapor data." :
-      red ? (mode === "O2" ? `${ox} decomposes to ${met} and O₂.` : `${ox} is reduced to ${met}.`)
+      red ? (mode === "O2" ? `${ox} decomposes to ${met} and O_2.` : `${ox} is reduced to ${met}.`)
         : `${met} oxidizes to ${ox}.`);
     for (const [id, b] of oxBtns) b.classList.toggle("on", id === sel);
     for (const [key, b] of gasBtns) b.classList.toggle("on", key === mode);

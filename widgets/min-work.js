@@ -54,6 +54,40 @@ const SOURCES = [
 // work axis tops, stepped so the axis does not move while dragging
 const YTOPS = [35, 50, 70, 100, 150, 200, 300, 500, 700];
 
+// Formulas and powers are written with _ for a subscript and ^ for a
+// superscript, each taking a run of digits, one sign, or a {group}:
+// "Cr_2O_3", "10^{−20}". html() escapes the text and turns them into <sub>
+// and <sup>; rich() draws them on a canvas with a smaller, shifted glyph.
+const TOK = /([_^])(\{[^}]*\}|[0-9]+|[+\-−])/g;
+const html = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(TOK, (_, k, t) => {
+  const tag = k === "_" ? "sub" : "sup";
+  return `<${tag}>${t.replace(/^\{|\}$/g, "")}</${tag}>`;
+});
+function rich(g, s, x, y, measureOnly = false) {
+  s = String(s);
+  const font = g.font, fm = /([\d.]+)px/.exec(font), px = fm ? +fm[1] : 12;
+  const small = font.replace(/[\d.]+px/, (px * 0.74).toFixed(1) + "px");
+  const segs = [];
+  let i = 0;
+  s.replace(TOK, (all, k, t, at) => {
+    if (at > i) segs.push([s.slice(i, at), 0]);
+    segs.push([t.replace(/^\{|\}$/g, ""), k === "_" ? 0.3 * px : -0.4 * px]);
+    i = at + all.length;
+    return all;
+  });
+  if (i < s.length) segs.push([s.slice(i), 0]);
+  let tw = 0;
+  for (const [t, dy] of segs) { g.font = dy ? small : font; tw += g.measureText(t).width; }
+  g.font = font;
+  if (measureOnly) return tw;
+  const al = g.textAlign;
+  let tx = al === "center" ? x - tw / 2 : al === "right" || al === "end" ? x - tw : x;
+  g.textAlign = "left";
+  for (const [t, dy] of segs) { g.font = dy ? small : font; g.fillText(t, tx, y + dy); tx += g.measureText(t).width; }
+  g.font = font; g.textAlign = al;
+  return tw;
+}
+
 function fmtFrac(x) {
   if (x <= 0) return "0 ppm";
   if (x < 0.01) return (x * 1e6).toPrecision(x * 1e6 < 10 ? 2 : 3).replace(/\.0+$/, "") + " ppm";
@@ -106,7 +140,7 @@ function render({ model, el }) {
   <div class="w-plot"><canvas class="w-cv" height="330"></canvas></div>
   <div class="w-side">
     <div class="w-btns"></div>
-    <label>CO₂ in the source <b class="w-xv"></b>
+    <label>CO<sub>2</sub> in the source <b class="w-xv"></b>
       <input class="w-x" type="range" min="-4" max="-0.005" step="0.005"></label>
     <label>capture fraction <b class="w-fv"></b>
       <input class="w-f" type="range" min="0.05" max="1" step="0.01"></label>
@@ -118,9 +152,9 @@ function render({ model, el }) {
       <input class="w-e" type="range" min="0.05" max="1" step="0.01"></label>
     <div class="w-box">
       minimum work W<sub>min</sub> <b class="w-w w-big"></b><br>
-      per tonne of CO₂ <b class="w-wk"></b><br>
+      per tonne of CO<sub>2</sub> <b class="w-wk"></b><br>
       work input W<sub>in</sub> = W<sub>min</sub>/η<sub>II</sub> <b class="w-wa"></b><br>
-      CO₂ left in the lean stream <b class="w-xd"></b>
+      CO<sub>2</sub> left in the lean stream <b class="w-xd"></b>
     </div>
     <div class="w-note">W<sub>min</sub> = ΔG is quoted as a work input, so it is positive.</div>
   </div>
@@ -130,10 +164,10 @@ function render({ model, el }) {
   el.appendChild(root);
   const cap = document.createElement("div");
   cap.style.cssText = "margin:10px 2px 0 2px; font-size:13.5px; line-height:1.5; color:var(--w-muted);";
-  cap.innerHTML = "<b style='color:var(--w-fg)'>Minimum work to capture CO₂.</b> " +
-    "Reversible work per mole of captured CO₂ for ideal gases at constant temperature and 1 atm. " +
-    "Dashed gray: full separation into pure CO₂. Red: the chosen capture fraction and purity. Dotted red: the work of a real process with second-law efficiency η<sub>II</sub>. " +
-    "Blue: CO₂ fractions of air, natural gas flue gas, and coal flue gas. The flow diagram counts moles per mole of CO₂ captured.";
+  cap.innerHTML = "<b style='color:var(--w-fg)'>Minimum work to capture CO<sub>2</sub>.</b> " +
+    "Reversible work per mole of captured CO<sub>2</sub> for ideal gases at constant temperature and 1 atm. " +
+    "Dashed gray: full separation into pure CO<sub>2</sub>. Red: the chosen capture fraction and purity. Dotted red: the work of a real process with second-law efficiency η<sub>II</sub>. " +
+    "Blue: CO<sub>2</sub> fractions of air, natural gas flue gas, and coal flue gas. The flow diagram counts moles per mole of CO<sub>2</sub> captured.";
   root.appendChild(cap);
 
   const cv = root.querySelector(".w-cv");
@@ -256,20 +290,14 @@ function render({ model, el }) {
       const tx = Math.min(w - mR - 16, Math.max(mL + 20, X(e)));
       q.fillText(tick[e + 4], tx, h - mB + 15);
     }
-    q.fillText("CO₂ mole fraction in the source", mL + (w - mL - mR) / 2, h - 7);
+    rich(q, "CO_2 mole fraction in the source", mL + (w - mL - mR) / 2, h - 7);
     q.textAlign = "right";
     for (let v = 0; v <= YMAX; v += yStep) q.fillText(String(v), mL - 6, Y(v) + 4);
     // rotated y label
     q.save();
     q.translate(13, mT + (h - mT - mB) / 2); q.rotate(-Math.PI / 2);
-    q.textAlign = "left";
-    const parts = [["work input (kJ per mol CO₂)", 12, 0]];
-    let tw = 0;
-    for (const [s, fs] of parts) { q.font = fs + "px system-ui"; tw += q.measureText(s).width; }
-    let tx = -tw / 2;
-    for (const [s, fs, dy] of parts) {
-      q.font = fs + "px system-ui"; q.fillText(s, tx, dy); tx += q.measureText(s).width;
-    }
+    q.textAlign = "center";
+    rich(q, "work input (kJ per mol CO_2)", 0, 0);
     q.restore();
     q.font = "12px system-ui";
     q.textAlign = "left";
@@ -284,7 +312,7 @@ function render({ model, el }) {
         q.beginPath(); q.arc(X(st.lx), Y(Math.min(YMAX, v / eta)), 5, 0, 6.3); q.stroke();
       }
       q.beginPath(); q.arc(X(st.lx), Y(Math.min(YMAX, v)), 6, 0, 6.3); q.fill();
-      root.querySelector(".w-w").textContent = (r.perCO2 / 1000).toFixed(1) + " kJ/mol CO₂";
+      root.querySelector(".w-w").innerHTML = (r.perCO2 / 1000).toFixed(1) + " kJ/mol CO<sub>2</sub>";
       root.querySelector(".w-wk").textContent = (r.perCO2 / M_CO2 / 1e6).toFixed(3) + " GJ";
       root.querySelector(".w-wa").textContent = (r.perCO2 / 1000 / eta).toFixed(1) + " kJ/mol, " + (r.perCO2 / M_CO2 / 1e6 / eta).toFixed(2) + " GJ/t";
       root.querySelector(".w-xd").textContent = fmtFrac(r.xD);
@@ -314,7 +342,7 @@ function render({ model, el }) {
     const bw = Math.max(96, Math.min(190, (fw - sepW - 2 * gap - 8) / 2)), bh = 40;
     const fitFont = (txt, room) => {
       p.font = "12px system-ui";
-      const fs = Math.max(9, Math.min(12, 12 * room / p.measureText(txt).width));
+      const fs = Math.max(9, Math.min(12, 12 * room / rich(p, txt, 0, 0, true)));
       p.font = fs.toFixed(1) + "px system-ui";
     };
     const box = (x, y, title, frac, line2) => {
@@ -326,9 +354,9 @@ function render({ model, el }) {
         p.fillStyle = acc; p.fillRect(x + 6, y + bh - 10, Math.max(1, (bw - 12) * frac), 5);
       }
       fitFont(title, bw - 12);
-      p.fillStyle = fg; p.fillText(title, x + 6, y + 14);
+      p.fillStyle = fg; rich(p, title, x + 6, y + 14);
       fitFont(line2, bw - 12);
-      p.fillStyle = mut; p.fillText(line2, x + 6, y + 27);
+      p.fillStyle = mut; rich(p, line2, x + 6, y + 27);
       p.font = "12px system-ui";
     };
     const arrow = (x0, y0, x1, y1) => {
@@ -345,11 +373,11 @@ function render({ model, el }) {
     if (r) {
       const per = 1 / r.nCO2;   // scale per mole of CO2 captured
       box(sx, sepY + sepH / 2 - bh / 2, "source " + fmtMol(per) + " mol", xF,
-        fmtFrac(xF) + " CO₂");
-      box(ox, 6, "product " + fmtMol(r.nP * per) + " mol", yP, (yP * 100).toFixed(1) + "% CO₂");
-      box(ox, fh - bh - 6, "lean " + fmtMol(r.nD * per) + " mol", r.xD, fmtFrac(r.xD) + " CO₂");
+        fmtFrac(xF) + " CO_2");
+      box(ox, 6, "product " + fmtMol(r.nP * per) + " mol", yP, (yP * 100).toFixed(1) + "% CO_2");
+      box(ox, fh - bh - 6, "lean " + fmtMol(r.nD * per) + " mol", r.xD, fmtFrac(r.xD) + " CO_2");
     } else {
-      box(sx, sepY + sepH / 2 - bh / 2, "source", xF, fmtFrac(xF) + " CO₂");
+      box(sx, sepY + sepH / 2 - bh / 2, "source", xF, fmtFrac(xF) + " CO_2");
     }
     // separator
     p.strokeStyle = acc; p.lineWidth = 1.5;
